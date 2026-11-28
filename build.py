@@ -1,7 +1,7 @@
 # Generates index.html from data, so content stays easy to edit.
 I="https://framerusercontent.com/images/"
 ICON={
-"behance":'<svg viewBox="0 0 24 24"><path d="M6.94 11.9c.74-.36 1.24-1.06 1.24-2.04C8.18 7.84 6.7 7 4.84 7H0v10.16h5c1.92 0 3.66-.92 3.66-3.04 0-1.32-.63-2.28-1.72-2.62zM2.26 8.74h2.12c.82 0 1.54.24 1.54 1.18 0 .88-.58 1.22-1.38 1.22H2.26V8.74zm2.4 6.66h-2.4v-2.8h2.46c.98 0 1.62.42 1.62 1.44 0 1.02-.74 1.36-1.68 1.36zM15.4 7.78h4.84V9H15.4zM17.98 10.08c-2.36 0-3.94 1.78-3.94 4.08 0 2.4 1.5 4.04 3.94 4.04 1.84 0 3.04-.82 3.6-2.6h-1.88c-.2.66-1.02 1.02-1.66 1.02-1.22 0-1.86-.72-1.86-1.92h5.52c.1-2.48-1.28-4.62-3.72-4.62zm-1.8 3.32c.06-1.06.76-1.72 1.72-1.72 1.04 0 1.56.62 1.66 1.72h-3.38z"/></svg>',
+"behance":'<svg viewBox="0 0 24 24"><path d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z"/></svg>',
 "linkedin":'<svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
 "gmail":'<svg viewBox="0 0 24 24"><path d="M24 5.46v13.9c0 .9-.73 1.64-1.64 1.64h-3.82V11.73L12 16.64l-6.55-4.91v9.27H1.64A1.64 1.64 0 0 1 0 19.37V5.46c0-2.03 2.31-3.18 3.93-1.97L5.45 4.64 12 9.55l6.55-4.91 1.53-1.15C21.69 2.28 24 3.43 24 5.46z"/></svg>',
 "whatsapp":'<svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zM20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>',
@@ -76,10 +76,10 @@ PROJECTS=[
 ]
 def pcard(p):
     slug,c,logo,tags,t,d,m,b,cov=p
-    lg=f'<img class="logo" src="{I}{logo}" alt="" loading="lazy">' if logo else '<span></span>'
+    lg=f'<img class="logo" src="{I}{logo}?scale-down-to=256" alt="" loading="lazy">' if logo else '<span></span>'
     return f'''<a class="p-card {c}" href="/work/{slug}"><div class="content">{lg}<div><div class="tags">{"".join(f'<span class="tag">{x}</span>' for x in tags)}</div>
 <h3>{t}</h3><p class="desc">{d}</p><p class="meta">{m}</p></div><span class="btn btn-lime">{b}</span></div>
-<img class="cover" src="{I}{cov}" alt="{t}" loading="lazy"></a>'''
+<img class="cover" src="{I}{cov}?scale-down-to=1024" alt="{t}" loading="lazy"></a>'''
 
 EXP=[("Tremoloo","UI/UX Designer","Jul 2026 – Present","GAe82GJ6FoWfbngoxhsJQiYJ4.jpeg","big now"),
  ("EngTechno","UI/UX Designer","Mar 2026 – Jul 2026","mdwfVKzkh1YNHVoXCRT2XzeuSg.jpeg","big"),
@@ -89,14 +89,14 @@ EXP=[("Tremoloo","UI/UX Designer","Jul 2026 – Present","GAe82GJ6FoWfbngoxhsJQi
 def ecard(e):
     n,r,d,img,cls=e
     now=f'<div class="now-sticker">{STAR("#17161A")}<span>NOW</span></div>' if "now" in cls else ""
-    return f'<div class="exp-card {cls}"><div class="top"><img class="logo" src="{I}{img}" alt="{n}" loading="lazy">{now}</div><div><h4>{n}</h4><p class="role">{r}</p><p class="date">{d}</p></div></div>'
+    return f'<div class="exp-card {cls}"><div class="top"><img class="logo" src="{I}{img}?scale-down-to=256" alt="{n}" loading="lazy">{now}</div><div><h4>{n}</h4><p class="role">{r}</p><p class="date">{d}</p></div></div>'
 
 FIGMA='<svg viewBox="0 0 38 57"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>'
 FRAMER='<svg viewBox="0 0 24 24"><path d="M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z" fill="#000"/></svg>'
 def badge(txt,bg,fg): return f'<span style="width:44px;height:44px;border-radius:50%;background:{bg};color:{fg};display:grid;place-items:center;font-weight:800;font-size:15px;border:1px solid #2a2a6a">{txt}</span>'
 def svgcircle(s): return f'<span style="width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;padding:11px">{s}</span>'
 TOOLS={"Adobe Photoshop":badge("Ps","#001e36","#31a8ff"),"Figma":svgcircle(FIGMA),"Framer":svgcircle(FRAMER),
- "Adobe Premiere Pro":badge("Pr","#00005b","#9999ff"),"Claude":f'<img src="{I}Hh2EOAwsAVHuzlIdbF4zmemZLE.png" alt="">',"Visual Studio Code":f'<img src="{I}Qa8tlgJnWqFAAqbmTZoyKVPI6U.png" alt="">'}
+ "Adobe Premiere Pro":badge("Pr","#00005b","#9999ff"),"Claude":f'<img src="{I}Hh2EOAwsAVHuzlIdbF4zmemZLE.png?scale-down-to=128" alt="">',"Visual Studio Code":f'<img src="{I}Qa8tlgJnWqFAAqbmTZoyKVPI6U.png?scale-down-to=128" alt="">'}
 def tools(order): return "".join(f'<span class="tool">{TOOLS[t]}{t}</span>' for t in order)
 R1=["Adobe Photoshop","Figma","Framer","Adobe Premiere Pro","Claude","Visual Studio Code"]
 R2=["Claude","Adobe Premiere Pro","Visual Studio Code","Figma","Framer","Adobe Photoshop"]
@@ -150,7 +150,7 @@ home=f'''
 <p class="story">The rest of the story is one click away.</p>
 <div class="chips"><span class="chip">Coffee first</span><span class="chip">Sea person</span><span class="chip">Love teaching &amp; public speaking</span></div>
 <a class="btn btn-lime" href="/about">Get to Know Me</a></div>
-<div class="portrait"><img class="photo" src="{I}Ep8guwkLpoYSFV2FqUXW5oQiKw.png" alt="Usama Allam" loading="lazy"><div class="badge">{STAR("#D6F24E")}</div></div>
+<div class="portrait"><img class="photo" src="{I}Ep8guwkLpoYSFV2FqUXW5oQiKw.png?scale-down-to=1024" alt="Usama Allam" loading="lazy"><div class="badge">{STAR("#D6F24E")}</div></div>
 </div></section>
 {cta()}'''
 
