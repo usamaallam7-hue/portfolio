@@ -505,3 +505,4 @@ html,body{overflow-x:clip}
  .pc .tag{order:var(--o)}
  .pc .tags.t3 .tag[style*="--o:2"],.pc .tags.t2 .tag{grid-column:span 2}
 }
+@media(max-width:1199.98px){.pc .c>span:empty{display:none}}
