@@ -444,3 +444,8 @@ html,body{overflow-x:clip}
  .cta-in .pill{margin-bottom:20px}
  .cta-btns{margin-top:8px}
 }
+@media(max-width:1199.98px){
+ .cta-in .tg{gap:12px}
+ .cta-in .pill{margin-bottom:8px}
+ .cta-card{padding-top:48px}
+}
