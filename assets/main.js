@@ -26,7 +26,7 @@ document.querySelectorAll('[data-loop]').forEach(row => {
 (() => {
   const pin = document.querySelector('.pin-wrap'), track = document.querySelector('#projects');
   if (!pin || !track) return;
-  const DESK = matchMedia('(min-width: 810px)');
+  const DESK = matchMedia('(min-width:1200px)');
   let dist = 0;
   const move = () => {
     if (!DESK.matches) return;
@@ -58,7 +58,7 @@ document.querySelectorAll('[data-dots]').forEach(holder => {
 const tt = document.querySelector('.ttrack'), tr = document.querySelector('.trow');
 if (tt && tr) {
   [...tr.children].forEach(c => { const k = c.cloneNode(true); k.setAttribute('data-clone', ''); k.setAttribute('aria-hidden', 'true'); tr.appendChild(k); });
-  const MQ = matchMedia('(min-width: 810px)');
+  const MQ = matchMedia('(min-width:1200px)');
   let x = 0, v = 0, target = 28, last = performance.now();
   tt.addEventListener('mouseenter', () => target = 0);
   tt.addEventListener('mouseleave', () => target = 28);
@@ -85,7 +85,7 @@ document.querySelectorAll('.words').forEach(h => {
 (function(){var q=[].slice.call(document.querySelectorAll('[data-a], .words'));var tk=0;
 function chk(){tk=0;var H=innerHeight;q=q.filter(function(el){var r=el.getBoundingClientRect();if(r.top<H*0.88&&(r.bottom>0||r.top<0)){el.classList.add('in');return false}return true});if(!q.length)removeEventListener('scroll',on)}
 function on(){chk()}addEventListener('scroll',on,{passive:true});addEventListener('resize',on);addEventListener('load',chk);chk()})();
-(function(){var v=document.querySelector('video[data-m]');if(v&&matchMedia('(max-width:809px)').matches){v.src=v.dataset.m;v.play&&v.play().catch(function(){})}
+(function(){var v=document.querySelector('video[data-m]');if(v&&matchMedia('(max-width:1199.98px)').matches){v.src=v.dataset.m;v.play&&v.play().catch(function(){})}
 var els=document.querySelectorAll('.noise');if(!els.length)return;var F=[],c=document.createElement('canvas');c.width=c.height=250;var x=c.getContext('2d');
 for(var f=0;f<6;f++){var d=x.createImageData(250,250),a=d.data;for(var i=0;i<a.length;i+=4){var g=Math.random()*255|0;a[i]=a[i+1]=a[i+2]=g;a[i+3]=18}x.putImageData(d,0,0);F.push('url('+c.toDataURL()+')')}
 var k=0;function t(){k=(k+1)%6;els.forEach(function(e){e.style.backgroundImage=F[k]})}t();

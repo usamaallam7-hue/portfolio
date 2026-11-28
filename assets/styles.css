@@ -35,7 +35,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 /* ---------- Nav (liquid pill indicator) ---------- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--blue);transition:top .7s cubic-bezier(.22,1,.36,1),left .7s cubic-bezier(.22,1,.36,1),right .7s cubic-bezier(.22,1,.36,1),border-radius .7s cubic-bezier(.22,1,.36,1),background-color .45s ease,box-shadow .45s ease}
 body{padding-top:72px}
-@media (min-width:810px){
+@media (min-width:1200px){
 .nav.float{top:24px;left:max(120px,calc((100vw - 1200px)/2));right:max(120px,calc((100vw - 1200px)/2));border-radius:999px;background:var(--dark);box-shadow:0 4px 0 0 var(--lime)}
 .nav.float .nav-in{padding:12px}
 .nav-in{transition:padding .7s cubic-bezier(.22,1,.36,1)}
@@ -226,7 +226,7 @@ body{padding-top:72px}
 .fb{display:flex;justify-content:space-between;padding-top:20px;font-size:14px;font-weight:500;color:rgba(255,255,255,.6)}
 
 /* ================= Phone (<810px) ================= */
-@media (max-width:809px){
+@media (max-width:1199.98px){
   :root{--pad:20px}
   .links,.actions{display:none}
   .logo{display:block;flex:1}
@@ -312,7 +312,7 @@ body{padding-top:72px}
 
 .footer .circle:hover{background:var(--lime);border:2px solid #000;box-shadow:4px 4px 0 0 #fff}
 .footer .circle:hover svg{fill:var(--ink)}
-@media (max-width:809px){body{padding-top:68px}}
+@media (max-width:1199.98px){body{padding-top:68px}}
 
 
 /* ===== Framer interactions (values from the project) ===== */
@@ -353,7 +353,7 @@ body{padding-top:72px}
 .circle:hover{transform:scale(1.08)}
 
 /* Selected Work: pinned horizontal scroll (desktop), clears the floating nav */
-@media (min-width:810px){
+@media (min-width:1200px){
 .work{padding-top:0;min-height:0;gap:0}
 .pin-wrap{position:relative}
 .pin-wrap .work-pin{position:sticky;top:0;height:100vh;justify-content:center;padding:120px 0 48px;gap:40px;overflow:hidden}
@@ -382,7 +382,7 @@ body{padding-top:72px}
 .cta-in p{max-width:520px;line-height:1.2}
 
 
-@media(max-width:809px){
+@media(max-width:1199.98px){
  .copy p br{display:none}
  .hero{min-height:0}
  .copy-btns .btn+.btn{display:none}
