@@ -10,8 +10,8 @@ if (links) {
   let t; const back = () => { t = setTimeout(() => active && go(active), 150); };
   links.querySelectorAll('a').forEach(a => a.addEventListener('mouseenter', () => { clearTimeout(t); go(a); }));
   links.addEventListener('mouseleave', back);
-  if (active) { ind.style.transition = 'none'; go(active); requestAnimationFrame(() => ind.style.transition = ''); }
-  else ind.style.opacity = 0;
+  const place = () => { if (!active) { ind.style.opacity = 0; return; } ind.style.transition = 'none'; go(active); requestAnimationFrame(() => requestAnimationFrame(() => ind.style.transition = '')); };
+  place(); document.fonts?.ready.then(place); addEventListener('load', place); addEventListener('resize', place);
 }
 
 // Seamless loops: repeat each running strip so it always fills the row
@@ -52,3 +52,11 @@ if (tt && tr) {
   };
   requestAnimationFrame(loop);
 }
+
+// Floating nav on scroll (desktop)
+const fl = () => { const y = scrollY; if (y > 40) nav.classList.add('float'); else if (y < 10) nav.classList.remove('float'); };
+addEventListener('scroll', fl, { passive: true }); fl();
+
+// Reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.head, .exp-head, .ec, .tools, .about-row, .cta-card, .pc').forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = (el.classList.contains('ec') ? (i % 5) * 80 : 0) + 'ms'; io.observe(el); });

@@ -33,7 +33,18 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .circle:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
 
 /* ---------- Nav (liquid pill indicator) ---------- */
-.nav{position:sticky;top:0;z-index:50;background:var(--blue)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--blue);transition:top .7s cubic-bezier(.22,1,.36,1),left .7s cubic-bezier(.22,1,.36,1),right .7s cubic-bezier(.22,1,.36,1),border-radius .7s cubic-bezier(.22,1,.36,1),background-color .45s ease,box-shadow .45s ease}
+body{padding-top:72px}
+@media (min-width:810px){
+.nav.float{top:24px;left:max(120px,calc((100vw - 1200px)/2));right:max(120px,calc((100vw - 1200px)/2));border-radius:999px;background:var(--dark);box-shadow:0 4px 0 0 var(--lime)}
+.nav.float .nav-in{padding:12px}
+.nav.float .actions .btn:last-child{background:var(--blue);border-color:var(--blue)}
+.nav-in{transition:padding .7s cubic-bezier(.22,1,.36,1)}
+.nav .circle:hover{background:var(--lime);border:2px solid #000;box-shadow:4px 4px 0 0 #fff}
+.nav .circle:hover svg{fill:var(--ink)}
+}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
 .nav-in{display:flex;align-items:center;gap:16px;padding:12px var(--pad);max-width:calc(var(--max) + var(--pad)*2);margin:0 auto}
 .links{position:relative;display:flex;gap:12px;flex:1}
 .links a{position:relative;z-index:1;padding:12px 20px;font-size:15px;font-weight:500;letter-spacing:-.01em;line-height:1.2;transition:color .3s}
@@ -300,3 +311,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   .fb span:last-child{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.footer .circle:hover{background:var(--lime);border:2px solid #000;box-shadow:4px 4px 0 0 #fff}
+.footer .circle:hover svg{fill:var(--ink)}
+@media (max-width:809px){body{padding-top:68px}}
