@@ -43,6 +43,18 @@ document.querySelectorAll('[data-loop]').forEach(row => {
   };
   addEventListener('scroll', move, { passive: true });
   addEventListener('resize', size); addEventListener('load', size); size();
+  // Arrows: step one card per click
+  const step = dir => {
+    const cards = [...track.children], gap = parseFloat(getComputedStyle(track).columnGap) || 32;
+    const w = cards[0].offsetWidth + gap;
+    if (DESK.matches) {
+      const top = pin.getBoundingClientRect().top + scrollY, cur = Math.min(dist, Math.max(0, scrollY - top));
+      let i = Math.round(cur / w) + dir; i = Math.max(0, Math.min(cards.length - 1, i));
+      scrollTo({ top: top + Math.min(dist, i * w), behavior: 'smooth' });
+    } else track.scrollBy({ left: dir * w, behavior: 'smooth' });
+  };
+  document.querySelector('.arrows .prev')?.addEventListener('click', () => step(-1));
+  document.querySelector('.arrows .next')?.addEventListener('click', () => step(1));
 })();
 
 // Dots for mobile swipe carousels

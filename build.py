@@ -106,13 +106,14 @@ TESTI=[
 
 
 BRANDS={"dento-lab":("jHTl69ofkrEUvZoSjjQ43QFqT2w.png",""),"hemaya":("qBjozLZw7IkOi4AmijpKiW8768M.png","sm"),"bookoo":("aCeNGuKD7c0v6G3Waj7sYQLkc0.png","")}
+POS={"dento-lab":"0% 100%","hemaya":"50% 0%","first-step":"50% 50%","ain":"0% 100%","bookoo":"0% 100%"}
 def pcard(p):
     slug,c,_logo,tags,t,d,m,b,cov=p
     br=BRANDS.get(slug)
     lg=f'<img class="brand {br[1]}" src="{I}{br[0]}?scale-down-to=512" alt="" loading="lazy">' if br else '<span></span>'
     return f'''<a class="pc {c}" href="/work/{slug}"><div class="c">{lg}<div class="d"><div><div class="tags">{"".join(f'<span class="tag{" tw" if len(x)>11 else ""}">{x}</span>' for x in tags)}</div>
 <div class="tx"><h3>{t}</h3><p class="desc">{d}</p><p class="meta">{m}</p></div></div><span class="go">{b}</span></div></div>
-<div class="im"><img src="{I}{cov}?scale-down-to=1024" alt="{t}" loading="lazy"></div></a>'''
+<div class="im"><img src="{I}{cov}?scale-down-to=1024" alt="{t}" loading="lazy" style="object-position:{POS.get(slug,"50% 50%")}"></div></a>'''
 
 def ecard(e):
     n,r,d,img,cls=e
@@ -143,7 +144,7 @@ home=f'''
 </div>{ticker()}</section>
 
 <section class="work"><i class="noise" style="opacity:0.7"></i><div class="pin-wrap"><div class="work-pin">
-<div class="head"><div><h2 class="h2 hl words">Selected Work</h2><p class="sub" data-a="sub">A collection of ideas, challenges, and digital experiences shaped <span class="hl">through design and problem solving</span></p></div></div>
+<div class="head"><div><h2 class="h2 hl words">Selected Work</h2><p class="sub" data-a="sub">A collection of ideas, challenges, and digital experiences shaped <span class="hl">through design and problem solving</span></p></div><div class="arrows"><button type="button" class="prev" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="next" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
 <div class="track" id="projects">{"".join(pcard(p) for p in PROJECTS)}</div>
 <div class="dots" data-dots="#projects" data-item=".pc"></div>
 </div></div>{ticker()}</section>

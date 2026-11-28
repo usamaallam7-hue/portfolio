@@ -472,3 +472,8 @@ html,body{overflow-x:clip}
 }
 .pc .im img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
 @media(hover:hover){.pc:hover .im img{transform:scale(1.04)}}
+
+.work .head{justify-content:space-between}
+.arrows button{color:#fff;cursor:pointer;transition:background .2s,transform .2s}
+.arrows button:active{transform:scale(.94)}
+.arrows svg{width:22px;height:22px}
