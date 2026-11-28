@@ -18,6 +18,8 @@ if (links) {
 document.querySelectorAll('[data-loop]').forEach(row => {
   const run = row.firstElementChild;
   while (row.scrollWidth < innerWidth * 2.2) row.appendChild(run.cloneNode(true));
+  const speed = row.classList.contains('ticker') ? 60 : 35; // px per second, as set in Framer
+  row.querySelectorAll(':scope > *').forEach(r => r.style.animationDuration = (run.offsetWidth / speed) + 's');
 });
 
 // Selected Work: vertical scroll drives the cards sideways (desktop), arrows jump one card
