@@ -459,3 +459,14 @@ html,body{overflow-x:clip}
  .chip:nth-child(3){grid-column:span 2}
  .about-row .btn{margin-top:12px}
 }
+@media(max-width:1199.98px){
+ .pc{width:280px;height:420px;padding:8px}
+ .pc .im{height:264px}
+ .pc .c{padding:14px 8px 8px}
+ .pc .d{gap:20px}
+ .pc .desc,.pc .meta,.pc .go{display:none}
+ .pc .tags{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;gap:7px 8px}
+ .pc .tag{height:32px;display:flex;align-items:center;justify-content:center;padding:0 12px;white-space:nowrap}
+ .pc .tag.w{grid-column:span 2}
+ .pc h3{font-size:24px;font-weight:700;text-align:center}
+}
