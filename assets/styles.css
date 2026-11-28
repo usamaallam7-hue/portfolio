@@ -315,11 +315,13 @@ body{padding-top:72px}
 .footer .circle:hover svg{fill:var(--ink)}
 @media (max-width:809px){body{padding-top:68px}}
 
-@media (min-width:810px){
-.pin-wrap{position:relative}
-.pin-wrap .work-pin{position:sticky;top:0;min-height:100vh;justify-content:center;padding-top:96px}
-.pin-wrap .track{overflow:visible;scroll-snap-type:none}
-.pin-wrap .track>.pc{will-change:transform}
+@media (min-width:1200px){
+.track{overflow:hidden;padding:4px 0 14px;scroll-snap-type:none}
+.track>.pc{will-change:transform}
+.arrows button{transition:background-color .25s,box-shadow .25s,transform .2s}
+.arrows button:hover{background:var(--lime);border:2px solid #000;box-shadow:4px 4px 0 0 #fff}
+.arrows button:hover svg path{stroke:#000}
+.arrows button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 0 #fff}
 }
 
 /* ===== Framer interactions (values from the project) ===== */
