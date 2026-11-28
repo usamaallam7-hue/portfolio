@@ -5,7 +5,7 @@ const PAGES=['about','experiments','work','work/hemaya','work/dento-lab','work/f
 const OUT='dist';
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT);
 for(const f of fs.readdirSync('.')){ if(['dist','.git','node_modules','.vercel'].includes(f))continue; fs.cpSync(f,path.join(OUT,f),{recursive:true}); }
-const HEAD=`<script>addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey)return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;if(u.pathname===location.pathname&&u.hash)return;e.preventDefault();e.stopImmediatePropagation();location.href=u.href},true)</script><style>#__framer-badge-container,.__framer-badge{display:none!important}</style>`;
+const HEAD=`<script>addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey)return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;if(u.pathname===location.pathname&&u.hash)return;e.preventDefault();e.stopImmediatePropagation();setTimeout(function(){location.href=u.href},130)},true)</script><style>#__framer-badge-container,.__framer-badge{display:none!important}</style>`;
 for(const p of PAGES){
   const r=await fetch(`${SRC}/${p}`,{headers:{'user-agent':'Mozilla/5.0'}});
   if(!r.ok) throw new Error(p+' '+r.status);
