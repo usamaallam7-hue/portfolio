@@ -449,3 +449,13 @@ html,body{overflow-x:clip}
  .cta-in .pill{margin-bottom:8px}
  .cta-card{padding-top:48px}
 }
+@media(max-width:1199.98px){
+ .ec h4{font-size:19px;letter-spacing:-.02em}
+ .ec .in{padding-right:0}
+ .ec.now .in{padding-right:56px}
+ .about-tx .st{display:none}
+ .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:350px;align-self:center}
+ .chip{text-align:center}
+ .chip:nth-child(3){grid-column:span 2}
+ .about-row .btn{margin-top:12px}
+}
