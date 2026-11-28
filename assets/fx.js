@@ -131,8 +131,9 @@
     var para = [].slice.call(document.querySelectorAll('img')).filter(function (i) {
       if (i.dataset.fxNoPara || inLoop(i) || i.closest('[aria-hidden="true"], .portrait')) return false;
       var r = i.getBoundingClientRect(); if (r.width < 480 || r.height < 260) return false;
-      var p = i.parentElement, cs = p && getComputedStyle(p);
-      return cs && cs.overflow !== 'visible';
+      var p = i.parentElement;
+      for (var n = 0; p && n < 4; n++, p = p.parentElement) { var o = getComputedStyle(p).overflow; if (o !== 'visible') { i._clip = p; return true; } }
+      return false;
     });
     var portrait = document.querySelector('.portrait');
     var k = fine ? 0.045 : 0.025;
@@ -141,7 +142,7 @@
     function upd() {
       pend = false; var H = innerHeight;
       para.forEach(function (i) {
-        var r = i.parentElement.getBoundingClientRect(); if (r.bottom < -100 || r.top > H + 100) return;
+        var r = i._clip.getBoundingClientRect(); if (r.bottom < -100 || r.top > H + 100) return;
         var c = (r.top + r.height / 2 - H / 2) / H;
         i.style.translate = '0 ' + (c * -r.height * k).toFixed(1) + 'px';
       });
