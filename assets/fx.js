@@ -114,29 +114,12 @@
       (function f() { sx = lerp(sx, ax, .06); sy = lerp(sy, ay, .06); star.style.translate = sx.toFixed(2) + 'px ' + sy.toFixed(2) + 'px'; requestAnimationFrame(f); })();
     }
 
-    /* ---------- 7. Parallax on large clipped images ---------- */
-    var para = [].slice.call(document.querySelectorAll('img')).filter(function (i) {
-      if (i.dataset.fxNoPara || inLoop(i) || i.closest('[aria-hidden="true"], .portrait')) return false;
-      var r = i.getBoundingClientRect(); if (r.width < 480 || r.height < 260) return false;
-      var p = i.parentElement;
-      for (var n = 0; p && n < 4; n++, p = p.parentElement) { var o = getComputedStyle(p).overflow; if (o !== 'visible') { var q = p.getBoundingClientRect(); if (Math.abs(q.width - r.width) < 12 && Math.abs(q.height - r.height) < 12) { i._clip = p; return true; } return false; } }
-      return false;
+    /* ---------- 7. Noise layers at 50% (Framer NoiseEffect canvases) ---------- */
+    document.querySelectorAll('#main canvas').forEach(function (cv) {
+      var p = cv.parentElement, faint = false;
+      for (var n = 0, q = cv; n < 4 && q; n++, q = q.parentElement) if (parseFloat(getComputedStyle(q).opacity) < 0.2) faint = true;
+      if (!faint && p && /-container\b/.test(p.className)) p.style.opacity = '0.5';
     });
-    var portrait = document.querySelector('.portrait');
-    var k = fine ? 0.045 : 0.025;
-    para.forEach(function (i) { i.style.scale = '1.08'; });
-    var pend = false;
-    function upd() {
-      pend = false; var H = innerHeight;
-      para.forEach(function (i) {
-        var r = i._clip.getBoundingClientRect(); if (r.bottom < -100 || r.top > H + 100) return;
-        var c = (r.top + r.height / 2 - H / 2) / H;
-        i.style.translate = '0 ' + (c * -r.height * k).toFixed(1) + 'px';
-      });
-      if (portrait) { var pr = portrait.getBoundingClientRect(); portrait.style.translate = '0 ' + (((pr.top + pr.height / 2) - H / 2) / H * -30).toFixed(1) + 'px'; }
-    }
-    addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(upd); } }, { passive: true });
-    upd();
   }
 
   if (document.readyState === 'complete') setTimeout(setup, 300); else addEventListener('load', function () { setTimeout(setup, 300); });

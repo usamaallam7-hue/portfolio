@@ -107,13 +107,15 @@ TESTI=[
 
 BRANDS={"dento-lab":("jHTl69ofkrEUvZoSjjQ43QFqT2w.png",""),"hemaya":("qBjozLZw7IkOi4AmijpKiW8768M.png","sm"),"bookoo":("aCeNGuKD7c0v6G3Waj7sYQLkc0.png","")}
 POS={"dento-lab":"0% 100%","hemaya":"50% 0%","first-step":"50% 50%","ain":"0% 100%","bookoo":"0% 100%"}
+MCOV={"hemaya":"XfdfQ2eaUqnMBPNwChEDRORz4TM.png"}
+MPOS={"hemaya":"50% 50%"}
 def pcard(p):
     slug,c,_logo,tags,t,d,m,b,cov=p
     br=BRANDS.get(slug)
     lg=f'<img class="brand {br[1]}" src="{I}{br[0]}?scale-down-to=512" alt="" loading="lazy">' if br else '<span></span>'
     return f'''<a class="pc {c}" href="/work/{slug}"><div class="c">{lg}<div class="d"><div><div class="tags">{"".join(f'<span class="tag{" tw" if len(x)>11 else ""}">{x}</span>' for x in tags)}</div>
 <div class="tx"><h3>{t}</h3><p class="desc">{d}</p><p class="meta">{m}</p></div></div><span class="go">{b}</span></div></div>
-<div class="im"><img src="{I}{cov}?scale-down-to=1024" alt="{t}" loading="lazy" style="object-position:{POS.get(slug,"50% 50%")}"></div></a>'''
+<div class="im"><picture>{('<source media="(max-width:1199.98px)" srcset="'+I+MCOV[slug]+'?scale-down-to=1024">') if slug in MCOV else ''}<img src="{I}{cov}?scale-down-to=1024" alt="{t}" loading="lazy" style="--op:{POS.get(slug,"50% 50%")};--opm:{MPOS.get(slug,POS.get(slug,"50% 50%"))}"></picture></div></a>'''
 
 def ecard(e):
     n,r,d,img,cls=e

@@ -479,7 +479,6 @@ html,body{overflow-x:clip}
 .arrows svg{width:22px;height:22px}
 /* project card: Framer draws borders inside, so subtract them from padding */
 @media(min-width:1200px){
- .pc{padding:17.5px}
  .tag{padding:4.5px 10.5px;line-height:1.2}
  .pc .go{padding:11.5px 19.5px;line-height:1.2}
  .work .sub{max-width:520px}
@@ -490,3 +489,13 @@ html,body{overflow-x:clip}
 .arrows button:hover path{stroke:var(--ink)}
 .arrows button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 0 #fff}
 .arrows button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+
+/* Framer draws card/image borders on top (inside), not around */
+.pc{position:relative;border:0}
+.pc::after{content:"";position:absolute;inset:0;border:2.5px solid var(--ink);border-radius:inherit;pointer-events:none;z-index:2}
+.pc .im{position:relative;border:0}
+.pc .im::after{content:"";position:absolute;inset:0;border:2.5px solid var(--ink);border-radius:inherit;pointer-events:none}
+.pc .im picture{display:block;width:100%;height:100%}
+.pc .im img{object-position:var(--op)}
+@media(max-width:1199.98px){.pc .im img{object-position:var(--opm)}}
+.noise{opacity:.5!important}
