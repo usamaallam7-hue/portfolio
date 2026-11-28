@@ -20,10 +20,28 @@ document.querySelectorAll('[data-loop]').forEach(row => {
   while (row.scrollWidth < innerWidth * 2.2) row.appendChild(run.cloneNode(true));
 });
 
-// Project arrows
-const track = document.querySelector('#projects');
+// Selected Work: vertical scroll drives the cards sideways (desktop), arrows jump one card
+const track = document.querySelector('#projects'), pin = document.querySelector('.pin-wrap');
+const DESK = matchMedia('(min-width: 810px)');
+let dist = 0;
+const sizePin = () => {
+  if (!pin) return;
+  if (!DESK.matches) { pin.style.height = ''; track.style.transform = ''; return; }
+  dist = Math.max(0, track.scrollWidth - innerWidth);
+  pin.style.height = (innerHeight + dist) + 'px';
+  movePin();
+};
+const movePin = () => {
+  if (!pin || !DESK.matches) return;
+  const p = Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / (pin.offsetHeight - innerHeight || 1)));
+  track.style.transform = `translate3d(${-p * dist}px,0,0)`;
+};
+addEventListener('scroll', movePin, { passive: true });
+addEventListener('resize', sizePin); addEventListener('load', sizePin); sizePin();
 document.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => {
-  track.scrollBy({ left: (track.querySelector('.pc').offsetWidth + 32) * +b.dataset.dir, behavior: 'smooth' });
+  const step = track.querySelector('.pc').offsetWidth + 32;
+  if (DESK.matches) scrollBy({ top: step * +b.dataset.dir, behavior: 'smooth' });
+  else track.scrollBy({ left: step * +b.dataset.dir, behavior: 'smooth' });
 }));
 
 // Dots for mobile swipe carousels

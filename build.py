@@ -141,13 +141,13 @@ home=f'''
 <div class="copy-btns"><a class="btn b-lime" href="{WA}" target="_blank">Let's Talk Together</a><a class="btn b-ink" href="/work">Explore My Work</a></div></div></div>
 </div>{ticker()}</section>
 
-<section class="work"><div class="work-pin">
+<section class="work"><div class="pin-wrap"><div class="work-pin">
 <div class="head"><div><h2 class="h2 hl">Selected Work</h2><p class="sub">A collection of ideas, challenges, and digital experiences shaped <span class="hl">through design and problem solving</span></p></div>
 <div class="arrows"><button data-dir="-1" aria-label="Previous">{ICON["left"]}</button><button data-dir="1" aria-label="Next">{ICON["right"]}</button></div></div>
 <div class="track" id="projects">{"".join(pcard(p) for p in PROJECTS)}</div>
 <div class="dots" data-dots="#projects" data-item=".pc"></div>
 <a class="btn b-white sh-blue" href="/work" style="padding:20px 32px">View All Projects</a>
-</div>{ticker()}</section>
+</div></div>{ticker()}</section>
 
 <section class="exp"><div class="exp-top">
 <div class="exp-head"><div><span class="pill p-outline">Experience</span><div class="tg"><h2 class="h2">Where I’ve Made an Impact</h2><p class="sub">Every experience added a new perspective to the way I think, design, and collaborate</p></div></div>
