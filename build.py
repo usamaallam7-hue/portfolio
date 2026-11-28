@@ -29,7 +29,7 @@ def nav(active):
 <a href="/" class="logo">Allam<span class="hl">.Studio</span></a>
 <nav class="links"><span class="ind"></span>{l}</nav>
 <div class="actions">{circ("https://www.behance.net/Usamallam","behance","Behance")}{circ("https://www.linkedin.com/in/usamallam/","linkedin","LinkedIn")}{circ(EMAIL,"gmail","Email",False)}
-<a class="btn b-outline" href="{CV}" target="_blank">{ICON["download"]}Download CV</a><a class="btn b-outline" href="{WA}" target="_blank">Let’s Talk</a></div>
+<a class="nb-cv" href="{CV}" target="_blank">{ICON["download"]}Download CV</a><a class="nb-talk" href="{WA}" target="_blank"><span>Let’s Talk</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 <button class="burger" aria-label="Menu"><i></i><i></i></button></div><nav class="drawer">{d}</nav></header>'''
 
 def ticker():
@@ -142,13 +142,11 @@ home=f'''
 <div class="copy-btns"><a class="btn b-lime" href="{WA}" target="_blank">Let's Talk Together</a><a class="btn b-ink" href="/work">Explore My Work</a></div></div></div>
 </div>{ticker()}</section>
 
-<section class="work"><div class="work-pin">
-<div class="head"><div><h2 class="h2 hl words">Selected Work</h2><p class="sub" data-a="sub">A collection of ideas, challenges, and digital experiences shaped <span class="hl">through design and problem solving</span></p></div>
-<div class="arrows"><button data-dir="-1" aria-label="Previous">{ICON["left"]}</button><button data-dir="1" aria-label="Next">{ICON["right"]}</button></div></div>
+<section class="work"><div class="pin-wrap"><div class="work-pin">
+<div class="head"><div><h2 class="h2 hl words">Selected Work</h2><p class="sub" data-a="sub">A collection of ideas, challenges, and digital experiences shaped <span class="hl">through design and problem solving</span></p></div></div>
 <div class="track" id="projects">{"".join(pcard(p) for p in PROJECTS)}</div>
 <div class="dots" data-dots="#projects" data-item=".pc"></div>
-<a class="btn b-white sh-blue" href="/work" style="padding:20px 32px">View All Projects</a>
-</div>{ticker()}</section>
+</div></div>{ticker()}</section>
 
 <section class="exp"><div class="exp-top">
 <div class="exp-head"><div><span class="pill p-outline" data-a="pill">Experience</span><div class="tg"><h2 class="h2 words">Where I’ve Made an Impact</h2><p class="sub" data-a="sub">Every experience added a new perspective to the way I think, design, and collaborate</p></div></div>

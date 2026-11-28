@@ -22,37 +22,25 @@ document.querySelectorAll('[data-loop]').forEach(row => {
   row.querySelectorAll(':scope > *').forEach(r => r.style.animationDuration = (run.offsetWidth / speed) + 's');
 });
 
-// Selected Work ticker (desktop ≥1200px) — ported from the Framer "Projects Ticker" code
+// Selected Work: vertical scroll moves the cards sideways (desktop)
 (() => {
-  const mq = matchMedia('(min-width:1200px)'), track = document.querySelector('#projects');
-  if (!track) return;
-  let cards = [], clones = [], W = 0, step = 0, off = 0, last = 0, anim = null, on = false;
-  const speed = 40, ease = t => 1 - Math.pow(1 - t, 4);
-  const setup = () => {
-    if (!mq.matches) { stop(); return; }
-    if (!cards.length) {
-      cards = [...track.children];
-      cards.forEach(c => { const k = c.cloneNode(true); k.setAttribute('data-clone', '1'); k.setAttribute('aria-hidden', 'true'); k.querySelectorAll('a').forEach(a => a.tabIndex = -1); k.tabIndex = -1; track.appendChild(k); clones.push(k); });
-    }
-    step = cards[0].offsetWidth + 32; W = step * cards.length;
-    if (!on) { on = true; last = performance.now(); requestAnimationFrame(loop); }
+  const pin = document.querySelector('.pin-wrap'), track = document.querySelector('#projects');
+  if (!pin || !track) return;
+  const DESK = matchMedia('(min-width: 810px)');
+  let dist = 0;
+  const move = () => {
+    if (!DESK.matches) return;
+    const p = Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / Math.max(1, pin.offsetHeight - innerHeight)));
+    track.style.transform = `translate3d(${(-p * dist).toFixed(1)}px,0,0)`;
   };
-  const stop = () => { on = false; clones.forEach(k => k.remove()); clones = []; cards.forEach(c => c.style.transform = ''); cards = []; off = 0; };
-  const nudge = d => { const now = performance.now(); let from = 0; if (anim) { const t = Math.min(1, (now - anim.t) / anim.d); from = anim.dist * (1 - ease(t)); } anim = { t: now, d: 900, dist: d * step + from, done: 0 }; };
-  const loop = now => {
-    if (!on) return;
-    const dt = Math.min(64, now - last); last = now; off -= speed * dt / 1000;
-    if (anim) { const t = Math.min(1, (now - anim.t) / anim.d), v = anim.dist * ease(t); off += v - anim.done; anim.done = v; if (t >= 1) anim = null; }
-    if (W) off = ((off % W) - W) % W;
-    const x = `translate3d(${off.toFixed(2)}px,0,0)`;
-    cards.concat(clones).forEach(c => c.style.transform = x);
-    requestAnimationFrame(loop);
+  const size = () => {
+    if (!DESK.matches) { pin.style.height = ''; track.style.transform = ''; return; }
+    dist = Math.max(0, track.scrollWidth - innerWidth);
+    pin.style.height = (innerHeight + dist) + 'px';
+    move();
   };
-  document.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => {
-    if (mq.matches) nudge(-+b.dataset.dir);
-    else track.scrollBy({ left: (track.querySelector('.pc').offsetWidth + 16) * +b.dataset.dir, behavior: 'smooth' });
-  }));
-  addEventListener('resize', setup); addEventListener('load', setup); setup();
+  addEventListener('scroll', move, { passive: true });
+  addEventListener('resize', size); addEventListener('load', size); size();
 })();
 
 // Dots for mobile swipe carousels
