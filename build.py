@@ -36,7 +36,7 @@ def ticker():
     return '<div class="ticker" data-loop><div class="t">'+("<span>Available for New Challenges!</span>"+TICK_STAR)*3+'</div></div>'
 
 def cta():
-    return f'''{ticker()}<section class="cta"><div class="cta-card"><div class="cta-in">
+    return f'''{ticker()}<section class="cta"><div class="cta-card"><i class="noise" style="opacity:1"></i><div class="cta-in">
 <span class="pill">Let’s work together</span><div class="tg"><h2>Looking for a product designer</h2>
 <p>Whether it’s a full-time role, a project, or a quick chat about design, my inbox is always open.</p></div>
 <div class="cta-btns"><a class="btn b-white" href="{WA}" target="_blank">Let’s talk</a><a class="btn b-lime" href="{CV}" target="_blank">{ICON["download"]}Download CV</a></div>
@@ -134,15 +134,15 @@ def tcard(t):
     return f'<div class="tc {c}"><div class="who"><img class="av" src="{I}{AVATARS[n]}?scale-down-to=256" alt="{n}" loading="lazy"><div><b>{n}</b><small>{r}</small></div></div><div class="q">{q}</div></div>'
 
 home=f'''
-<section class="hero"><div class="hero-main">
-<div class="video"><video src="https://framerusercontent.com/assets/oipfiVBng6ZYwvJY3ARIknXW5M.mp4" poster="{I}1G7F7azIRlFd3wJ7ciaPYkzlh4.jpg?scale-down-to=1024" autoplay muted loop playsinline preload="metadata"></video></div>
+<section class="hero"><i class="noise" style="opacity:1"></i><div class="hero-main">
+<div class="video"><video src="https://framerusercontent.com/assets/oipfiVBng6ZYwvJY3ARIknXW5M.mp4" data-m="https://framerusercontent.com/assets/5lXmZnoZfuUikXDNPAnuk3FLQA.mp4" poster="{I}1G7F7azIRlFd3wJ7ciaPYkzlh4.jpg?scale-down-to=1024" autoplay muted loop playsinline preload="metadata"></video></div>
 <div class="copy">{star2("#000","#D6F24E")}<div class="copy-row"><div>
 <h1>Passion for Pixels<br>Mind for Products</h1>
 <p>I'm <span class="hl">Usama Allam</span>, a Product Designer with a passion for pixels and a mind for products, turning complex problems into meaningful experiences.</p></div>
 <div class="copy-btns"><a class="btn b-lime" href="{WA}" target="_blank">Let's Talk Together</a><a class="btn b-ink" href="/work">Explore My Work</a></div></div></div>
 </div>{ticker()}</section>
 
-<section class="work"><div class="pin-wrap"><div class="work-pin">
+<section class="work"><i class="noise" style="opacity:0.7"></i><div class="pin-wrap"><div class="work-pin">
 <div class="head"><div><h2 class="h2 hl words">Selected Work</h2><p class="sub" data-a="sub">A collection of ideas, challenges, and digital experiences shaped <span class="hl">through design and problem solving</span></p></div></div>
 <div class="track" id="projects">{"".join(pcard(p) for p in PROJECTS)}</div>
 <div class="dots" data-dots="#projects" data-item=".pc"></div>
@@ -156,11 +156,11 @@ home=f'''
 <div class="mq">{toolrow(R1)}{toolrow(R2,"r")}</div></div>
 </section>
 
-<section class="testi"><div class="head"><div><span class="pill p-lime" data-a="pill">Kind Words</span><div class="tg"><h2 class="h2 hl words">Through Their Eyes</h2><p class="sub" data-a="sub">A few words from the people I’ve had the pleasure of working with</p></div></div></div>
+<section class="testi"><i class="noise" style="opacity:0.5"></i><div class="head"><div><span class="pill p-lime" data-a="pill">Kind Words</span><div class="tg"><h2 class="h2 hl words">Through Their Eyes</h2><p class="sub" data-a="sub">A few words from the people I’ve had the pleasure of working with</p></div></div></div>
 <div class="ttrack" id="testi"><div class="trow">{"".join(tcard(t) for t in TESTI)}</div></div>
 <div class="dots" data-dots="#testi" data-item=".tc"></div></section>
 
-<section class="about"><div class="about-row"><div class="about-tx"><div class="hd" data-a="up24"><span class="pill p-blue">Off the Clock</span>
+<section class="about"><i class="noise" style="opacity:0.5"></i><div class="about-row"><div class="about-tx"><div class="hd" data-a="up24"><span class="pill p-blue">Off the Clock</span>
 <div class="tg"><h2>Hi, I'm Usama 👋<br><span class="hl">Nice to Meet You.</span></h2>
 <p class="p">I'm Usama, a designer from Egypt. I started with Computer Science and graphic design, and somewhere along the way, I found my place in UX. But there's a lot more to me than screens. I love working with people and sharing what I learn with them.</p></div>
 <p class="st">The rest of the story is one click away.</p></div>

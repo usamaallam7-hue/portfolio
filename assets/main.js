@@ -84,3 +84,8 @@ document.querySelectorAll('.words').forEach(h => {
 });
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .25 });
 document.querySelectorAll('[data-a], .words').forEach(el => io.observe(el));
+(function(){var v=document.querySelector('video[data-m]');if(v&&matchMedia('(max-width:809px)').matches){v.src=v.dataset.m;v.play&&v.play().catch(function(){})}
+var els=document.querySelectorAll('.noise');if(!els.length)return;var F=[],c=document.createElement('canvas');c.width=c.height=250;var x=c.getContext('2d');
+for(var f=0;f<6;f++){var d=x.createImageData(250,250),a=d.data;for(var i=0;i<a.length;i+=4){var g=Math.random()*255|0;a[i]=a[i+1]=a[i+2]=g;a[i+3]=18}x.putImageData(d,0,0);F.push('url('+c.toDataURL()+')')}
+var k=0;function t(){k=(k+1)%6;els.forEach(function(e){e.style.backgroundImage=F[k]})}t();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(t,66)})();

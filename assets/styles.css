@@ -369,3 +369,6 @@ body{padding-top:72px}
 .nb-cv:hover,.nb-talk:hover{background:var(--lime);color:var(--ink);border:2px solid #000;box-shadow:4px 4px 0 0 #fff}
 .nb-talk:hover svg{width:18px;margin-left:8px}
 .nb-talk:active{box-shadow:1px 1px 0 0 var(--dark);transform:translate(3px,3px)}
+.hero,.work,.testi,.about,.cta-card{position:relative}
+.noise{position:absolute;inset:0;pointer-events:none;z-index:0;background-size:250px 250px}
+.noise~*{position:relative;z-index:1}
