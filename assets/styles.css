@@ -477,3 +477,10 @@ html,body{overflow-x:clip}
 .arrows button{color:#fff;cursor:pointer;transition:background .2s,transform .2s}
 .arrows button:active{transform:scale(.94)}
 .arrows svg{width:22px;height:22px}
+/* project card: Framer draws borders inside, so subtract them from padding */
+@media(min-width:1200px){
+ .pc{padding:17.5px}
+ .tag{padding:4.5px 10.5px;line-height:1.2}
+ .pc .go{padding:11.5px 19.5px;line-height:1.2}
+ .work .sub{max-width:520px}
+}
