@@ -75,6 +75,13 @@ if (tt && tr) {
 const fl = () => { const y = scrollY; if (y > 40) nav.classList.add('float'); else if (y < 10) nav.classList.remove('float'); };
 addEventListener('scroll', fl, { passive: true }); fl();
 
-// Reveal on scroll
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-document.querySelectorAll('.head, .exp-head, .ec, .tools, .about-row, .cta-card, .pc').forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = (el.classList.contains('ec') ? (i % 5) * 80 : 0) + 'ms'; io.observe(el); });
+// Appear effects (Framer: trigger on view, no replay)
+document.querySelectorAll('.words').forEach(h => {
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(p => { if (!p) return; if (/^\s+$/.test(p)) f.append(p); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = p; f.append(s); } }); c.replaceWith(f); }
+    else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+  });
+  walk(h); h.querySelectorAll('.w').forEach((w, i) => w.style.transitionDelay = i * 0.06 + 's');
+});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .25 });
+document.querySelectorAll('[data-a], .words').forEach(el => io.observe(el));

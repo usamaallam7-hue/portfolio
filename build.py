@@ -117,12 +117,13 @@ def pcard(p):
 def ecard(e):
     n,r,d,img,cls=e
     now=f'<div class="nowst">{STAR("#17161A")}<span>NOW</span></div>' if "now" in cls else ""
-    return f'<div class="ec {cls}"><div class="tp"><img class="av" src="{I}{img}?scale-down-to=256" alt="{n}" loading="lazy">{now}</div><div class="in"><h4>{n}</h4><p class="r">{r}</p><p class="dt">{d}</p></div></div>'
+    anim={"Tremoloo":"left","EngTechno":"right"}.get(n,"up70")
+    return f'<div class="ec {cls}" data-a="{anim}"><div class="tp"><img class="av" src="{I}{img}?scale-down-to=256" alt="{n}" loading="lazy">{now}</div><div class="in"><h4>{n}</h4><p class="r">{r}</p><p class="dt">{d}</p></div></div>'
 
 ADOBE=f'<img src="{I}cnaG0hgDiEp0ZZuEZ57KmJg.png?scale-down-to=128" alt="">'
 TOOLS={"Adobe Photoshop":ADOBE,"Figma":FIGMA,"Framer":FRAMER,"Adobe Premiere Pro":ADOBE,
  "Claude":f'<img src="{I}Hh2EOAwsAVHuzlIdbF4zmemZLE.png?scale-down-to=128" alt="">',"Visual Studio Code":f'<img src="{I}Qa8tlgJnWqFAAqbmTZoyKVPI6U.png?scale-down-to=128" alt="">'}
-def toolrow(order,rev=""): return f'<div class="row {rev}" data-loop><div class="run">'+"".join(f'<span class="tl"><i>{TOOLS[t]}</i>{t}</span>' for t in order)+'</div></div>'
+def toolrow(order,rev=""): return f'<div class="row {rev}" data-loop data-a="{"rowr" if rev else "rowl"}"><div class="run">'+"".join(f'<span class="tl"><i>{TOOLS[t]}</i>{t}</span>' for t in order)+'</div></div>'
 R1=["Adobe Photoshop","Figma","Framer","Adobe Premiere Pro","Claude","Visual Studio Code"]
 R2=["Claude","Adobe Premiere Pro","Visual Studio Code","Figma","Framer","Adobe Photoshop"]
 
@@ -142,7 +143,7 @@ home=f'''
 </div>{ticker()}</section>
 
 <section class="work"><div class="pin-wrap"><div class="work-pin">
-<div class="head"><div><h2 class="h2 hl">Selected Work</h2><p class="sub">A collection of ideas, challenges, and digital experiences shaped <span class="hl">through design and problem solving</span></p></div>
+<div class="head"><div><h2 class="h2 hl words">Selected Work</h2><p class="sub" data-a="sub">A collection of ideas, challenges, and digital experiences shaped <span class="hl">through design and problem solving</span></p></div>
 <div class="arrows"><button data-dir="-1" aria-label="Previous">{ICON["left"]}</button><button data-dir="1" aria-label="Next">{ICON["right"]}</button></div></div>
 <div class="track" id="projects">{"".join(pcard(p) for p in PROJECTS)}</div>
 <div class="dots" data-dots="#projects" data-item=".pc"></div>
@@ -150,24 +151,24 @@ home=f'''
 </div></div>{ticker()}</section>
 
 <section class="exp"><div class="exp-top">
-<div class="exp-head"><div><span class="pill p-outline">Experience</span><div class="tg"><h2 class="h2">Where I’ve Made an Impact</h2><p class="sub">Every experience added a new perspective to the way I think, design, and collaborate</p></div></div>
-<div class="stats"><div class="stat"><b>3+</b><small>Years</small></div><div class="stat"><b>14</b><small>Projects</small></div><div class="stat"><b>5</b><small>Companies</small></div></div></div>
+<div class="exp-head"><div><span class="pill p-outline" data-a="pill">Experience</span><div class="tg"><h2 class="h2 words">Where I’ve Made an Impact</h2><p class="sub" data-a="sub">Every experience added a new perspective to the way I think, design, and collaborate</p></div></div>
+<div class="stats"><div class="stat" data-a="stat"><b>3+</b><small>Years</small></div><div class="stat" data-a="stat" style="--dl:.1s"><b>14</b><small>Projects</small></div><div class="stat" data-a="stat" style="--dl:.2s"><b>5</b><small>Companies</small></div></div></div>
 <div class="cards">{"".join(ecard(e) for e in EXP)}</div></div>
-<div class="tools"><div class="tools-h">{star2("#4026E8","#fff")}<div><span class="pill p-outline">Expertise</span><h2 class="h2">Where Ideas <span class="hl">Take Shape</span></h2><p class="sub">The tools I trust to turn every idea into something real.</p></div>{star2("#4026E8","#fff")}</div>
+<div class="tools" data-a="tools"><div class="tools-h">{star2("#4026E8","#fff")}<div><span class="pill p-outline" data-a="pill">Expertise</span><h2 class="h2 words">Where Ideas <span class="hl">Take Shape</span></h2><p class="sub" data-a="sub">The tools I trust to turn every idea into something real.</p></div>{star2("#4026E8","#fff")}</div>
 <div class="mq">{toolrow(R1)}{toolrow(R2,"r")}</div></div>
 </section>
 
-<section class="testi"><div class="head"><div><span class="pill p-lime">Kind Words</span><div class="tg"><h2 class="h2 hl">Through Their Eyes</h2><p class="sub">A few words from the people I’ve had the pleasure of working with</p></div></div></div>
+<section class="testi"><div class="head"><div><span class="pill p-lime" data-a="pill">Kind Words</span><div class="tg"><h2 class="h2 hl words">Through Their Eyes</h2><p class="sub" data-a="sub">A few words from the people I’ve had the pleasure of working with</p></div></div></div>
 <div class="ttrack" id="testi"><div class="trow">{"".join(tcard(t) for t in TESTI)}</div></div>
 <div class="dots" data-dots="#testi" data-item=".tc"></div></section>
 
-<section class="about"><div class="about-row"><div class="about-tx"><div class="hd"><span class="pill p-blue">Off the Clock</span>
+<section class="about"><div class="about-row"><div class="about-tx"><div class="hd" data-a="up24"><span class="pill p-blue">Off the Clock</span>
 <div class="tg"><h2>Hi, I'm Usama 👋<br><span class="hl">Nice to Meet You.</span></h2>
 <p class="p">I'm Usama, a designer from Egypt. I started with Computer Science and graphic design, and somewhere along the way, I found my place in UX. But there's a lot more to me than screens. I love working with people and sharing what I learn with them.</p></div>
 <p class="st">The rest of the story is one click away.</p></div>
 <div class="chips"><span class="chip">Coffee first</span><span class="chip">Sea person</span><span class="chip">Love teaching &amp; public speaking</span></div>
 <a class="btn b-lime sh-blue" href="/about">Get to Know Me</a></div>
-<div class="portrait"><img class="ph" src="{I}Ep8guwkLpoYSFV2FqUXW5oQiKw.png?scale-down-to=1024" alt="Usama Allam" loading="lazy"><div class="badge">{STAR("#4026E8")}{STAR("#D6F24E")}</div></div>
+<div class="portrait"><img data-a="photo" class="ph" src="{I}Ep8guwkLpoYSFV2FqUXW5oQiKw.png?scale-down-to=1024" alt="Usama Allam" loading="lazy"><div class="badge">{STAR("#4026E8")}{STAR("#D6F24E")}</div></div>
 </div></section>
 {cta()}'''
 
