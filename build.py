@@ -136,7 +136,7 @@ def tcard(t):
 
 home=f'''
 <section class="hero"><i class="noise" style="opacity:1"></i><div class="hero-main">
-<div class="video"><video src="https://framerusercontent.com/assets/oipfiVBng6ZYwvJY3ARIknXW5M.mp4" data-m="https://framerusercontent.com/assets/5lXmZnoZfuUikXDNPAnuk3FLQA.mp4" poster="{I}1G7F7azIRlFd3wJ7ciaPYkzlh4.jpg?scale-down-to=1024" autoplay muted loop playsinline preload="metadata"></video></div>
+<div class="video"><video id="hv" autoplay muted loop playsinline preload="auto"></video><script>(function(){{var v=document.getElementById("hv"),m=matchMedia("(max-width:1199.98px)").matches;v.poster=m?"https://framerusercontent.com/images/WrlSupZX0vv03aTnbaOOlksxrIM.jpg?width=1280&height=640":"{I}1G7F7azIRlFd3wJ7ciaPYkzlh4.jpg?scale-down-to=1024";v.src=m?"https://framerusercontent.com/assets/5lXmZnoZfuUikXDNPAnuk3FLQA.mp4":"https://framerusercontent.com/assets/oipfiVBng6ZYwvJY3ARIknXW5M.mp4";}})()</script></div>
 <div class="copy">{star2("#000","#D6F24E")}<div class="copy-row"><div>
 <h1 class="words">Passion for Pixels<br>Mind for Products</h1>
 <p>I'm <span class="hl">Usama Allam</span>, a Product Designer with a passion <br>for pixels and a mind for products, turning complex problems <br>into meaningful experiences.</p></div>
