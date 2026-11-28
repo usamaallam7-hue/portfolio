@@ -415,3 +415,20 @@ html,body{overflow-x:clip}
  .portrait .ph{aspect-ratio:720/867;border-radius:32px}
  .badge{display:none}
 }
+
+.mb{display:none}
+@media(max-width:1199.98px){
+ .mb{display:inline}
+ .h2{font-size:32px}
+ .copy p{font-weight:400}
+ .copy-btns .btn{padding:15.5px 12px}
+ .sub{max-width:none}
+ .exp-head>div,.testi .head>div{width:100%}
+ .tl{font-size:17px;padding:10px 24px 10px 10px;gap:14px}
+ .tl i{width:56px;height:56px}
+ .tl i img{width:32px;height:32px}
+ .tl i svg{height:28px}
+ .tc{width:300px;min-height:617px;border-radius:32px;font-size:14px}
+ .chip{padding:8.5px 16px}
+ .cta-in p{max-width:none;font-size:16px}
+}

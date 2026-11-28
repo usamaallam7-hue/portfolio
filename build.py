@@ -149,10 +149,10 @@ home=f'''
 </div></div>{ticker()}</section>
 
 <section class="exp"><div class="exp-top">
-<div class="exp-head"><div><span class="pill p-outline" data-a="pill">Experience</span><div class="tg"><h2 class="h2 words">Where I’ve Made an Impact</h2><p class="sub" data-a="sub">Every experience added a new perspective to the way I think, design, and collaborate</p></div></div>
+<div class="exp-head"><div><span class="pill p-outline" data-a="pill">Experience</span><div class="tg"><h2 class="h2 words">Where I’ve <br class="mb">Made an Impact</h2><p class="sub" data-a="sub">Every experience added a new perspective to the way I think, design, and collaborate</p></div></div>
 <div class="stats"><div class="stat" data-a="stat"><b>3+</b><small>Years</small></div><div class="stat" data-a="stat" style="--dl:.1s"><b>14</b><small>Projects</small></div><div class="stat" data-a="stat" style="--dl:.2s"><b>5</b><small>Companies</small></div></div></div>
 <div class="cards">{"".join(ecard(e) for e in EXP)}</div></div>
-<div class="tools" data-a="tools"><div class="tools-h">{star2("#4026E8","#fff")}<div><span class="pill p-outline" data-a="pill">Expertise</span><h2 class="h2 words">Where Ideas <span class="hl">Take Shape</span></h2><p class="sub" data-a="sub">The tools I trust to turn every idea into something real.</p></div>{star2("#4026E8","#fff")}</div>
+<div class="tools" data-a="tools"><div class="tools-h">{star2("#4026E8","#fff")}<div><span class="pill p-outline" data-a="pill">Expertise</span><h2 class="h2 words">Where Ideas <br class="mb"><span class="hl">Take Shape</span></h2><p class="sub" data-a="sub">The tools I trust to turn every idea into something real.</p></div>{star2("#4026E8","#fff")}</div>
 <div class="mq">{toolrow(R1)}{toolrow(R2,"r")}</div></div>
 </section>
 
