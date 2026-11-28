@@ -1,52 +1,54 @@
-// Mobile drawer
-const burger = document.querySelector('.burger');
-const drawer = document.querySelector('.drawer');
-burger?.addEventListener('click', () => drawer.classList.toggle('open'));
+// Mobile menu
+const nav = document.querySelector('.nav');
+document.querySelector('.burger')?.addEventListener('click', () => nav.classList.toggle('open'));
 
-// Duplicate ticker content so the marquee loops seamlessly
-document.querySelectorAll('[data-loop]').forEach(el => { el.innerHTML += el.innerHTML; });
+// Liquid nav indicator: slides to hovered link, springs back to the active one
+const links = document.querySelector('.links');
+if (links) {
+  const ind = links.querySelector('.ind'), active = links.querySelector('a.on');
+  const go = a => { ind.style.left = a.offsetLeft + 'px'; ind.style.width = a.offsetWidth + 'px'; links.querySelectorAll('a').forEach(x => x.classList.toggle('on', x === a)); };
+  let t; const back = () => { t = setTimeout(() => active && go(active), 150); };
+  links.querySelectorAll('a').forEach(a => a.addEventListener('mouseenter', () => { clearTimeout(t); go(a); }));
+  links.addEventListener('mouseleave', back);
+  if (active) { ind.style.transition = 'none'; go(active); requestAnimationFrame(() => ind.style.transition = ''); }
+  else ind.style.opacity = 0;
+}
 
-// Project arrows (desktop)
-const pTrack = document.querySelector('#projects');
-document.querySelectorAll('[data-scroll]').forEach(b => b.addEventListener('click', () => {
-  const card = pTrack.querySelector('.p-card');
-  pTrack.scrollBy({ left: (card.offsetWidth + 24) * +b.dataset.scroll, behavior: 'smooth' });
+// Seamless loops: repeat each running strip so it always fills the row
+document.querySelectorAll('[data-loop]').forEach(row => {
+  const run = row.firstElementChild;
+  while (row.scrollWidth < innerWidth * 2.2) row.appendChild(run.cloneNode(true));
+});
+
+// Project arrows
+const track = document.querySelector('#projects');
+document.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => {
+  track.scrollBy({ left: (track.querySelector('.pc').offsetWidth + 32) * +b.dataset.dir, behavior: 'smooth' });
 }));
 
-// Dots for swipe carousels (mobile)
-function dots(track, itemSel, holder) {
-  const items = [...track.querySelectorAll(itemSel)].filter(i => !i.hasAttribute('data-clone'));
-  holder.innerHTML = items.map(() => '<button aria-label="Go to slide"></button>').join('');
+// Dots for mobile swipe carousels
+document.querySelectorAll('[data-dots]').forEach(holder => {
+  const t = document.querySelector(holder.dataset.dots);
+  const items = [...t.querySelectorAll(holder.dataset.item)].filter(i => !i.hasAttribute('data-clone'));
+  holder.innerHTML = items.map(() => '<button aria-label="Slide"></button>').join('');
   const btns = [...holder.children];
-  const update = () => {
-    const x = track.scrollLeft, w = items[0].offsetWidth + 24;
-    const i = Math.min(items.length - 1, Math.round(x / w));
-    btns.forEach((b, j) => b.classList.toggle('on', j === i));
-  };
-  btns.forEach((b, i) => b.addEventListener('click', () => track.scrollTo({ left: items[i].offsetLeft - 20, behavior: 'smooth' })));
-  track.addEventListener('scroll', update, { passive: true });
-  update();
-}
-document.querySelectorAll('[data-dots]').forEach(h => dots(document.querySelector(h.dataset.dots), h.dataset.item, h));
+  const upd = () => { const i = Math.min(items.length - 1, Math.round(t.scrollLeft / (items[0].offsetWidth + 16))); btns.forEach((b, j) => b.classList.toggle('on', i === j)); };
+  btns.forEach((b, i) => b.addEventListener('click', () => t.scrollTo({ left: items[i].offsetLeft - 20, behavior: 'smooth' })));
+  t.addEventListener('scroll', upd, { passive: true }); upd();
+});
 
-// Testimonials: smooth auto-scroll on desktop, eased stop on hover
-const tWrap = document.querySelector('.t-track');
-const tRow = document.querySelector('.t-row');
-if (tWrap && tRow) {
-  [...tRow.children].forEach(c => { const k = c.cloneNode(true); k.setAttribute('data-clone', ''); tRow.appendChild(k); });
+// Testimonials: smooth auto-scroll (desktop), eased stop on hover
+const tt = document.querySelector('.ttrack'), tr = document.querySelector('.trow');
+if (tt && tr) {
+  [...tr.children].forEach(c => { const k = c.cloneNode(true); k.setAttribute('data-clone', ''); k.setAttribute('aria-hidden', 'true'); tr.appendChild(k); });
   const MQ = matchMedia('(min-width: 810px)');
   let x = 0, v = 0, target = 28, last = performance.now();
-  tWrap.addEventListener('mouseenter', () => target = 0);
-  tWrap.addEventListener('mouseleave', () => target = 28);
-  (function loop(t) {
-    const dt = Math.min(64, t - last) / 1000; last = t;
-    if (MQ.matches) {
-      v += (target - v) * 0.06;
-      x -= v * dt;
-      const half = tRow.scrollWidth / 2;
-      if (-x >= half) x += half;
-      tRow.style.transform = `translate3d(${x}px,0,0)`;
-    }
+  tt.addEventListener('mouseenter', () => target = 0);
+  tt.addEventListener('mouseleave', () => target = 28);
+  const loop = now => {
+    const dt = Math.min(64, now - last) / 1000; last = now;
+    if (MQ.matches) { v += (target - v) * 0.06; x -= v * dt; const half = tr.scrollWidth / 2; if (-x >= half) x += half; tr.style.transform = `translate3d(${x}px,0,0)`; }
     requestAnimationFrame(loop);
-  })(last);
+  };
+  requestAnimationFrame(loop);
 }

@@ -16,46 +16,38 @@ WA="https://wa.me/201040420017"
 CV="https://framerusercontent.com/assets/5y53IQi76cXEf5RMGfH3XDN3C7I.pdf"
 LINKS=[("Home","/"),("Work","/work"),("Experiments","/experiments"),("About me","/about")]
 
-def nav(active):
-    l="".join(f'<a href="{h}" class="{"active" if n==active else ""}">{n}</a>' for n,h in LINKS)
-    d="".join(f'<a href="{h}">{n}<span>→</span></a>' for n,h in LINKS)
-    return f'''<header class="nav"><div class="container nav-inner">
-<a href="/" class="nav-logo">Allam<span class="hl">.Studio</span></a>
-<nav class="nav-links">{l}</nav>
-<div class="nav-actions">
-<a class="icon-btn" href="https://www.behance.net/Usamallam" target="_blank" aria-label="Behance">{ICON["behance"]}</a>
-<a class="icon-btn" href="https://www.linkedin.com/in/usamallam/" target="_blank" aria-label="LinkedIn">{ICON["linkedin"]}</a>
-<a class="icon-btn" href="{EMAIL}" aria-label="Email">{ICON["gmail"]}</a>
-<a class="btn btn-outline" href="{CV}" target="_blank">{ICON["download"]}Download CV</a>
-<a class="btn btn-outline" href="{WA}" target="_blank">Let’s Talk</a>
-</div>
-<button class="burger" aria-label="Menu"><span></span><span></span></button>
-</div></header>
-<div class="drawer">{d}</div>'''
 
-def ticker(): 
-    return f'<div class="ticker"><div class="ticker-track" data-loop>'+("<span>Available for New Challenges!</span>"+TICK_STAR)*4+'</div></div>'
+FIGMA='<svg viewBox="0 0 38 57"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>'
+FRAMER='<svg viewBox="0 0 16 24"><path d="M0 0h16v8H8zM0 8h8l8 8H0zM0 16h8v8z" fill="#000"/></svg>'
+def star2(back,front): return f'<div class="star2">{STAR(back)}{STAR(front)}</div>'
+def circ(href,key,label,blank=True): return f'<a class="circle" href="{href}"{" target=\"_blank\" rel=\"noopener\"" if blank else ""} aria-label="{label}">{ICON[key]}</a>'
+
+def nav(active):
+    l="".join(f'<a href="{h}" class="{"on" if n==active else ""}">{n}</a>' for n,h in LINKS)
+    d="".join(f'<a href="{h}">{n}<span>→</span></a>' for n,h in LINKS)
+    return f'''<header class="nav"><div class="nav-in">
+<a href="/" class="logo">Allam<span class="hl">.Studio</span></a>
+<nav class="links"><span class="ind"></span>{l}</nav>
+<div class="actions">{circ("https://www.behance.net/Usamallam","behance","Behance")}{circ("https://www.linkedin.com/in/usamallam/","linkedin","LinkedIn")}{circ(EMAIL,"gmail","Email",False)}
+<a class="btn b-outline" href="{CV}" target="_blank">{ICON["download"]}Download CV</a><a class="btn b-outline" href="{WA}" target="_blank">Let’s Talk</a></div>
+<button class="burger" aria-label="Menu"><i></i><i></i></button></div><nav class="drawer">{d}</nav></header>'''
+
+def ticker():
+    return '<div class="ticker" data-loop><div class="t">'+("<span>Available for New Challenges!</span>"+TICK_STAR)*3+'</div></div>'
 
 def cta():
-    return f'''{ticker()}<section class="cta-wrap"><div class="container"><div class="cta-card">
-<span class="pill pill-purple">Let’s work together</span>
-<h2>Looking for a product designer</h2>
-<p>Whether it’s a full-time role, a project, or a quick chat about design, my inbox is always open.</p>
-<div class="cta-btns"><a class="btn btn-white" href="{WA}" target="_blank">Let’s talk</a><a class="btn btn-lime" href="{CV}" target="_blank">{ICON["download"]}Download CV</a></div>
+    return f'''{ticker()}<section class="cta"><div class="cta-card"><div class="cta-in">
+<span class="pill">Let’s work together</span><div class="tg"><h2>Looking for a product designer</h2>
+<p>Whether it’s a full-time role, a project, or a quick chat about design, my inbox is always open.</p></div>
+<div class="cta-btns"><a class="btn b-white" href="{WA}" target="_blank">Let’s talk</a><a class="btn b-lime" href="{CV}" target="_blank">{ICON["download"]}Download CV</a></div>
 </div></div></section>'''
 
 def footer():
-    return f'''<footer class="footer"><div class="container">
-<div class="top"><div><h5>Explore</h5><div class="links"><a href="/work">Work</a><a href="/about">About</a><a href="/experiments">Experiments</a></div></div>
-<div><h6>Let's Connect</h6><div class="icons">
-<a class="icon-btn" href="https://www.behance.net/Usamallam" target="_blank" aria-label="Behance">{ICON["behance"]}</a>
-<a class="icon-btn" href="https://www.linkedin.com/in/usamallam/" target="_blank" aria-label="LinkedIn">{ICON["linkedin"]}</a>
-<a class="icon-btn" href="{WA}" target="_blank" aria-label="WhatsApp">{ICON["whatsapp"]}</a>
-<a class="icon-btn" href="{EMAIL}" aria-label="Email">{ICON["gmail"]}</a>
-<a class="btn btn-outline" href="{CV}" target="_blank">{ICON["download"]}Download CV</a></div></div></div>
-<hr><div class="wordmark">Allam <span class="hl">Studio</span></div>
-<div class="bottom"><span>© 2026 Usama Allam</span><span>Designed &amp; built by Usama Allam</span></div>
-</div></footer>'''
+    return f'''<footer class="footer"><div class="ft"><div class="ex"><b>EXPLORE</b><div class="lk"><a href="/work">Work</a><a href="/about">About</a><a href="/experiments">Experiments</a></div></div>
+<div class="fo"><b>Let's Connect</b><div class="ic">{circ("https://www.behance.net/Usamallam","behance","Behance")}{circ("https://www.linkedin.com/in/usamallam/","linkedin","LinkedIn")}{circ(WA,"whatsapp","WhatsApp")}{circ(EMAIL,"gmail","Email",False)}
+<a class="btn b-outline" href="{CV}" target="_blank">{ICON["download"]}Download CV</a></div></div></div>
+<div class="divider"></div><div class="wm">Allam <span class="hl">Studio</span></div>
+<div class="fb"><span>© 2026 Usama Allam</span><span>Designed &amp; built by Usama Allam</span></div></footer>'''
 
 def page(title, active, body, desc="Usama Allam — Product Designer"):
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -66,7 +58,6 @@ def page(title, active, body, desc="Usama Allam — Product Designer"):
 {nav(active)}<main>{body}</main>{footer()}
 <script src="/assets/main.js" defer></script></body></html>'''
 
-# ---------- Home ----------
 PROJECTS=[
  ("dento-lab","purple","3SE4kMdDdmJQfdIZDyGMjplM.svg",["Saas","Workflow Management","B2B"],"Dento Lab System","Dento Lab is a digital platform that connects dentists with dental laboratories, bringing their collaboration into one streamlined workflow. It helps simplify communication, manage cases, and coordinate dental lab processes in one place.","Company : Eng Techno","Meeting Access Only","p0quVFPXZV9xaoJbmNPWyPOLuHI.png"),
  ("hemaya","lime","qBjozLZw7IkOi4AmijpKiW8768M.png",["UX Research","Mobile App","UI Design"],"Hemaya App Solution","A government reporting app that makes reporting crimes and violations safer and more accessible.","Project Type : Personal","View Case Study","8IUZwRqFWCFXKAZhDBFEG6CCJRQ.png"),
@@ -74,12 +65,6 @@ PROJECTS=[
  ("ain","lime",None,["Location Monitoring","Mobile App"],"Ain Tracking System","Ain is an IoT-powered tracking solution that enhances safety for businesses and parents through real-time location tracking, zone monitoring, and emergency notifications.","Project Type : Personal","View Case Study","ME1Towo2wwIAgZeU1o3y2GKBNLM.png"),
  ("bookoo","purple","aCeNGuKD7c0v6G3Waj7sYQLkc0.png",["E-commerce","Dashboard","Website builder"],"BOOKOO","Designed an e-commerce website builder that helps Egyptian SMEs create online stores and manage their products, offers, promotions, and business activities","Project Type : Freelance","View Case Study","kMUsdWFkVsmtnszqKKRUWKabv8.png"),
 ]
-def pcard(p):
-    slug,c,logo,tags,t,d,m,b,cov=p
-    lg=f'<img class="logo" src="{I}{logo}?scale-down-to=256" alt="" loading="lazy">' if logo else '<span></span>'
-    return f'''<a class="p-card {c}" href="/work/{slug}"><div class="content">{lg}<div><div class="tags">{"".join(f'<span class="tag">{x}</span>' for x in tags)}</div>
-<h3>{t}</h3><p class="desc">{d}</p><p class="meta">{m}</p></div><span class="btn btn-lime">{b}</span></div>
-<img class="cover" src="{I}{cov}?scale-down-to=1024" alt="{t}" loading="lazy"></a>'''
 
 EXP=[("Tremoloo","UI/UX Designer","Jul 2026 – Present","GAe82GJ6FoWfbngoxhsJQiYJ4.jpeg","big now"),
  ("EngTechno","UI/UX Designer","Mar 2026 – Jul 2026","mdwfVKzkh1YNHVoXCRT2XzeuSg.jpeg","big"),
@@ -109,48 +94,80 @@ TESTI=[
 ("blue","Ammar Yasser","Founder of Eng Techno","Usama, you're genuinely one of the best UI/UX designers I've had the pleasure of working with.\nNot just because of your design skills, but also because of your commitment, dedication, and the extra value you always bring to the work. You pay attention to the little details, take ownership of what you do, and are always willing to go the extra mile to make sure everything turns out as good as possible.\nIt's always great working with someone who genuinely cares about the quality of the work and is constantly looking for ways to make things better. I truly appreciate the effort and passion you bring to every project."),
 ("yellow","Omar Khaled","Product Designer at Cyshield","Usama, you're genuinely one of the best people I've had the pleasure of working with. Your business mindset is exceptional, and you bring a unique and professional perspective to design.\nYou have a great ability to look beyond the visual side of things, understand the bigger picture, and connect design decisions with real business needs.\nHonestly, the way you think, analyze problems, and approach challenges is something I've learned a lot from and truly benefited from. I particularly appreciate how you look at things from different perspectives, ask the right questions, and always try to find meaningful solutions rather than just focusing on the obvious. Working with you has been a genuinely valuable experience, both professionally and personally."),
 ]
-def initials(n): return "".join(w[0] for w in n.split()[:2])
+
+TESTI=[
+("blue","Abdo El Gohary","Lead Product Designer & COO at Eng Techno","I had the pleasure of working with Usama on the Dento Lab project he was the responsible UX/UI designer at EngTechno where I was his direct manager.\nUsama consistently impressed me with his strong skills, professionalism, and ability to deliver high-quality work within very tight timelines. He is a fast learner, highly responsive, and exceptionally good at turning requirements and feedback into great outcomes without compromising quality.\n\nWhat I particularly appreciated was his excellent communication, collaborative attitude, and ownership of his work. He was always easy to work with, open to feedback, and proactive in keeping things moving.\nUsama is someone you can genuinely rely on to get things done efficiently and deliver great results.\nI highly recommend him and would be happy to work with him again!"),
+("black","Hussien Gaber","Founder of Tremoloo Studio","Usama is one of the people I’m really glad I got to know. We worked on some heavy stuff together, and he was always very open to feedback, because he sees the end goal we’re trying to reach rather than seeing feedback as criticism of the work or of him personally. That’s rare to find, even in people who’ve been working for a while; it’s usually something they struggle with.\n\nHe carried solid projects with the team, and they managed to deliver really high quality in record time. He learns fast and handles clients really well.\n\nI genuinely recommend him for whatever the opportunity is and whatever the team. I’m confident he has the skill set and the flexibility to adapt to new requirements. And honestly, I’m glad I got to know him on a personal level, even before work."),
+("yellow","Ahmed Abaza","Senior Product Designer at Tawuniya","I worked with Usama early in my career, and we grew, learned, and built our skills together.\n\nOne thing that always stood out about him was his ability to pitch new ideas, connect design decisions to business goals, and present his work in a way that gets stakeholders excited and on board.\n\nI’ve always admired how he could turn design work into a compelling business story. Wishing my friend Usama nothing but success in his career and everything that comes his way!"),
+("black","Walaa Mohamed","UX Design Lead at Tremoloo Studio","I had the pleasure of working with Usama from the very start of a project, and he was a big part of building it from the ground up.\n\nUsama is patient and a genuinely good listener. He listens more than he talks, and that made him easy to work with and quick to understand what the project really needed.\n\nHe’s respectful, easygoing, and always brought a positive, collaborative energy to the team. What stood out most was how he took ownership from day one.\n\nI never felt he was hesitant or afraid of the responsibility. Whenever we faced a challenge, he handled it calmly and adapted without losing momentum.\n\nI’d personally love to work with Usama again on future projects, and I’m confident he’ll be a real asset to any team he joins."),
+("blue","Ammar Yasser","Founder of Eng Techno","Usama, you're genuinely one of the best UI/UX designers I've had the pleasure of working with.\nNot just because of your design skills, but also because of your commitment, dedication, and the extra value you always bring to the work. You pay attention to the little details, take ownership of what you do, and are always willing to go the extra mile to make sure everything turns out as good as possible.\nIt's always great working with someone who genuinely cares about the quality of the work and is constantly looking for ways to make things better. I truly appreciate the effort and passion you bring to every project."),
+("yellow","Omar Khaled","Product Designer at Cyshield","Usama, you're genuinely one of the best people I've had the pleasure of working with. Your business mindset is exceptional, and you bring a unique and professional perspective to design.\nYou have a great ability to look beyond the visual side of things, understand the bigger picture, and connect design decisions with real business needs.\nHonestly, the way you think, analyze problems, and approach challenges is something I've learned a lot from and truly benefited from. I particularly appreciate how you look at things from different perspectives, ask the right questions, and always try to find meaningful solutions rather than just focusing on the obvious. Working with you has been a genuinely valuable experience, both professionally and personally."),
+]
+
+
+BRANDS={"dento-lab":("jHTl69ofkrEUvZoSjjQ43QFqT2w.png",""),"hemaya":("qBjozLZw7IkOi4AmijpKiW8768M.png","sm"),"bookoo":("aCeNGuKD7c0v6G3Waj7sYQLkc0.png","")}
+def pcard(p):
+    slug,c,_logo,tags,t,d,m,b,cov=p
+    br=BRANDS.get(slug)
+    lg=f'<img class="brand {br[1]}" src="{I}{br[0]}?scale-down-to=512" alt="" loading="lazy">' if br else '<span></span>'
+    return f'''<a class="pc {c}" href="/work/{slug}"><div class="c">{lg}<div class="d"><div><div class="tags">{"".join(f'<span class="tag">{x}</span>' for x in tags)}</div>
+<div class="tx"><h3>{t}</h3><p class="desc">{d}</p><p class="meta">{m}</p></div></div><span class="go">{b}</span></div></div>
+<div class="im"><img src="{I}{cov}?scale-down-to=1024" alt="{t}" loading="lazy"></div></a>'''
+
+def ecard(e):
+    n,r,d,img,cls=e
+    now=f'<div class="nowst">{STAR("#17161A")}<span>NOW</span></div>' if "now" in cls else ""
+    return f'<div class="ec {cls}"><div class="tp"><img class="av" src="{I}{img}?scale-down-to=256" alt="{n}" loading="lazy">{now}</div><div class="in"><h4>{n}</h4><p class="r">{r}</p><p class="dt">{d}</p></div></div>'
+
+ADOBE=f'<img src="{I}cnaG0hgDiEp0ZZuEZ57KmJg.png?scale-down-to=128" alt="">'
+TOOLS={"Adobe Photoshop":ADOBE,"Figma":FIGMA,"Framer":FRAMER,"Adobe Premiere Pro":ADOBE,
+ "Claude":f'<img src="{I}Hh2EOAwsAVHuzlIdbF4zmemZLE.png?scale-down-to=128" alt="">',"Visual Studio Code":f'<img src="{I}Qa8tlgJnWqFAAqbmTZoyKVPI6U.png?scale-down-to=128" alt="">'}
+def toolrow(order,rev=""): return f'<div class="row {rev}" data-loop><div class="run">'+"".join(f'<span class="tl"><i>{TOOLS[t]}</i>{t}</span>' for t in order)+'</div></div>'
+R1=["Adobe Photoshop","Figma","Framer","Adobe Premiere Pro","Claude","Visual Studio Code"]
+R2=["Claude","Adobe Premiere Pro","Visual Studio Code","Figma","Framer","Adobe Photoshop"]
+
+AVATARS={"Abdo El Gohary":"f4XUrQZ9nYpGjrBVZdT87JM.png","Hussien Gaber":"IiPCGBTL1d5h11ZfpcihWQsTAIQ.png","Ahmed Abaza":"WXZJ6kVg3dIATdQ66WbqZjsAYI.png","Walaa Mohamed":"51Q3XNrme6NBgKlGnqlFCnW6zwk.png","Ammar Yasser":"q6zljZjeIey3nIMbVm0W7kfKc.png","Omar Khaled":"BYiC7Spt85glKMF7jzZUiFkd9c.png"}
 def tcard(t):
     c,n,r,q=t
-    return f'<div class="t-card {c}"><div class="who"><span style="width:44px;height:44px;border-radius:50%;background:var(--lime);color:var(--dark);display:grid;place-items:center;font-weight:800;flex-shrink:0">{initials(n)}</span><div><b>{n}</b><small>{r}</small></div></div><div>{q}</div></div>'
+    c={"yellow":"white"}.get(c,c)
+    return f'<div class="tc {c}"><div class="who"><img class="av" src="{I}{AVATARS[n]}?scale-down-to=256" alt="{n}" loading="lazy"><div><b>{n}</b><small>{r}</small></div></div><div class="q">{q}</div></div>'
 
 home=f'''
-<section class="hero"><div class="container">
-<div class="hero-video"><video src="https://framerusercontent.com/assets/oipfiVBng6ZYwvJY3ARIknXW5M.mp4" poster="{I}1G7F7azIRlFd3wJ7ciaPYkzlh4.jpg" autoplay muted loop playsinline></video></div>
-<div class="hero-copy"><div><div class="star">{STAR("#D6F24E")}</div>
+<section class="hero"><div class="hero-main">
+<div class="video"><video src="https://framerusercontent.com/assets/oipfiVBng6ZYwvJY3ARIknXW5M.mp4" poster="{I}1G7F7azIRlFd3wJ7ciaPYkzlh4.jpg?scale-down-to=1024" autoplay muted loop playsinline preload="metadata"></video></div>
+<div class="copy">{star2("#000","#D6F24E")}<div class="copy-row"><div>
 <h1>Passion for Pixels<br>Mind for Products</h1>
-<p>I'm <b>Usama Allam</b>, a Product Designer with a passion for pixels and a mind for products, turning complex problems into meaningful experiences.</p></div>
-<div class="hero-btns"><a class="btn btn-lime" href="{WA}" target="_blank">Let's Talk Together</a><a class="btn btn-dark" href="/work">Explore My Work</a></div></div>
-</div></section>
-{ticker()}
-<section class="sec-dark sec-pad">
-<div class="container sec-head"><div><h2>Selected <span class="hl">Work</span></h2><p>A collection of ideas, challenges, and digital experiences shaped <span class="hl">through design and problem solving</span></p></div>
-<div class="arrows"><button data-scroll="-1" aria-label="Previous">{ICON["left"]}</button><button data-scroll="1" aria-label="Next">{ICON["right"]}</button></div></div>
+<p>I'm <span class="hl">Usama Allam</span>, a Product Designer with a passion for pixels and a mind for products, turning complex problems into meaningful experiences.</p></div>
+<div class="copy-btns"><a class="btn b-lime" href="{WA}" target="_blank">Let's Talk Together</a><a class="btn b-ink" href="/work">Explore My Work</a></div></div></div>
+</div>{ticker()}</section>
+
+<section class="work"><div class="work-pin">
+<div class="head"><div><h2 class="h2 hl">Selected Work</h2><p class="sub">A collection of ideas, challenges, and digital experiences shaped <span class="hl">through design and problem solving</span></p></div>
+<div class="arrows"><button data-dir="-1" aria-label="Previous">{ICON["left"]}</button><button data-dir="1" aria-label="Next">{ICON["right"]}</button></div></div>
 <div class="track" id="projects">{"".join(pcard(p) for p in PROJECTS)}</div>
-<div class="dots" data-dots="#projects" data-item=".p-card"></div>
-<div class="center"><a class="btn btn-white" href="/work">View All Projects</a></div>
-</section>
-{ticker()}
-<section class="sec-purple sec-pad"><div class="container">
-<div class="sec-head"><div><span class="pill pill-outline">Experience</span><h2 style="margin-top:16px">Where I’ve Made an Impact</h2><p>Every experience added a new perspective to the way I think, design, and collaborate</p></div>
+<div class="dots" data-dots="#projects" data-item=".pc"></div>
+<a class="btn b-white sh-blue" href="/work" style="padding:20px 32px">View All Projects</a>
+</div>{ticker()}</section>
+
+<section class="exp"><div class="exp-top">
+<div class="exp-head"><div><span class="pill p-outline">Experience</span><div class="tg"><h2 class="h2">Where I’ve Made an Impact</h2><p class="sub">Every experience added a new perspective to the way I think, design, and collaborate</p></div></div>
 <div class="stats"><div class="stat"><b>3+</b><small>Years</small></div><div class="stat"><b>14</b><small>Projects</small></div><div class="stat"><b>5</b><small>Companies</small></div></div></div>
-<div class="exp-grid">{"".join(ecard(e) for e in EXP)}</div>
-<div class="tools"><div class="head"><span class="pill pill-outline">Expertise</span><h2>Where Ideas <span class="hl">Take Shape</span></h2><p class="lead">The tools I trust to turn every idea into something real.</p></div>
-<div class="marquee"><div class="row" data-loop>{tools(R1)}</div></div>
-<div class="marquee"><div class="row rev" data-loop>{tools(R2)}</div></div></div>
-</div></section>
-<section class="sec-dark sec-pad">
-<div class="container sec-head"><div><span class="pill pill-lime">Kind Words</span><h2 style="margin-top:16px">Through <span class="hl">Their Eyes</span></h2><p>A few words from the people I’ve had the pleasure of working with</p></div></div>
-<div class="t-track" id="testi"><div class="t-row">{"".join(tcard(t) for t in TESTI)}</div></div>
-<div class="dots" data-dots="#testi" data-item=".t-card"></div>
+<div class="cards">{"".join(ecard(e) for e in EXP)}</div></div>
+<div class="tools"><div class="tools-h">{star2("#4026E8","#fff")}<div><span class="pill p-outline">Expertise</span><h2 class="h2">Where Ideas <span class="hl">Take Shape</span></h2><p class="sub">The tools I trust to turn every idea into something real.</p></div>{star2("#4026E8","#fff")}</div>
+<div class="mq">{toolrow(R1)}{toolrow(R2,"r")}</div></div>
 </section>
-<section class="sec-dark sec-pad" style="padding-bottom:140px"><div class="container about">
-<div><span class="pill pill-purple">Off the Clock</span><h2>Hi, I'm Usama 👋<br><span class="hl">Nice to Meet You.</span></h2>
-<p>I'm Usama, a designer from Egypt. I started with Computer Science and graphic design, and somewhere along the way, I found my place in UX. But there's a lot more to me than screens. I love working with people and sharing what I learn with them.</p>
-<p class="story">The rest of the story is one click away.</p>
+
+<section class="testi"><div class="head"><div><span class="pill p-lime">Kind Words</span><div class="tg"><h2 class="h2 hl">Through Their Eyes</h2><p class="sub">A few words from the people I’ve had the pleasure of working with</p></div></div></div>
+<div class="ttrack" id="testi"><div class="trow">{"".join(tcard(t) for t in TESTI)}</div></div>
+<div class="dots" data-dots="#testi" data-item=".tc"></div></section>
+
+<section class="about"><div class="about-row"><div class="about-tx"><div class="hd"><span class="pill p-blue">Off the Clock</span>
+<div class="tg"><h2>Hi, I'm Usama 👋<br><span class="hl">Nice to Meet You.</span></h2>
+<p class="p">I'm Usama, a designer from Egypt. I started with Computer Science and graphic design, and somewhere along the way, I found my place in UX. But there's a lot more to me than screens. I love working with people and sharing what I learn with them.</p></div>
+<p class="st">The rest of the story is one click away.</p></div>
 <div class="chips"><span class="chip">Coffee first</span><span class="chip">Sea person</span><span class="chip">Love teaching &amp; public speaking</span></div>
-<a class="btn btn-lime" href="/about">Get to Know Me</a></div>
-<div class="portrait"><img class="photo" src="{I}Ep8guwkLpoYSFV2FqUXW5oQiKw.png?scale-down-to=1024" alt="Usama Allam" loading="lazy"><div class="badge">{STAR("#D6F24E")}</div></div>
+<a class="btn b-lime sh-blue" href="/about">Get to Know Me</a></div>
+<div class="portrait"><img class="ph" src="{I}Ep8guwkLpoYSFV2FqUXW5oQiKw.png?scale-down-to=1024" alt="Usama Allam" loading="lazy"><div class="badge">{STAR("#4026E8")}{STAR("#D6F24E")}</div></div>
 </div></section>
 {cta()}'''
 
