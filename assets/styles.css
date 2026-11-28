@@ -454,7 +454,7 @@ html,body{overflow-x:clip}
  .ec .in{padding-right:0}
  .ec.now .in{padding-right:56px}
  .about-tx .st{display:none}
- .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:350px;align-self:center}
+ .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
  .chip{text-align:center}
  .chip:nth-child(3){grid-column:span 2}
  .about-row .btn{margin-top:12px}
