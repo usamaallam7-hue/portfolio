@@ -372,3 +372,12 @@ body{padding-top:72px}
 .hero,.work,.testi,.about,.cta-card{position:relative}
 .noise{position:absolute;inset:0;pointer-events:none;z-index:0;background-size:250px 250px}
 .noise~*{position:relative;z-index:1}
+
+/* audit fixes */
+.copy p{max-width:none}
+.btn{padding:15.5px 27.5px}
+.ec{min-height:240px}
+.sub{max-width:760px}
+.tools .sub{max-width:455px;line-height:1.2}
+.cta-in p{max-width:520px;line-height:1.2}
+@media(max-width:809px){.copy p br{display:none}}

@@ -138,7 +138,7 @@ home=f'''
 <div class="video"><video src="https://framerusercontent.com/assets/oipfiVBng6ZYwvJY3ARIknXW5M.mp4" data-m="https://framerusercontent.com/assets/5lXmZnoZfuUikXDNPAnuk3FLQA.mp4" poster="{I}1G7F7azIRlFd3wJ7ciaPYkzlh4.jpg?scale-down-to=1024" autoplay muted loop playsinline preload="metadata"></video></div>
 <div class="copy">{star2("#000","#D6F24E")}<div class="copy-row"><div>
 <h1>Passion for Pixels<br>Mind for Products</h1>
-<p>I'm <span class="hl">Usama Allam</span>, a Product Designer with a passion for pixels and a mind for products, turning complex problems into meaningful experiences.</p></div>
+<p>I'm <span class="hl">Usama Allam</span>, a Product Designer with a passion<br>for pixels and a mind for products, turning complex problems<br>into meaningful experiences.</p></div>
 <div class="copy-btns"><a class="btn b-lime" href="{WA}" target="_blank">Let's Talk Together</a><a class="btn b-ink" href="/work">Explore My Work</a></div></div></div>
 </div>{ticker()}</section>
 
