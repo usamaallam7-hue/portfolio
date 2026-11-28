@@ -75,22 +75,9 @@
   function setup() {
     countUps();
 
-    /* ---------- 3. Tilt + image zoom on project cards ---------- */
-    var cards = [].slice.call(document.querySelectorAll('.pc, [data-framer-name="Project Card"]')).filter(function (c) { return !c.closest('[aria-hidden="true"]'); });
-    cards.forEach(function (c) {
-      c.style.transition = (c.style.transition ? c.style.transition + ', ' : '') + 'rotate .5s cubic-bezier(.22,1,.36,1)';
-      if (c.parentElement) c.parentElement.style.perspective = '1400px';
-      var imgs = c.querySelectorAll('img');
-      imgs.forEach(function (i) { i.style.transition = 'scale .7s cubic-bezier(.22,1,.36,1)'; i.dataset.fxNoPara = '1'; });
-      if (!fine) return;
-      c.addEventListener('pointermove', function (e) {
-        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        var ang = Math.min(4, Math.hypot(x, y) * 7);
-        c.style.rotate = (-y).toFixed(3) + ' ' + x.toFixed(3) + ' 0 ' + ang.toFixed(2) + 'deg';
-      });
-      c.addEventListener('pointerenter', function () { imgs.forEach(function (i) { i.style.scale = '1.05'; }); });
-      c.addEventListener('pointerleave', function () { c.style.rotate = ''; imgs.forEach(function (i) { i.style.scale = ''; }); });
-    });
+    /* ---------- 3. Project cards (Home): image zooms slightly on hover ---------- */
+    document.querySelectorAll('.pc img').forEach(function (i) { i.dataset.fxNoPara = '1'; });
+    document.querySelectorAll('[data-framer-name="Project Card"] img').forEach(function (i) { i.dataset.fxNoPara = '1'; });
 
     /* ---------- 4. Stagger for Home experience cards ---------- */
     document.querySelectorAll('.cards .ec').forEach(function (c, i) { c.style.transitionDelay = (i * 0.09) + 's'; setTimeout(function () { c.style.transitionDelay = ''; }, 2500 + i * 90); });
