@@ -13,7 +13,8 @@ for(const p of PAGES){
   h=h.replace(/<script[^>]*framer\.com\/edit[^>]*><\/script>/g,'')
      .replace(/<link rel="canonical"[^>]*>/g,'')
      .replace(/https:\/\/uallam-studio\.framer\.website/g,'https://usamaallam.vercel.app')
-     .replace(/<head>/,'<head>'+HEAD);
+     .replace(/<head>/,'<head>'+HEAD)
+     .replace(/<\/body>/,'<script src="/assets/fx.js" defer></script></body>');
   const f=path.join(OUT,p+'.html'); fs.mkdirSync(path.dirname(f),{recursive:true}); fs.writeFileSync(f,h);
   console.log('ok',p,h.length);
 }
