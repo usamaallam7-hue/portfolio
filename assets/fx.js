@@ -132,7 +132,7 @@
       if (i.dataset.fxNoPara || inLoop(i) || i.closest('[aria-hidden="true"], .portrait')) return false;
       var r = i.getBoundingClientRect(); if (r.width < 480 || r.height < 260) return false;
       var p = i.parentElement;
-      for (var n = 0; p && n < 4; n++, p = p.parentElement) { var o = getComputedStyle(p).overflow; if (o !== 'visible') { i._clip = p; return true; } }
+      for (var n = 0; p && n < 4; n++, p = p.parentElement) { var o = getComputedStyle(p).overflow; if (o !== 'visible') { var q = p.getBoundingClientRect(); if (Math.abs(q.width - r.width) < 12 && Math.abs(q.height - r.height) < 12) { i._clip = p; return true; } return false; } }
       return false;
     });
     var portrait = document.querySelector('.portrait');
