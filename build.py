@@ -110,7 +110,7 @@ def pcard(p):
     slug,c,_logo,tags,t,d,m,b,cov=p
     br=BRANDS.get(slug)
     lg=f'<img class="brand {br[1]}" src="{I}{br[0]}?scale-down-to=512" alt="" loading="lazy">' if br else '<span></span>'
-    return f'''<a class="pc {c}" href="/work/{slug}"><div class="c">{lg}<div class="d"><div><div class="tags">{"".join(f'<span class="tag{" w" if len(x)>11 else ""}">{x}</span>' for x in tags)}</div>
+    return f'''<a class="pc {c}" href="/work/{slug}"><div class="c">{lg}<div class="d"><div><div class="tags">{"".join(f'<span class="tag{" tw" if len(x)>11 else ""}">{x}</span>' for x in tags)}</div>
 <div class="tx"><h3>{t}</h3><p class="desc">{d}</p><p class="meta">{m}</p></div></div><span class="go">{b}</span></div></div>
 <div class="im"><img src="{I}{cov}?scale-down-to=1024" alt="{t}" loading="lazy"></div></a>'''
 
