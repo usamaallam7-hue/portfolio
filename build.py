@@ -131,7 +131,7 @@ AVATARS={"Abdo El Gohary":"f4XUrQZ9nYpGjrBVZdT87JM.png","Hussien Gaber":"IiPCGBT
 def tcard(t):
     c,n,r,q=t
     c={"yellow":"white"}.get(c,c)
-    return f'<div class="tc {c}"><div class="who"><img class="av" src="{I}{AVATARS[n]}?scale-down-to=256" alt="{n}" loading="lazy"><div><b>{n}</b><small>{r}</small></div></div><div class="q">{q}</div></div>'
+    return f'<div class="tc {c}"><div class="who"><img class="av" src="{I}{AVATARS[n]}?scale-down-to=256" alt="{n}" loading="lazy"><div><b>{n}</b><small>{r}</small></div></div><div class="q">{"".join("<p>"+x+"</p>" for x in q.split(chr(10)+chr(10)))}</div></div>'
 
 home=f'''
 <section class="hero"><i class="noise" style="opacity:1"></i><div class="hero-main">
