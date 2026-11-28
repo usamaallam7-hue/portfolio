@@ -439,3 +439,8 @@ html,body{overflow-x:clip}
  .tc .q p+p{margin-top:0}
  .ec,.ec.big{padding:14.5px 16px}
 }
+@media(max-width:1199.98px){
+ .cta-in{gap:12px}
+ .cta-in .pill{margin-bottom:20px}
+ .cta-btns{margin-top:8px}
+}
