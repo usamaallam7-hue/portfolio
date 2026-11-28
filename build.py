@@ -107,8 +107,8 @@ TESTI=[
 
 BRANDS={"dento-lab":("jHTl69ofkrEUvZoSjjQ43QFqT2w.png",""),"hemaya":("qBjozLZw7IkOi4AmijpKiW8768M.png","sm"),"bookoo":("aCeNGuKD7c0v6G3Waj7sYQLkc0.png","")}
 POS={"dento-lab":"0% 100%","hemaya":"50% 0%","first-step":"50% 50%","ain":"0% 100%","bookoo":"0% 100%"}
-MCOV={"hemaya":"XfdfQ2eaUqnMBPNwChEDRORz4TM.png"}
-MPOS={"hemaya":"50% 50%"}
+MCOV={}
+MPOS={}
 MORD={"dento-lab":[0,2,1],"ain":[1,0]}
 def pcard(p):
     slug,c,_logo,tags,t,d,m,b,cov=p
