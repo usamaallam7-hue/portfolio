@@ -484,3 +484,9 @@ html,body{overflow-x:clip}
  .pc .go{padding:11.5px 19.5px;line-height:1.2}
  .work .sub{max-width:520px}
 }
+/* arrows: same hover as the nav/footer circle icons */
+.arrows button{background:transparent;border:1.5px solid #fff;transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+.arrows button:hover{background:var(--lime);border:2px solid #000;box-shadow:4px 4px 0 0 #fff}
+.arrows button:hover path{stroke:var(--ink)}
+.arrows button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 0 #fff}
+.arrows button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
