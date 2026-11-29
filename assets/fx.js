@@ -124,3 +124,23 @@
 
   if (document.readyState === 'complete') setTimeout(setup, 300); else addEventListener('load', function () { setTimeout(setup, 300); });
 })();
+
+/* Case studies: no Behance gallery buttons; Dento Lab "Meeting Access Only" -> "View Case Study" */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = 'a[href*="behance.net/gallery"]{display:none!important}';
+  document.head.appendChild(st);
+  var re = /meeting access only/i;
+  function fix(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while ((n = w.nextNode())) if (re.test(n.nodeValue)) list.push(n);
+    list.forEach(function (t) {
+      var up = t.nodeValue === t.nodeValue.toUpperCase() && /[A-Z]/.test(t.nodeValue);
+      t.nodeValue = t.nodeValue.replace(/🔒\s*/, '').replace(re, up ? 'VIEW CASE STUDY' : 'View Case Study');
+    });
+  }
+  var busy = false;
+  function run() { if (busy) return; busy = true; fix(document.body); busy = false; }
+  run();
+  new MutationObserver(function () { run(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
