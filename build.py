@@ -253,7 +253,7 @@ _css=re.sub(r'/\*.*?\*/','',open('assets/styles.css').read(),flags=re.S)
 _navcss=(':root{--lime:#D6F24E;--blue:#4026E8;--ink:#141314;--dark:#17161A;--white:#fff;--pad:120px;--max:1200px}'
  '.nav,.nav *{box-sizing:border-box;margin:0;padding:0}.nav{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:16px;color:#fff;-webkit-font-smoothing:antialiased}'
  '.nav a{color:inherit;text-decoration:none}.nav button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}.nav img,.nav svg{display:block;max-width:100%}.hl{color:var(--lime)}'
- '[data-framer-name="Navbar"]{display:none!important}@media (max-width:1199.98px){body{padding-top:64px}}'
+ '[data-framer-name="Navbar"]{display:none!important}@media (max-width:1199.98px){html body{padding-top:64px!important;box-sizing:border-box}}'
  +_filter(_css))
 open('assets/nav.css','w').write(_navcss)
 def _act(p): return {'/work':'Work','/experiments':'Experiments','/about':'About me'}.get('/'+p.split('/')[0] if p else p,'Work')
