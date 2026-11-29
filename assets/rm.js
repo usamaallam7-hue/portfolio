@@ -91,10 +91,23 @@
       txt = clean(txt); if (!txt || !/[A-Za-z0-9\u0600-\u06FF]/.test(txt)) return; if (txt.length < 120) { if (seen[txt]) return; seen[txt] = 1; }
       flush(); out.push('<p>' + clean(html).replace(/ ([,.;:!?])/g, '$1') + '</p>');
     }
+    function lvl(e, t) {
+      if (!t || t.length > 90 || !/[A-Za-z\u0600-\u06FF]{3}/.test(t)) return 0;
+      var s = getComputedStyle(e), fs = parseFloat(s.fontSize), w = parseInt(s.fontWeight, 10) || 400;
+      return fs >= 40 ? 1 : fs >= 28 ? 2 : (fs >= 21 && w >= 600) ? 3 : 0;
+    }
+    function head(n, t) { if (seenH[t]) return; seenH[t] = 1; seen = {}; flush(); out.push({ h: n, t: t }); }
+    var HOST = { 'behance.net': 'Behance', 'linkedin.com': 'LinkedIn', 'medium.com': 'Medium', 'wa.me': 'WhatsApp', 'api.whatsapp.com': 'WhatsApp', 'dribbble.com': 'Dribbble', 'github.com': 'GitHub', 'x.com': 'X', 'twitter.com': 'X', 'instagram.com': 'Instagram' };
+    function linkName(a, t) {
+      if (/^mailto:/.test(a.href)) return t && !/^behance$/i.test(t) ? t : 'Email';
+      var host = ''; try { host = new URL(a.href).hostname.replace(/^www\./, ''); } catch (x) {}
+      var nice = HOST[host];
+      return nice && (!t || t.length < 3 || seen['@n' + t]) ? nice : (t || nice || host);
+    }
     function walk(e) {
       if (e.nodeType !== 1 || hidden(e)) return;
       var tag = e.tagName, m = /^H([1-6])$/.exec(tag);
-      if (m) { var t = clean(e.innerText || e.textContent); if (t && !seenH[t]) { seenH[t] = 1; seen = {}; flush(); out.push({ h: +m[1], t: t }); } return; }
+      if (m) { var t = clean(e.innerText || e.textContent); if (t) head(+m[1], t); return; }
       if (tag === 'IMG') {
         var src = e.currentSrc || e.src, r = e.getBoundingClientRect(), alt = clean(e.getAttribute('alt'));
         if (!src || imgs[src] || r.width < 160 || r.height < 100) return; imgs[src] = 1; flush();
@@ -111,16 +124,17 @@
           links.push('<li><a href="' + esc(e.href) + '">' + esc((me.label || 'Open') + ': ' + clean(hd.innerText || hd.textContent)) + '</a></li>'); flush();
           return;
         }
-        if (!e.querySelector('h1,h2,h3,h4,h5,h6,p,img')) {
-          var lt = clean(e.textContent) || e.getAttribute('aria-label') || '';
+        var at = clean(e.innerText || e.textContent);
+        if (!e.querySelector('h1,h2,h3,h4,h5,h6,img') && at.length <= 60) {
+          var lt = linkName(e, at || e.getAttribute('aria-label') || e.getAttribute('title') || ''); seen['@n' + lt] = 1;
           if (lt && !seen['@' + e.href + lt]) { seen['@' + e.href + lt] = 1; links.push('<li><a href="' + esc(e.href) + '"' + (e.target === '_blank' ? ' target="_blank" rel="noopener"' : '') + '>' + esc(lt) + (e.target === '_blank' ? '<span class="sr"> (opens in a new tab)</span>' : '') + '</a></li>'); }
           return;
         }
       }
-      if (/^(P|LI|BLOCKQUOTE|FIGCAPTION|DT|DD)$/.test(tag)) { inline(e); return; }
+      if (/^(P|LI|BLOCKQUOTE|FIGCAPTION|DT|DD)$/.test(tag)) { var pt = clean(e.innerText || ''), pl = tag === 'P' && !e.querySelector('a[href]') ? lvl(e, pt) : 0; if (pl) { head(pl, pt); return; } inline(e); return; }
       /* short self-contained groups (stats, tags, name + role) read as one line */
       var txt = clean(e.innerText || '');
-      if (txt && txt.length <= 70 && !e.querySelector('h1,h2,h3,h4,h5,h6,p,img,a[href],li')) { para(txt); return; }
+      if (txt && txt.length <= 70 && !e.querySelector('h1,h2,h3,h4,h5,h6,p,img,a[href],li')) { var gl = lvl(e, txt); if (gl) head(gl, txt); else para(txt); return; }
       e.childNodes.forEach(function (n) { if (n.nodeType === 3) para(n.textContent); else walk(n); });
     }
     walk(D.body); flush();
