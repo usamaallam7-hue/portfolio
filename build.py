@@ -57,7 +57,7 @@ def page(title, active, body, desc="Usama Allam — Product Designer"):
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/styles.css"></head><body>
 {nav(active)}<main>{body}</main>{footer()}
-<script src="/assets/main.js" defer></script><script src="/assets/fx.js" defer></script></body></html>'''
+<script src="/assets/main.js" defer></script><script src="/assets/fx.js" defer></script><script src="/assets/rm.js" defer></script></body></html>'''
 
 PROJECTS=[
  ("dento-lab","purple","3SE4kMdDdmJQfdIZDyGMjplM.svg",["Saas","Workflow Management","B2B"],"Dento Lab System","Dento Lab is a digital platform<br>that connects dentists with dental laboratories, bringing their collaboration into one streamlined workflow. It helps simplify communication, manage cases, and coordinate dental lab processes in one place.","Company : Eng Techno","View Case Study","p0quVFPXZV9xaoJbmNPWyPOLuHI.png"),

@@ -17,7 +17,7 @@ for(const p of PAGES){
      .replace(/https:\/\/uallam-studio\.framer\.website/g,'https://usamaallam.vercel.app')
      .replace(/<head>/,'<head>'+HEAD+'<link rel="stylesheet" href="/assets/nav.css">')
      .replace(/<body([^>]*)>/,(m)=>m+FR[actOf(p)])
-     .replace(/<\/body>/,'<script src="/assets/nav.js" defer></script><script src="/assets/fx.js" defer></script></body>');
+     .replace(/<\/body>/,'<script src="/assets/nav.js" defer></script><script src="/assets/fx.js" defer></script><script src="/assets/rm.js" defer></script></body>');
   const f=path.join(OUT,p+'.html'); fs.mkdirSync(path.dirname(f),{recursive:true}); fs.writeFileSync(f,h);
   console.log('ok',p,h.length);
 }
