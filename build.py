@@ -175,7 +175,53 @@ home=f'''
 </div></section>
 {cta()}'''
 
-open("index.html","w").write(page("Usama Allam — Product Designer","Home",home))
+
+# ---- Onboarding loader (Home, first visit per session) ----
+LD_CSS='''
+#ld{position:fixed;inset:0;z-index:9999;background:#4026E8;color:#D6F24E;display:flex;flex-direction:column;justify-content:space-between;padding:28px var(--pad,120px) 0;font-family:"Bricolage Grotesque",system-ui,sans-serif;overflow:hidden;will-change:transform;transition:transform 1s cubic-bezier(.76,0,.24,1)}
+#ld.out{transform:translateY(-100%)}
+#ld .ld-top{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:22px;letter-spacing:-.02em;color:#fff}
+#ld .ld-top em{font-style:normal;color:#D6F24E}
+#ld .ld-top small{font-size:14px;font-weight:500;opacity:.8;letter-spacing:0}
+#ld .ld-mid{display:flex;align-items:center;gap:28px;position:relative}
+#ld .ld-star{width:clamp(64px,9vw,120px);flex:none;animation:ldSpin 6s linear infinite}
+#ld .ld-star svg{width:100%;height:auto}
+#ld .ld-words{position:relative;height:1.15em;overflow:hidden;font-size:clamp(34px,5.4vw,84px);font-weight:700;letter-spacing:-.04em;color:#fff;line-height:1.15}
+#ld .ld-words span{display:block;transition:transform .7s cubic-bezier(.22,1,.36,1);height:1.15em}
+#ld .ld-bot{padding-bottom:28px}
+#ld .ld-num{font-size:clamp(110px,24vw,340px);font-weight:800;letter-spacing:-.06em;line-height:.8;font-variant-numeric:tabular-nums;display:flex;align-items:flex-end;justify-content:space-between}
+#ld .ld-num b{font-size:.22em;letter-spacing:-.02em;opacity:.9;padding-bottom:.35em}
+#ld .ld-bar{position:absolute;left:0;right:0;bottom:0;height:10px;background:rgba(255,255,255,.18)}
+#ld .ld-bar i{display:block;height:100%;width:0;background:#D6F24E}
+@keyframes ldSpin{to{transform:rotate(360deg)}}
+@keyframes ldUp{from{opacity:0;transform:translateY(46px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes ldNav{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+@keyframes ldPop{from{opacity:0;transform:scale(.4) rotate(-90deg)}to{opacity:1;transform:none}}
+html.ld,html.ld body{overflow:hidden!important;height:100%}
+html.ld .hero .words.in .w{opacity:0;transform:translateY(24px)}
+html.ld .hero .video,html.ld .hero .copy p,html.ld .hero .copy-btns,html.ld .hero .copy .star2,html.ld .hero .ticker,html.ld .nav{opacity:0}
+html.ld-go .nav{animation:ldNav .9s cubic-bezier(.22,1,.36,1) .55s both}
+html.ld-go .hero .video{animation:ldUp 1.1s cubic-bezier(.22,1,.36,1) .35s both}
+html.ld-go .hero .copy .star2{animation:ldPop 1.1s cubic-bezier(.34,1.56,.64,1) .8s both}
+html.ld-go .hero .copy p{animation:ldUp .9s cubic-bezier(.22,1,.36,1) .95s both}
+html.ld-go .hero .copy-btns{animation:ldUp .9s cubic-bezier(.22,1,.36,1) 1.1s both}
+html.ld-go .hero .ticker{animation:ldUp .9s cubic-bezier(.22,1,.36,1) 1.25s both}
+@media(max-width:1199.98px){#ld{padding:20px 20px 0}#ld .ld-mid{gap:16px}}
+@media(prefers-reduced-motion:reduce){#ld{transition:none}html.ld-go *{animation:none!important}}
+'''
+LD_HEAD='<script>try{if(!sessionStorage.getItem("ld")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ld")}catch(e){}</script><style>'+LD_CSS+'</style><noscript><style>#ld{display:none}html.ld,html.ld body{overflow:auto!important}html.ld *{opacity:1!important}</style></noscript>'
+LD_HTML='<div id="ld" aria-hidden="true"><div class="ld-top"><span>Allam<em>.Studio</em></span><small>Portfolio · 2026</small></div><div class="ld-mid"><div class="ld-star">'+STAR16("#D6F24E")+'</div><div class="ld-words"><span>Designer</span></div></div><div class="ld-bot"><div class="ld-num"><span id="ldn">0</span><b>%</b></div></div><div class="ld-bar"><i id="ldb"></i></div></div>'
+LD_JS='''<script>(function(){var h=document.documentElement,L=document.getElementById("ld");if(!h.classList.contains("ld")){if(L)L.remove();return}
+var n=document.getElementById("ldn"),b=document.getElementById("ldb"),w=L.querySelector(".ld-words"),W=["Designer","Builder","Teacher","Problem Solver","Storyteller"],wi=0,loaded=document.readyState==="complete",t0=performance.now(),D=2600,v=0,done=0;
+addEventListener("load",function(){loaded=true});
+function setW(i){if(i===wi)return;wi=i;var s=document.createElement("span");s.textContent=W[i];s.style.transform="translateY(100%)";w.appendChild(s);var o=w.firstElementChild;requestAnimationFrame(function(){requestAnimationFrame(function(){o.style.transform="translateY(-100%)";s.style.transform="none";setTimeout(function(){o.remove()},750)})})}
+function fin(){if(done)return;done=1;n.textContent="100";b.style.width="100%";setTimeout(function(){L.classList.add("out");h.classList.remove("ld");h.classList.add("ld-go");try{sessionStorage.setItem("ld","1")}catch(e){}setTimeout(function(){L.remove();h.classList.remove("ld-go");dispatchEvent(new Event("resize"))},2800)},350)}
+function tick(now){if(done)return;var p=Math.min(1,(now-t0)/D);p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;var cap=loaded?1:.92;v=Math.min(Math.max(v,p),cap);var r=Math.round(v*100);n.textContent=r;b.style.width=r+"%";setW(Math.min(W.length-1,Math.floor(v*W.length*.999)));if(v>=1)fin();else requestAnimationFrame(tick)}
+requestAnimationFrame(tick);setTimeout(fin,8000)})()</script>'''
+
+_hp=page("Usama Allam — Product Designer","Home",home)
+_hp=_hp.replace("</head>",LD_HEAD+"</head>",1).replace("<body>","<body>"+LD_HTML+LD_JS,1)
+open("index.html","w").write(_hp)
 print("ok")
 
 # ---- shared nav for the pages mirrored from Framer (same liquid pill nav everywhere) ----
