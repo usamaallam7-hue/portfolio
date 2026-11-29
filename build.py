@@ -186,8 +186,8 @@ LD_CSS='''
 #ld .ld-mid{display:flex;align-items:center;gap:28px;position:relative}
 #ld .ld-star{width:clamp(64px,9vw,120px);flex:none;animation:ldSpin 6s linear infinite}
 #ld .ld-star svg{width:100%;height:auto}
-#ld .ld-words{position:relative;height:1.15em;overflow:hidden;font-size:clamp(34px,5.4vw,84px);font-weight:700;letter-spacing:-.04em;color:#fff;line-height:1.15}
-#ld .ld-words span{display:block;transition:transform .7s cubic-bezier(.22,1,.36,1);height:1.15em}
+#ld .ld-words{position:relative;height:1.15em;overflow:hidden;display:grid;font-size:clamp(34px,5.4vw,84px);font-weight:700;letter-spacing:-.04em;color:#fff;line-height:1.15}
+#ld .ld-words span{display:block;grid-area:1/1;white-space:nowrap;transition:transform .7s cubic-bezier(.22,1,.36,1);height:1.15em}
 #ld .ld-bot{padding-bottom:28px}
 #ld .ld-num{font-size:clamp(110px,24vw,340px);font-weight:800;letter-spacing:-.06em;line-height:.8;font-variant-numeric:tabular-nums;display:flex;align-items:flex-end;justify-content:space-between}
 #ld .ld-num b{font-size:.22em;letter-spacing:-.02em;opacity:.9;padding-bottom:.35em}
