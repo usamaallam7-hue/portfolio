@@ -506,3 +506,12 @@ html,body{overflow-x:clip}
  .pc .tags.t3 .tag[style*="--o:2"],.pc .tags.t2 .tag{grid-column:span 2}
 }
 @media(max-width:1199.98px){.pc .c>span:empty{display:none}}
+
+@media(max-width:1199.98px){
+ .tc .who{padding:24px 24px 8px 24px;gap:12px;align-items:center}
+ .tc .who .av{width:48px;height:48px;border-width:2px}
+ .tc .who>div{flex:1;min-width:0}
+ .tc .who b{font-size:16px;line-height:1.3;display:block}
+ .tc .who small{font-size:14px;line-height:1.3;margin-top:3px;display:block;overflow-wrap:anywhere}
+ .trow .tc:nth-child(2){order:-1}
+}
