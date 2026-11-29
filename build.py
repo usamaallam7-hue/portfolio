@@ -171,7 +171,7 @@ home=f'''
 <p class="st">The rest of the story is one click away.</p></div>
 <div class="chips"><span class="chip">Coffee first</span><span class="chip">Sea person</span><span class="chip">Love teaching &amp; public speaking</span></div>
 <a class="btn b-lime sh-blue" href="/about">Get to Know Me</a></div>
-<div class="portrait"><picture><source media="(max-width:1199.98px)" srcset="{I}50HdSywIo97mMjVrwA22cbeoiBg.png?scale-down-to=1024"><img data-a="photo" class="ph" src="{I}Ep8guwkLpoYSFV2FqUXW5oQiKw.png?scale-down-to=1024" alt="Usama Allam" loading="lazy"></picture><div class="badge">{STAR("#4026E8")}{STAR("#D6F24E")}</div></div>
+<div class="portrait"><picture><source media="(max-width:1199.98px)" srcset="{I}50HdSywIo97mMjVrwA22cbeoiBg.png?scale-down-to=1024"><img data-a="photo" class="ph" src="{I}Ep8guwkLpoYSFV2FqUXW5oQiKw.png?scale-down-to=1024" alt="Usama Allam" loading="lazy"></picture><div class="badge">{STAR16("#4026E8")}{STAR16("#D6F24E")}</div></div>
 </div></section>
 {cta()}'''
 
