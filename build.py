@@ -55,8 +55,8 @@ def page(title, active, body, desc="Usama Allam — Product Designer"):
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles.css"></head><body>
-{nav(active)}<main>{body}</main>{footer()}
+<link rel="stylesheet" href="/assets/styles.css"></head><body><a class="skip" href="#main">Skip to content</a>
+{nav(active)}<main id="main" tabindex="-1">{body}</main>{footer()}
 <script src="/assets/main.js" defer></script><script src="/assets/fx.js" defer></script><script src="/assets/rm.js" defer></script></body></html>'''
 
 PROJECTS=[
