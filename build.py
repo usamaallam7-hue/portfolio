@@ -236,7 +236,7 @@ def _blocks(css):
             d+= (css[k]=='{') - (css[k]=='}');k+=1
         out.append((sel,css[j+1:k-1]));i=k
     return out
-NAVSEL=re.compile(r'(\.nav\b|\.links\b|\.ind\b|\.logo\b|\.burger\b|\.drawer\b|\.circle\b|\.actions\b|\.nb-|\.nav-in)')
+NAVSEL=re.compile(r'(\.nav\b|\.links\b|\.ind\b|\.logo\b|\.burger\b|\.drawer\b|\.circle\b|\.actions\b|\.nb-|\.nav-in|:root)')
 def _keep(sel):
     return any(NAVSEL.search(s) for s in sel.split(','))
 def _filter(css):
