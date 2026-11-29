@@ -50,12 +50,17 @@ const tt = document.querySelector('.ttrack'), tr = document.querySelector('.trow
 if (tt && tr) {
   [...tr.children].forEach(c => { const k = c.cloneNode(true); k.setAttribute('data-clone', ''); k.setAttribute('aria-hidden', 'true'); tr.appendChild(k); });
   const MQ = matchMedia('(min-width:1200px)');
-  let x = 0, v = 0, target = 28, last = performance.now();
+  const SPEED = 70;
+  let x = 0, v = 0, target = SPEED, last = performance.now(), lastY = scrollY;
+  const wrap = () => { const half = tr.scrollWidth / 2; if (half > 0) { while (-x >= half) x += half; while (x > 0) x -= half; } };
   tt.addEventListener('mouseenter', () => target = 0);
-  tt.addEventListener('mouseleave', () => target = 28);
+  tt.addEventListener('mouseleave', () => target = SPEED);
+  // page scroll pushes the cards sideways; sideways wheel/trackpad drags them directly
+  addEventListener('scroll', () => { const d = scrollY - lastY; lastY = scrollY; if (!MQ.matches) return; const r = tt.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) { x -= d * 1.2; wrap(); } }, { passive: true });
+  tt.addEventListener('wheel', e => { if (!MQ.matches || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); x -= e.deltaX; wrap(); }, { passive: false });
   const loop = now => {
     const dt = Math.min(64, now - last) / 1000; last = now;
-    if (MQ.matches) { v += (target - v) * 0.06; x -= v * dt; const half = tr.scrollWidth / 2; if (-x >= half) x += half; tr.style.transform = `translate3d(${x}px,0,0)`; }
+    if (MQ.matches) { v += (target - v) * (target === 0 ? 0.35 : 0.08); x -= v * dt; wrap(); tr.style.transform = `translate3d(${x}px,0,0)`; }
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);

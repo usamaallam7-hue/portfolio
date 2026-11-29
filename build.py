@@ -114,7 +114,7 @@ MORD={"dento-lab":[0,2,1],"ain":[1,0]}
 def pcard(p):
     slug,c,_logo,tags,t,d,m,b,cov=p
     br=BRANDS.get(slug)
-    lg=f'<img class="brand {br[1]}" src="{I}{br[0]}?scale-down-to=512" alt="" loading="lazy">' if br else '<span></span>'
+    lg=f'<img class="brand {br[1]}" src="{I}{br[0]}?scale-down-to=256" alt="" loading="lazy">' if br else '<span></span>'
     return f'''<a class="pc {c}" href="/work/{slug}"><div class="c">{lg}<div class="d"><div><div class="tags t{len(tags)}">{"".join(f'<span class="tag" style="--o:{MORD.get(slug,list(range(9)))[i]}">{x}</span>' for i,x in enumerate(tags))}</div>
 <div class="tx"><h3>{t}</h3><p class="desc">{d}</p><p class="meta">{m}</p></div></div><span class="go">{b}</span></div></div>
 <div class="im"><picture>{('<source media="(max-width:1199.98px)" srcset="'+I+MCOV[slug]+'?scale-down-to=1024">') if slug in MCOV else ''}<img src="{I}{cov}?scale-down-to=1024" alt="{t}" loading="lazy" style="--op:{POS.get(slug,"50% 50%")};--opm:{MPOS.get(slug,POS.get(slug,"50% 50%"))}"></picture></div></a>'''
@@ -134,10 +134,14 @@ R2=["Claude","Adobe Premiere Pro","Visual Studio Code","Figma","Framer","Adobe P
 
 AVATARS={"Abdo El Gohary":"f4XUrQZ9nYpGjrBVZdT87JM.png","Hussien Gaber":"IiPCGBTL1d5h11ZfpcihWQsTAIQ.png","Ahmed Abaza":"WXZJ6kVg3dIATdQ66WbqZjsAYI.png","Walaa Mohamed":"51Q3XNrme6NBgKlGnqlFCnW6zwk.png","Ammar Yasser":"q6zljZjeIey3nIMbVm0W7kfKc.png","Omar Khaled":"BYiC7Spt85glKMF7jzZUiFkd9c.png"}
 AVCLS={"Abdo El Gohary":" av-t","Ahmed Abaza":" av-t","Ammar Yasser":" av-t","Walaa Mohamed":" av-w"}
+def avatar(n):
+    src=f'{I}{AVATARS[n]}?scale-down-to=256'
+    if n=="Walaa Mohamed": return f'<span class="av av-w"><img src="{src}" alt="{n}" loading="lazy"></span>'
+    return f'<img class="av{AVCLS.get(n,"")}" src="{src}" alt="{n}" loading="lazy">'
 def tcard(t):
     c,n,r,q=t
     c={"yellow":"white"}.get(c,c)
-    return f'<div class="tc {c}"><div class="who"><img class="av{AVCLS.get(n,"")}" src="{I}{AVATARS[n]}?scale-down-to=512" alt="{n}" loading="lazy"><div><b>{n}</b><small>{r}</small></div></div><div class="q">{"".join("<p>"+x+"</p>" for x in q.split(chr(10)+chr(10)))}</div></div>'
+    return f'<div class="tc {c}"><div class="who">{avatar(n)}<div><b>{n}</b><small>{r}</small></div></div><div class="q">{"".join("<p>"+x+"</p>" for x in q.split(chr(10)+chr(10)))}</div></div>'
 
 home=f'''
 <section class="hero"><i class="noise" style="opacity:1"></i><div class="hero-main">
