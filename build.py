@@ -177,3 +177,40 @@ home=f'''
 
 open("index.html","w").write(page("Usama Allam — Product Designer","Home",home))
 print("ok")
+
+# ---- shared nav for the pages mirrored from Framer (same liquid pill nav everywhere) ----
+import re, json
+def _blocks(css):
+    out=[];i=0;n=len(css)
+    while i<n:
+        j=css.find('{',i)
+        if j<0:break
+        sel=css[i:j].strip();d=1;k=j+1
+        while k<n and d:
+            d+= (css[k]=='{') - (css[k]=='}');k+=1
+        out.append((sel,css[j+1:k-1]));i=k
+    return out
+NAVSEL=re.compile(r'(\.nav\b|\.links\b|\.ind\b|\.logo\b|\.burger\b|\.drawer\b|\.circle\b|\.actions\b|\.nb-|\.nav-in)')
+def _keep(sel):
+    return any(NAVSEL.search(s) for s in sel.split(','))
+def _filter(css):
+    res=[]
+    for sel,body in _blocks(css):
+        if sel.startswith('@media'):
+            inner=_filter(body)
+            if inner: res.append(sel+'{'+inner+'}')
+        elif sel.startswith('@'): continue
+        elif _keep(sel): res.append(sel+'{'+body+'}')
+    return ''.join(res)
+_css=re.sub(r'/\*.*?\*/','',open('assets/styles.css').read(),flags=re.S)
+_navcss=(':root{--lime:#D6F24E;--blue:#4026E8;--ink:#141314;--dark:#17161A;--white:#fff;--pad:120px;--max:1200px}'
+ '.nav,.nav *{box-sizing:border-box;margin:0;padding:0}.nav{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:16px;color:#fff;-webkit-font-smoothing:antialiased}'
+ '.nav a{color:inherit;text-decoration:none}.nav button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}.nav img,.nav svg{display:block;max-width:100%}.hl{color:var(--lime)}'
+ 'body{padding-top:72px!important}[data-framer-name="Navbar"]{display:none!important}'
+ +_filter(_css))
+open('assets/nav.css','w').write(_navcss)
+def _act(p): return {'/work':'Work','/experiments':'Experiments','/about':'About me'}.get('/'+p.split('/')[0] if p else p,'Work')
+frag={}
+for a in ['Work','Experiments','About me']:
+    frag[a]=nav(a)
+json.dump(frag,open('navfrag.json','w'))

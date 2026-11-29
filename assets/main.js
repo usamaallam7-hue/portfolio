@@ -106,4 +106,14 @@ var k=0;function t(){k=(k+1)%6;els.forEach(function(e){e.style.backgroundImage=F
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(t,66)})();
 (function(){var C=null;function ctx(){if(!C){var A=window.AudioContext||window.webkitAudioContext;if(!A)return null;C=new A();}if(C.state==="suspended")C.resume();return C;}function play(){var c=ctx();if(!c)return;var t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(90,t+0.08);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.3,t+0.003);g.gain.exponentialRampToValueAtTime(0.0001,t+0.12);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.13);}
 document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)return;var el=t.closest('a,button,[role="button"],input[type="submit"]');if(!el){var p=t,d=0;while(p&&p!==document.body&&d<8){if(getComputedStyle(p).cursor==="pointer"){el=p;break;}p=p.parentElement;d++;}}if(!el)return;play();
-var a=t.closest('a[href]');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey||e.defaultPrevented)return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash))return;e.preventDefault();setTimeout(function(){location.href=u.href},130);},true);})();
+var a=t.closest('a[href]');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey||e.defaultPrevented)return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash))return;e.preventDefault();setTimeout(function(){location.href=u.href},70);},true);})();
+
+/* Prefetch site pages so clicks feel instant */
+(function () {
+  var done = {};
+  function pf(h) { if (done[h]) return; done[h] = 1; var l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; l.as = 'document'; document.head.appendChild(l); }
+  var urls = ['/work', '/experiments', '/about'];
+  (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () { urls.forEach(pf); });
+  document.addEventListener('pointerover', function (e) { var a = e.target.closest && e.target.closest('a[href^="/"]'); if (a) pf(a.getAttribute('href')); }, { passive: true });
+  document.addEventListener('touchstart', function (e) { var a = e.target.closest && e.target.closest('a[href^="/"]'); if (a) pf(a.getAttribute('href')); }, { passive: true });
+})();
