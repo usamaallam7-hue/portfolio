@@ -575,3 +575,7 @@ html,body{overflow-x:clip}
  .about-row .btn{margin-top:0}
 }
 @media(max-width:1199.98px){ .about-row .chips{margin-top:-20px} }
+
+/* Testimonial avatars: same image framing as Framer */
+.av.av-t{object-position:center top}
+.av.av-w{background:#FFC4C6;box-sizing:border-box;padding-top:12.5%;object-position:center bottom}

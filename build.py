@@ -133,10 +133,11 @@ R1=["Adobe Photoshop","Figma","Framer","Adobe Premiere Pro","Claude","Visual Stu
 R2=["Claude","Adobe Premiere Pro","Visual Studio Code","Figma","Framer","Adobe Photoshop"]
 
 AVATARS={"Abdo El Gohary":"f4XUrQZ9nYpGjrBVZdT87JM.png","Hussien Gaber":"IiPCGBTL1d5h11ZfpcihWQsTAIQ.png","Ahmed Abaza":"WXZJ6kVg3dIATdQ66WbqZjsAYI.png","Walaa Mohamed":"51Q3XNrme6NBgKlGnqlFCnW6zwk.png","Ammar Yasser":"q6zljZjeIey3nIMbVm0W7kfKc.png","Omar Khaled":"BYiC7Spt85glKMF7jzZUiFkd9c.png"}
+AVCLS={"Abdo El Gohary":" av-t","Ahmed Abaza":" av-t","Ammar Yasser":" av-t","Walaa Mohamed":" av-w"}
 def tcard(t):
     c,n,r,q=t
     c={"yellow":"white"}.get(c,c)
-    return f'<div class="tc {c}"><div class="who"><img class="av" src="{I}{AVATARS[n]}?scale-down-to=256" alt="{n}" loading="lazy"><div><b>{n}</b><small>{r}</small></div></div><div class="q">{"".join("<p>"+x+"</p>" for x in q.split(chr(10)+chr(10)))}</div></div>'
+    return f'<div class="tc {c}"><div class="who"><img class="av{AVCLS.get(n,"")}" src="{I}{AVATARS[n]}?scale-down-to=512" alt="{n}" loading="lazy"><div><b>{n}</b><small>{r}</small></div></div><div class="q">{"".join("<p>"+x+"</p>" for x in q.split(chr(10)+chr(10)))}</div></div>'
 
 home=f'''
 <section class="hero"><i class="noise" style="opacity:1"></i><div class="hero-main">
