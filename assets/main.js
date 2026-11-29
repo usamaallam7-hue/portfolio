@@ -55,12 +55,13 @@ if (tt && tr) {
   const wrap = () => { const half = tr.scrollWidth / 2; if (half > 0) { while (-x >= half) x += half; while (x > 0) x -= half; } };
   tt.addEventListener('mouseenter', () => target = 0);
   tt.addEventListener('mouseleave', () => target = SPEED);
-  // page scroll pushes the cards sideways; sideways wheel/trackpad drags them directly
-  addEventListener('scroll', () => { const d = scrollY - lastY; lastY = scrollY; if (!MQ.matches) return; const r = tt.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) { x -= d * 1.2; wrap(); } }, { passive: true });
-  tt.addEventListener('wheel', e => { if (!MQ.matches || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); x -= e.deltaX; wrap(); }, { passive: false });
+  let pend = 0;
+  const stepT = dir => { const c = tr.children[0]; pend += dir * (c.offsetWidth + (parseFloat(getComputedStyle(tr).columnGap) || 24)); };
+  document.querySelector('.testi .arrows .prev')?.addEventListener('click', () => stepT(-1));
+  document.querySelector('.testi .arrows .next')?.addEventListener('click', () => stepT(1));
   const loop = now => {
     const dt = Math.min(64, now - last) / 1000; last = now;
-    if (MQ.matches) { v += (target - v) * (target === 0 ? 0.35 : 0.08); x -= v * dt; wrap(); tr.style.transform = `translate3d(${x}px,0,0)`; }
+    if (MQ.matches) { v += (target - v) * (target === 0 ? 0.35 : 0.08); x -= v * dt; if (Math.abs(pend) > .5) { const s = pend * .14; pend -= s; x -= s; } wrap(); tr.style.transform = `translate3d(${x}px,0,0)`; }
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
