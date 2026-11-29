@@ -19,21 +19,27 @@
     '@media(forced-colors:active){#rm-h{display:none}}' +
     '::view-transition-old(root),::view-transition-new(root),::view-transition-old(rm-h),::view-transition-new(rm-h),::view-transition-group(rm-h){animation:none;mix-blend-mode:normal}' +
     '::view-transition-new(rm-h){display:none}::view-transition-new(root){animation:rm-hold 600s linear}@keyframes rm-hold{from{opacity:1}to{opacity:1}}' +
-    /* ---- theme (only under html.rm) ---- */
-    'html.rm{--hc-fg:#111;--hc-acc:#4026E8;color-scheme:light}' +
-    'html.rm body{background:#fff!important}' +
-    'html.rm [data-hc=l]{--hc-fg:#111;--hc-acc:#4026E8;background-color:#fff!important}' +
-    'html.rm [data-hc=d]{--hc-fg:#F5F5F5;--hc-acc:#D6F24E;background-color:#0B0B0B!important}' +
+    /* ---- theme (only under html.rm): calm monochrome ----
+       light: ink #151515 on #F7F7F7 (17:1, APCA ~Lc 101) | dark: #EDEDED on #111 (16:1, APCA ~Lc -98)
+       lines: #767676 on light (4.3:1), #8C8C8C on dark (5.7:1) -> >=3:1 for UI boundaries (1.4.11) */
+    'html.rm{--hc-fg:#151515;--hc-bg:#F7F7F7;--hc-line:#767676;color-scheme:light}' +
+    'html.rm body{background:#F7F7F7!important}' +
+    'html.rm [data-hc=l]{--hc-fg:#151515;--hc-bg:#F7F7F7;--hc-line:#767676;background-color:#F7F7F7!important}' +
+    'html.rm [data-hc=d]{--hc-fg:#EDEDED;--hc-bg:#111;--hc-line:#8C8C8C;background-color:#111!important}' +
     'html.rm [data-hcg]{background-image:none!important}' +
-    'html.rm [data-hcb]{outline:2px solid var(--hc-fg);outline-offset:-2px}' +
-    'html.rm :where(body *:not(#rm-h,#rm-h *)){color:var(--hc-fg)!important;-webkit-text-fill-color:var(--hc-fg)!important;border-color:var(--hc-fg)!important;text-shadow:none!important;box-shadow:none!important;animation:none!important;transition:none!important}' +
-    'html.rm .hl,html.rm .hl *{color:var(--hc-acc)!important;-webkit-text-fill-color:var(--hc-acc)!important}' +
+    'html.rm [data-hcb]{outline:1.5px solid var(--hc-line);outline-offset:-1.5px}' +
+    'html.rm :where(body *:not(#rm-h,#rm-h *,svg,svg *,[data-hcs],[data-hcs] *)){color:var(--hc-fg)!important;-webkit-text-fill-color:var(--hc-fg)!important;border-color:var(--hc-line)!important;text-shadow:none!important;box-shadow:none!important}' +
+    'html.rm :where(body *:not(#rm-h,#rm-h *)){animation:none!important;transition:none!important}' +
     'html.rm .noise{display:none!important}' +
-    'html.rm p a,html.rm li a,html.rm a.hl{text-decoration:underline!important;text-underline-offset:.18em}' +
-    'html.rm .nav .links a.on{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:.25em}' +
-    'html.rm :where(a,button,.nav) svg:not([fill=none]){fill:var(--hc-fg)!important}html.rm :where(a,button,.ticker,.star2,.nav) svg [fill]:not([fill=none]),html.rm .ticker svg{fill:var(--hc-fg)!important}' +
-    'html.rm :where(a,button,.ticker,.star2,.nav) svg [stroke]:not([stroke=none]){stroke:var(--hc-fg)!important}' +
-    'html.rm .dots button{outline:2px solid var(--hc-fg)!important;outline-offset:-2px;background:transparent!important}html.rm .dots button.on{background:var(--hc-fg)!important}';
+    'html.rm p a,html.rm li a{text-decoration:underline!important;text-underline-offset:.2em;text-decoration-thickness:1px}' +
+    'html.rm .nav .links a.on{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:.3em}' +
+    'html.rm .nav .links .ind{background:transparent!important;outline:none!important}' +
+    /* only UI icons are recoloured; logos and illustrations keep their own colours */
+    'html.rm :where(.circle,.arrows,.btn,.nb-cv,.nb-talk,.dr-act,.burger,.ticker,.copy .star2,.tools-h .star2) svg:not([fill=none]){fill:var(--hc-fg)!important}' +
+    'html.rm :where(.circle,.arrows,.btn,.nb-cv,.nb-talk,.dr-act,.burger,.ticker,.copy .star2,.tools-h .star2) svg [fill]:not([fill=none]){fill:var(--hc-fg)!important}' +
+    'html.rm :where(.circle,.arrows,.btn,.nb-cv,.nb-talk,.dr-act,.burger) svg [stroke]:not([stroke=none]){stroke:var(--hc-fg)!important}' +
+    'html.rm .dots button{outline:1.5px solid var(--hc-fg)!important;outline-offset:-1.5px;background:transparent!important}html.rm .dots button.on{background:var(--hc-fg)!important}' +
+    'html.rm :focus-visible{outline:3px solid var(--hc-fg)!important;outline-offset:3px!important}';
   var st = D.createElement('style'); st.textContent = css; D.head.appendChild(st);
   var vs = D.createElement('style'); D.head.appendChild(vs);
 
@@ -57,9 +63,11 @@
       if (gi && gi.indexOf('gradient') > -1) { e.setAttribute('data-hcg', ''); var g = rgba(gi); if (g && g.length >= 3) k = kind(g); }
       if (bg && (bg.length < 4 || bg[3] > .5)) k = kind(bg);
       if (!k) return;
+      var rc = e.getBoundingClientRect();
+      if (rc.width < 200 && rc.height < 200 && !e.textContent.trim() && !e.matches('a,button,[role=button],.dots *')) { e.setAttribute('data-hcs', ''); return; }
       e.setAttribute('data-hc', k);
       var p = e.parentElement, pk = null; while (p && !pk) { pk = p.getAttribute('data-hc'); p = p.parentElement; } pk = pk || 'l';
-      if (pk === k && e.getBoundingClientRect().width < vw * .9) e.setAttribute('data-hcb', '');
+      if (pk === k && rc.width < vw * .9) e.setAttribute('data-hcb', '');
     });
   }
   var tick = 0;
@@ -138,5 +146,5 @@
   /* keep the closed tab at the right edge when on */
   var pos = D.createElement('style'); pos.textContent = 'html.rm #rm-h:not(.drag){left:auto;right:0}'; D.head.appendChild(pos);
 
-  try { var s = localStorage.getItem('rm'); if (s === '1' || (s === null && matchMedia('(prefers-contrast: more)').matches)) { if (D.readyState === 'complete') apply(true); else addEventListener('load', function () { apply(true); }); apply(true); } } catch (e) {}
+  try { var q = /[?&]hc=(1|0)/.exec(location.search); if (q) localStorage.setItem('rm', q[1]); var s = localStorage.getItem('rm'); if (s === '1' || (s === null && matchMedia('(prefers-contrast: more)').matches)) { if (D.readyState === 'complete') apply(true); else addEventListener('load', function () { apply(true); }); apply(true); } } catch (e) {}
 })();
