@@ -22,36 +22,13 @@ document.querySelectorAll('[data-loop]').forEach(row => {
   row.querySelectorAll(':scope > *').forEach(r => r.style.animationDuration = (run.offsetWidth / speed) + 's');
 });
 
-// Selected Work: vertical scroll moves the cards sideways (desktop)
+// Selected Work: arrows step one card
 (() => {
-  const pin = document.querySelector('.pin-wrap'), track = document.querySelector('#projects');
-  if (!pin || !track) return;
-  const DESK = matchMedia('(min-width:1200px)');
-  let dist = 0, hold = 0;
-  const move = () => {
-    if (!DESK.matches) return;
-    const p = Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / Math.max(1, dist)));
-    track.style.transform = `translate3d(${(-p * dist).toFixed(1)}px,0,0)`;
-  };
-  const size = () => {
-    if (!DESK.matches) { pin.style.height = ''; track.style.transform = ''; return; }
-    const last = track.lastElementChild, padR = parseFloat(getComputedStyle(track).paddingLeft) || 120;
-    dist = Math.max(0, last.offsetLeft + last.offsetWidth + padR - innerWidth);
-    hold = Math.round(innerHeight * 0.3);
-    pin.style.height = (innerHeight + dist + hold) + 'px';
-    move();
-  };
-  addEventListener('scroll', move, { passive: true });
-  addEventListener('resize', size); addEventListener('load', size); size();
-  // Arrows: step one card per click
+  const track = document.querySelector('#projects');
+  if (!track) return;
   const step = dir => {
-    const cards = [...track.children], gap = parseFloat(getComputedStyle(track).columnGap) || 32;
-    const w = cards[0].offsetWidth + gap;
-    if (DESK.matches) {
-      const top = pin.getBoundingClientRect().top + scrollY, cur = Math.min(dist, Math.max(0, scrollY - top));
-      let i = Math.round(cur / w) + dir; i = Math.max(0, Math.min(cards.length - 1, i));
-      scrollTo({ top: top + Math.min(dist, i * w), behavior: 'smooth' });
-    } else track.scrollBy({ left: dir * w, behavior: 'smooth' });
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 32;
+    track.scrollBy({ left: dir * (track.children[0].offsetWidth + gap), behavior: 'smooth' });
   };
   document.querySelector('.arrows .prev')?.addEventListener('click', () => step(-1));
   document.querySelector('.arrows .next')?.addEventListener('click', () => step(1));

@@ -356,14 +356,6 @@ body{padding-top:72px}
 .circle{transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .25s,box-shadow .25s}
 .circle:hover{transform:scale(1.08)}
 
-/* Selected Work: pinned horizontal scroll (desktop), clears the floating nav */
-@media (min-width:1200px){
-.work{padding-top:0;min-height:0;gap:0}
-.pin-wrap{position:relative}
-.pin-wrap .work-pin{position:sticky;top:0;height:100vh;justify-content:center;padding:120px 0 48px;gap:40px;overflow:hidden}
-.pin-wrap .track{overflow:visible;scroll-snap-type:none}
-.pin-wrap .track>.pc{will-change:transform}
-}
 /* Nav buttons (Framer components: Download CV Button / Let's Talk Button) */
 .nb-cv,.nb-talk{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:100px;font-size:15px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;transition:background-color .2s cubic-bezier(.4,0,.2,1),color .2s,box-shadow .2s,border-color .2s,transform .2s}
 .nb-cv{height:48px;padding:0 20px;border:1.5px solid #fff}
@@ -521,7 +513,7 @@ html,body{overflow-x:clip}
 }
 
 /* ---- Framer-exact phone details ---- */
-.vall{display:none}
+.vall{display:inline-flex;--sh:var(--blue);padding:20px 32px;border-radius:40px}
 @media(max-width:1199.98px){
  .vall{display:inline-flex;--sh:var(--blue);padding:20px;border-radius:40px;margin-top:20px}
  .work .sub{font-size:17px}
