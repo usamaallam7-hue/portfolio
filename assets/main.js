@@ -61,7 +61,7 @@ if (tt && tr) {
   document.querySelector('.testi .arrows .next')?.addEventListener('click', () => stepT(1));
   const loop = now => {
     const dt = Math.min(64, now - last) / 1000; last = now;
-    if (MQ.matches) { v += (target - v) * (target === 0 ? 0.35 : 0.08); x -= v * dt; if (Math.abs(pend) > .5) { const s = pend * .14; pend -= s; x -= s; } wrap(); tr.style.transform = `translate3d(${x}px,0,0)`; }
+    if (MQ.matches) { const stop = document.documentElement.classList.contains('rm'); v += ((stop ? 0 : target) - v) * (target === 0 || stop ? 0.35 : 0.08); x -= v * dt; if (Math.abs(pend) > .5) { const s = pend * .14; pend -= s; x -= s; } wrap(); tr.style.transform = `translate3d(${x}px,0,0)`; }
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
