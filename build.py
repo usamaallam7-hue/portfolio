@@ -151,6 +151,7 @@ home=f'''
 <div class="head"><div><h2 class="h2 hl words">Selected Work</h2><p class="sub" data-a="sub">A collection of ideas, challenges, and digital experiences shaped <span class="hl">through design and problem solving</span></p></div><div class="arrows"><button type="button" class="prev" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="next" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
 <div class="track" id="projects">{"".join(pcard(p) for p in PROJECTS)}</div>
 <div class="dots" data-dots="#projects" data-item=".pc"></div>
+<a class="btn b-white vall" href="/work">View All Projects</a>
 </div></div>{ticker()}</section>
 
 <section class="exp"><div class="exp-top">
@@ -252,7 +253,7 @@ _css=re.sub(r'/\*.*?\*/','',open('assets/styles.css').read(),flags=re.S)
 _navcss=(':root{--lime:#D6F24E;--blue:#4026E8;--ink:#141314;--dark:#17161A;--white:#fff;--pad:120px;--max:1200px}'
  '.nav,.nav *{box-sizing:border-box;margin:0;padding:0}.nav{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:16px;color:#fff;-webkit-font-smoothing:antialiased}'
  '.nav a{color:inherit;text-decoration:none}.nav button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}.nav img,.nav svg{display:block;max-width:100%}.hl{color:var(--lime)}'
- '[data-framer-name="Navbar"]{display:none!important}'
+ '[data-framer-name="Navbar"]{display:none!important}@media (max-width:1199.98px){body{padding-top:64px}}'
  +_filter(_css))
 open('assets/nav.css','w').write(_navcss)
 def _act(p): return {'/work':'Work','/experiments':'Experiments','/about':'About me'}.get('/'+p.split('/')[0] if p else p,'Work')
