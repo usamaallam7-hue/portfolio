@@ -40,7 +40,7 @@ document.querySelectorAll('[data-dots]').forEach(holder => {
   const items = [...t.querySelectorAll(holder.dataset.item)].filter(i => !i.hasAttribute('data-clone'));
   holder.innerHTML = items.map(() => '<button aria-label="Slide"></button>').join('');
   const btns = [...holder.children];
-  const upd = () => { const i = Math.min(items.length - 1, Math.round(t.scrollLeft / (items[0].offsetWidth + 16))); btns.forEach((b, j) => b.classList.toggle('on', i === j)); };
+  const upd = () => { const i = Math.round(t.scrollLeft / (items[0].offsetWidth + 16)) % items.length; btns.forEach((b, j) => b.classList.toggle('on', i === j)); };
   btns.forEach((b, i) => b.addEventListener('click', () => { const so = [...items].sort((a, c) => a.offsetLeft - c.offsetLeft); t.scrollTo({ left: so[i].offsetLeft - 20, behavior: 'smooth' }); }));
   t.addEventListener('scroll', upd, { passive: true }); upd();
 });
@@ -65,6 +65,21 @@ if (tt && tr) {
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
+  // Phone: auto-scroll the native swipe track; pause while touching, resume shortly after
+  let hold = 0, acc = 0, prev = performance.now();
+  const resume = () => { hold = performance.now() + 2500; };
+  tt.addEventListener('touchstart', () => { hold = Infinity; }, { passive: true });
+  tt.addEventListener('touchend', resume, { passive: true });
+  tt.addEventListener('touchcancel', resume, { passive: true });
+  const mob = now => {
+    const dt = Math.min(64, now - prev) / 1000; prev = now;
+    if (!MQ.matches && now > hold && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      acc += 40 * dt; const step = Math.floor(acc); if (step) { acc -= step; tt.scrollLeft += step; }
+    }
+    if (!MQ.matches) { const c = tr.querySelector('[data-clone]'), half = c ? c.offsetLeft - tr.children[0].offsetLeft : 0; if (half > 0 && tt.scrollLeft >= half) tt.scrollLeft -= half; }
+    requestAnimationFrame(mob);
+  };
+  requestAnimationFrame(mob);
 }
 
 // Floating nav on scroll (desktop)

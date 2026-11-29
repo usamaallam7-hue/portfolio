@@ -168,7 +168,7 @@ home=f'''
 </section>
 
 <section class="testi"><i class="noise" style="opacity:0.5"></i><div class="head"><div><span class="pill p-lime" data-a="pill">Kind Words</span><div class="tg"><h2 class="h2 hl words">Through Their Eyes</h2><p class="sub" data-a="sub">A few words from the people I’ve had the pleasure of working with</p></div></div><div class="arrows"><button type="button" class="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
-<div class="ttrack" id="testi"><div class="trow">{"".join(tcard(t) for t in TESTI)}</div></div>
+<div class="ttrack" id="testi"><div class="trow">{"".join(tcard(("black" if i%2==0 else "white",)+tuple(t[1:])) for i,t in enumerate(TESTI))}</div></div>
 <div class="dots" data-dots="#testi" data-item=".tc"></div></section>
 
 <section class="about"><i class="noise" style="opacity:0.5"></i><div class="about-row"><div class="about-tx"><div class="hd" data-a="up24"><span class="pill p-blue">Off the Clock</span>

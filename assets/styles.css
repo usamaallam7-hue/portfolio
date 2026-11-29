@@ -509,7 +509,6 @@ html,body{overflow-x:clip}
  .tc .who>div{flex:1;min-width:0}
  .tc .who b{font-size:16px;line-height:1.3;display:block}
  .tc .who small{font-size:14px;line-height:1.3;margin-top:3px;display:block;overflow-wrap:anywhere}
- .trow .tc:nth-child(2){order:-1}
 }
 
 /* ---- Framer-exact phone details ---- */
@@ -585,3 +584,9 @@ html,body{overflow-x:clip}
 .skip{position:absolute;left:16px;top:-80px;z-index:2147483002;padding:12px 18px;border-radius:12px;background:#141314;color:#fff;font-weight:600;outline:2px solid #fff}
 .skip:focus{top:16px}
 :focus-visible{outline:3px solid #fff!important;outline-offset:3px!important;box-shadow:0 0 0 3px #141314!important}
+
+/* Testimonials (phone): self-running ticker that can still be swiped */
+@media(max-width:1199.98px){
+ .ttrack{scroll-snap-type:none}
+ .tc[data-clone]{display:flex}
+}
