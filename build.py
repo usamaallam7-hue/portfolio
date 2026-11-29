@@ -19,7 +19,8 @@ LINKS=[("Home","/"),("Work","/work"),("Experiments","/experiments"),("About me",
 
 FIGMA='<svg viewBox="0 0 38 57"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>'
 FRAMER='<svg viewBox="0 0 16 24"><path d="M0 0h16v8H8zM0 8h8l8 8H0zM0 16h8v8z" fill="#000"/></svg>'
-def star2(back,front): return f'<div class="star2">{STAR(back)}{STAR(front)}</div>'
+STAR16=lambda fill:f'<svg viewBox="0 0 100 100"><polygon points="50.0,2.0 53.9,30.2 68.4,5.7 61.2,33.2 83.9,16.1 66.8,38.8 94.3,31.6 69.8,46.1 98.0,50.0 69.8,53.9 94.3,68.4 66.8,61.2 83.9,83.9 61.2,66.8 68.4,94.3 53.9,69.8 50.0,98.0 46.1,69.8 31.6,94.3 38.8,66.8 16.1,83.9 33.2,61.2 5.7,68.4 30.2,53.9 2.0,50.0 30.2,46.1 5.7,31.6 33.2,38.8 16.1,16.1 38.8,33.2 31.6,5.7 46.1,30.2" fill="{fill}"/></svg>'
+def star2(back,front): return f'<div class="star2">{STAR16(back)}{STAR16(front)}</div>'
 def circ(href,key,label,blank=True): return f'<a class="circle" href="{href}"{" target=\"_blank\" rel=\"noopener\"" if blank else ""} aria-label="{label}">{ICON[key]}</a>'
 
 def nav(active):
