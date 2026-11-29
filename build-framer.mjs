@@ -15,6 +15,8 @@ for(const p of PAGES){
   h=h.replace(/<script[^>]*framer\.com\/edit[^>]*><\/script>/g,'')
      .replace(/<link rel="canonical"[^>]*>/g,'')
      .replace(/https:\/\/uallam-studio\.framer\.website/g,'https://usamaallam.vercel.app')
+     .replace(/https:\/\/framerusercontent\.com\/assets\/[A-Za-z0-9]+\.pdf/g,'/assets/Usama-Allam-CV.pdf')
+     .replace(/osamaalaa20000@gmail\.com/g,'usamaalllam@gmail.com')
      .replace(/<head>/,'<head>'+HEAD+'<link rel="stylesheet" href="/assets/nav.css">')
      .replace(/<body([^>]*)>/,(m)=>m+FR[actOf(p)])
      .replace(/<\/body>/,'<script src="/assets/nav.js" defer></script><script src="/assets/fx.js" defer></script></body>');

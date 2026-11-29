@@ -11,9 +11,9 @@ ICON={
 }
 STAR=lambda fill:f'<svg viewBox="0 0 100 100"><polygon points="50,2 62.2,20.4 83.9,16.1 79.6,37.8 98,50 79.6,62.2 83.9,83.9 62.2,79.6 50,98 37.8,79.6 16.1,83.9 20.4,62.2 2,50 20.4,37.8 16.1,16.1 37.8,20.4" fill="{fill}"/></svg>'
 TICK_STAR='<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7.3L12 17.8 5.8 21.5l1.6-7.3L2 9.5l7.1-.6z"/></svg>'
-EMAIL="mailto:osamaalaa20000@gmail.com"
+EMAIL="mailto:usamaalllam@gmail.com"
 WA="https://wa.me/201040420017"
-CV="https://framerusercontent.com/assets/5y53IQi76cXEf5RMGfH3XDN3C7I.pdf"
+CV="/assets/Usama-Allam-CV.pdf"
 LINKS=[("Home","/"),("Work","/work"),("Experiments","/experiments"),("About me","/about")]
 
 
