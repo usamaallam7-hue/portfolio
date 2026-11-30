@@ -23,15 +23,16 @@ STAR16=lambda fill:f'<svg viewBox="0 0 100 100"><polygon points="50.0,2.0 53.9,3
 def star2(back,front): return f'<div class="star2">{STAR16(back)}{STAR16(front)}</div>'
 def circ(href,key,label,blank=True): return f'<a class="circle" href="{href}"{" target=\"_blank\" rel=\"noopener\"" if blank else ""} aria-label="{label}">{ICON[key]}</a>'
 
+A11Y_PRE='<script>try{var c=document.documentElement.classList,s=JSON.parse(localStorage.getItem("a11y")||"{}");if(s.still||(s.still===undefined&&matchMedia("(prefers-reduced-motion: reduce)").matches))c.add("a11y-still");if(s.space)c.add("a11y-space");if(s.links)c.add("a11y-links")}catch(e){}</script>'
 def nav(active):
     l="".join(f'<a href="{h}" class="{"on" if n==active else ""}">{n}</a>' for n,h in LINKS)
     d="".join(f'<a href="{h}">{n}<span>→</span></a>' for n,h in LINKS)
     return f'''<header class="nav"><div class="nav-in">
 <a href="/" class="logo">Allam<span class="hl">.Studio</span></a>
-<nav class="links"><span class="ind"></span>{l}</nav>
+<nav class="links" aria-label="Main"><span class="ind"></span>{l}</nav>
 <div class="actions">{circ("https://www.behance.net/Usamallam","behance","Behance")}{circ("https://www.linkedin.com/in/usamallam/","linkedin","LinkedIn")}{circ(EMAIL,"gmail","Email",False)}
 <a class="nb-cv" href="{CV}" target="_blank">{ICON["download"]}Download CV</a><a class="nb-talk" href="{WA}" target="_blank"><span>Let’s Talk</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-<button class="burger" aria-label="Menu"><i></i><i></i></button></div><nav class="drawer">{d}<div class="dr-act"><a href="{WA}" target="_blank">Let’s Talk</a><a href="{CV}" target="_blank">{ICON["download"]}Download CV</a></div></nav></header>'''
+<button class="a11y-btn" type="button" aria-label="Accessibility settings" aria-expanded="false" aria-controls="a11y-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4" r="2"/><path d="M4 7.5c2.6.7 5.3 1 8 1s5.4-.3 8-1l.5 1.9c-2 .6-4.2.9-6.3 1.1v3.1l2 7.1-1.9.6-2.2-6.4h-.2l-2.2 6.4-1.9-.6 2-7.1v-3.1c-2.1-.2-4.3-.5-6.3-1.1z"/></svg></button><button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div><nav class="drawer" aria-label="Menu">{d}<div class="dr-act"><a href="{WA}" target="_blank">Let’s Talk</a><a href="{CV}" target="_blank">{ICON["download"]}Download CV</a></div></nav></header>'''
 
 def ticker():
     return '<div class="ticker" data-loop><div class="t">'+("<span>Available for New Challenges!</span>"+TICK_STAR)*3+'</div></div>'
@@ -51,13 +52,13 @@ def footer():
 <div class="fb"><span>© 2026 Usama Allam</span><span>Designed &amp; built by Usama Allam</span></div></footer>'''
 
 def page(title, active, body, desc="Usama Allam — Product Designer"):
-    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{A11Y_PRE}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/styles.css"></head><body><a class="skip" href="#main">Skip to content</a>
 {nav(active)}<main id="main" tabindex="-1">{body}</main>{footer()}
-<script src="/assets/main.js" defer></script><script src="/assets/fx.js" defer></script></body></html>'''
+<script src="/assets/main.js" defer></script><script src="/assets/fx.js" defer></script><script src="/assets/a11y.js" defer></script></body></html>'''
 
 PROJECTS=[
  ("dento-lab","purple","3SE4kMdDdmJQfdIZDyGMjplM.svg",["Saas","Workflow Management","B2B"],"Dento Lab System","Dento Lab is a digital platform<br>that connects dentists with dental laboratories, bringing their collaboration into one streamlined workflow. It helps simplify communication, manage cases, and coordinate dental lab processes in one place.","Company : Eng Techno","View Case Study","p0quVFPXZV9xaoJbmNPWyPOLuHI.png"),
@@ -75,7 +76,7 @@ EXP=[("Tremoloo","UI/UX Designer","Jul 2026 – Present","GAe82GJ6FoWfbngoxhsJQi
 def ecard(e):
     n,r,d,img,cls=e
     now=f'<div class="now-sticker">{STAR("#17161A")}<span>NOW</span></div>' if "now" in cls else ""
-    return f'<div class="exp-card {cls}"><div class="top"><img class="logo" src="{I}{img}?scale-down-to=256" alt="{n}" loading="lazy">{now}</div><div><h4>{n}</h4><p class="role">{r}</p><p class="date">{d}</p></div></div>'
+    return f'<div class="exp-card {cls}"><div class="top"><img class="logo" src="{I}{img}?scale-down-to=256" alt="{n}" loading="lazy">{now}</div><div><h3>{n}</h3><p class="role">{r}</p><p class="date">{d}</p></div></div>'
 
 FIGMA='<svg viewBox="0 0 38 57"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>'
 FRAMER='<svg viewBox="0 0 24 24"><path d="M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z" fill="#000"/></svg>'
@@ -123,7 +124,7 @@ def ecard(e):
     n,r,d,img,cls=e
     now=f'<div class="nowst">{STAR("#17161A")}<span>NOW</span></div>' if "now" in cls else ""
     anim={"Tremoloo":"left","EngTechno":"right"}.get(n,"up70")
-    return f'<div class="ec {cls}" data-a="{anim}"><div class="tp"><img class="av" src="{I}{img}?scale-down-to=256" alt="{n}" loading="lazy">{now}</div><div class="in"><h4>{n}</h4><p class="r">{r}</p><p class="dt">{d}</p></div></div>'
+    return f'<div class="ec {cls}" data-a="{anim}"><div class="tp"><img class="av" src="{I}{img}?scale-down-to=256" alt="{n}" loading="lazy">{now}</div><div class="in"><h3>{n}</h3><p class="r">{r}</p><p class="dt">{d}</p></div></div>'
 
 ADOBE=f'<img src="{I}cnaG0hgDiEp0ZZuEZ57KmJg.png?scale-down-to=128" alt="">'
 TOOLS={"Adobe Photoshop":ADOBE,"Figma":FIGMA,"Framer":FRAMER,"Adobe Premiere Pro":ADOBE,
@@ -242,7 +243,7 @@ def _blocks(css):
             d+= (css[k]=='{') - (css[k]=='}');k+=1
         out.append((sel,css[j+1:k-1]));i=k
     return out
-NAVSEL=re.compile(r'(\.nav\b|\.links\b|\.ind\b|\.logo\b|\.burger\b|\.drawer\b|\.dr-act\b|\.circle\b|\.actions\b|\.nb-|\.nav-in|:root)')
+NAVSEL=re.compile(r'(\.nav\b|\.links\b|\.ind\b|\.logo\b|\.burger\b|\.drawer\b|\.dr-act\b|\.circle\b|\.actions\b|\.nb-|\.nav-in|\.a11y-btn\b|:root)')
 def _keep(sel):
     return any(NAVSEL.search(s) for s in sel.split(','))
 def _filter(css):

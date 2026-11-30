@@ -1,6 +1,6 @@
 (function () {
   var nav = document.querySelector('.nav'); if (!nav) return;
-  var burger = nav.querySelector('.burger'); if (burger) burger.addEventListener('click', function () { nav.classList.toggle('open'); });
+  var burger = nav.querySelector('.burger'); if (burger) burger.addEventListener('click', function () { burger.setAttribute('aria-expanded', nav.classList.toggle('open') ? 'true' : 'false'); });
   var links = nav.querySelector('.links');
   if (links) {
     var ind = links.querySelector('.ind'), active = links.querySelector('a.on');

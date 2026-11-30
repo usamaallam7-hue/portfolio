@@ -150,7 +150,7 @@ body{padding-top:72px}
 .nowst svg{position:absolute;inset:0;animation:spin 8s linear infinite}
 .nowst span{position:relative;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--lime)}
 .ec .in{display:flex;flex-direction:column;gap:8px;letter-spacing:-.01em;line-height:1.2}
-.ec h4{font-size:24px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.ec h3{font-size:24px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
 .ec .r{font-size:15px;font-weight:600}
 .ec .dt{font-size:13px;font-weight:500;opacity:.65}
 .tools{width:100%;max-width:var(--max);background:var(--dark);border-radius:54px;box-shadow:6px 6px 0 0 #fff;padding:72px 0;display:flex;flex-direction:column;align-items:center;gap:56px;overflow:hidden}
@@ -273,7 +273,7 @@ body{padding-top:72px}
   .stat small{font-size:13px}
   .cards{grid-template-columns:1fr;gap:16px}
   .ec,.ec.big{grid-column:auto;min-height:0}
-  .ec h4{font-size:20px}
+  .ec h3{font-size:20px}
   .tools{padding:40px 0;border-radius:32px;gap:32px}
   .tools-h .star2{display:none}
   .sub,.tools .sub{font-size:16px}
@@ -446,7 +446,7 @@ html,body{overflow-x:clip}
  .cta-card{padding-top:48px}
 }
 @media(max-width:1199.98px){
- .ec h4{font-size:19px;letter-spacing:-.02em}
+ .ec h3{font-size:19px;letter-spacing:-.02em}
  .ec .in{padding-right:0}
  .ec.now .in{padding-right:56px}
  .about-tx .st{display:none}
@@ -590,3 +590,10 @@ html,body{overflow-x:clip}
  .ttrack{scroll-snap-type:none}
  .tc[data-clone]{display:flex}
 }
+
+/* Accessibility settings button (nav) */
+.a11y-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid #fff;background:transparent;display:grid;place-items:center;flex-shrink:0;cursor:pointer;transition:background .25s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.a11y-btn svg{width:22px;height:22px;fill:#fff}
+.a11y-btn:hover{background:rgba(255,255,255,.12);transform:scale(1.08)}
+.a11y-btn[aria-expanded=true]{background:#fff}.a11y-btn[aria-expanded=true] svg{fill:#141314}
+@media(max-width:1199.98px){.a11y-btn{width:44px;height:44px;margin-left:auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}.a11y-btn svg{width:20px;height:20px}}

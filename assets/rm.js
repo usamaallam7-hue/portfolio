@@ -61,6 +61,7 @@
   var live = D.createElement('div'); live.id = 'rm-live'; live.setAttribute('aria-live', 'polite');
   var rd = D.createElement('div'); rd.id = 'rm-r';
   D.body.append(rd, h, live);
+  if (window.RM_NO_TAB) h.style.display = 'none';
   var b = h.querySelector('button');
   var RM = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -171,7 +172,8 @@
   function save(on) {
     live.textContent = on ? 'High contrast reading mode on' : 'High contrast reading mode off';
     try { localStorage.setItem('rm', on ? '1' : '0'); } catch (e) {}
-    if (on) { var m = D.getElementById('rm-main'); if (m) m.focus({ preventScroll: true }); } else b.focus({ preventScroll: true });
+    D.dispatchEvent(new CustomEvent('rm:change', { detail: on }));
+    if (on) { var m = D.getElementById('rm-main'); if (m) m.focus({ preventScroll: true }); } else if (!window.RM_NO_TAB) b.focus({ preventScroll: true }); else { var ab = [].find.call(D.querySelectorAll('.a11y-btn'), function (x) { return x.offsetParent; }); if (ab) ab.focus({ preventScroll: true }); }
   }
 
   /* ---------- before/after wipe (View Transitions; instant fallback) ---------- */
@@ -234,11 +236,12 @@
   });
   D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOn() && !e.defaultPrevented && D.activeElement !== b) toggleAnimated(); });
 
+  window.__rmApi = { isOn: isOn, set: function (on) { if (on !== isOn()) toggleAnimated(); } };
   function boot() {
     try {
       var q = /[?&]hc=(1|0)/.exec(location.search); if (q) localStorage.setItem('rm', q[1]);
       var s = localStorage.getItem('rm');
-      if (s === '1' || (s === null && matchMedia('(prefers-contrast: more)').matches)) apply(true);
+      if (s === '1' || (s === null && matchMedia('(prefers-contrast: more)').matches)) { apply(true); D.dispatchEvent(new CustomEvent('rm:change', { detail: true })); }
     } catch (e) {}
   }
   if (D.readyState === 'complete') setTimeout(boot, 300); else addEventListener('load', function () { setTimeout(boot, 300); });
