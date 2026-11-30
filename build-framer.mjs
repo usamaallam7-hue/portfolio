@@ -12,6 +12,7 @@ for(const p of PAGES){
   const r=await fetch(`${SRC}/${p}`,{headers:{'user-agent':'Mozilla/5.0'}});
   if(!r.ok) throw new Error(p+' '+r.status);
   let h=await r.text();
+  h=h.replace(/<title>([^<]*)<\/title>/,(x,t)=>'<title>'+t.replace(/Hemaya App(?: Solution)?\b/,'Hemaya Mobile App')+'</title>');
   h=h.replace(/<script[^>]*framer\.com\/edit[^>]*><\/script>/g,'')
      .replace(/<link rel="canonical"[^>]*>/g,'')
      .replace(/https:\/\/uallam-studio\.framer\.website/g,'https://usamaallam.vercel.app')
@@ -19,7 +20,7 @@ for(const p of PAGES){
      .replace(/osamaalaa20000@gmail\.com/g,'usamaalllam@gmail.com')
      .replace(/<head>/,'<head>'+HEAD+'<link rel="stylesheet" href="/assets/nav.css">')
      .replace(/<body([^>]*)>/,(m)=>m+FR[actOf(p)])
-     .replace(/<\/body>/,'<script src="/assets/nav.js" defer></script><script src="/assets/fx.js" defer></script><script src="/assets/a11y.js" defer></script><script src="/assets/cs-a11y.js" defer></script></body>');
+     .replace(/<\/body>/,'<script src="/assets/nav.js" defer></script><script src="/assets/fx.js" defer></script><script src="/assets/a11y.js" defer></script><script src="/assets/cs-a11y.js" defer></script><script src="/assets/fr-fix.js" defer></script></body>');
   const f=path.join(OUT,p+'.html'); fs.mkdirSync(path.dirname(f),{recursive:true}); fs.writeFileSync(f,h);
   console.log('ok',p,h.length);
 }
