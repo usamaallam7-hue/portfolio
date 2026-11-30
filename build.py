@@ -32,7 +32,7 @@ def nav(active):
 <nav class="links" aria-label="Main"><span class="ind"></span>{l}</nav>
 <div class="actions">{circ("https://www.behance.net/Usamallam","behance","Behance")}{circ("https://www.linkedin.com/in/usamallam/","linkedin","LinkedIn")}{circ(WA,"whatsapp","WhatsApp")}
 <a class="nb-cv" href="{CV}" target="_blank">{ICON["download"]}Download CV</a><a class="nb-talk" href="{EMAIL}"><span>Let’s Talk</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-<button class="a11y-btn" type="button" aria-label="Accessibility settings" aria-expanded="false" aria-controls="a11y-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4" r="2"/><path d="M4 7.5c2.6.7 5.3 1 8 1s5.4-.3 8-1l.5 1.9c-2 .6-4.2.9-6.3 1.1v3.1l2 7.1-1.9.6-2.2-6.4h-.2l-2.2 6.4-1.9-.6 2-7.1v-3.1c-2.1-.2-4.3-.5-6.3-1.1z"/></svg></button><button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div><nav class="drawer" aria-label="Menu">{d}<div class="dr-act"><a href="{EMAIL}">Let’s Talk</a><a href="{CV}" target="_blank">{ICON["download"]}Download CV</a></div></nav></header>'''
+<button class="a11y-btn" type="button" aria-label="Accessibility settings" aria-expanded="false" aria-controls="a11y-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4" r="2"/><path d="M4 7.5c2.6.7 5.3 1 8 1s5.4-.3 8-1l.5 1.9c-2 .6-4.2.9-6.3 1.1v3.1l2 7.1-1.9.6-2.2-6.4h-.2l-2.2 6.4-1.9-.6 2-7.1v-3.1c-2.1-.2-4.3-.5-6.3-1.1z"/></svg></button><button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div><nav class="drawer" aria-label="Menu">{d}<div class="dr-soc">{circ("https://www.behance.net/Usamallam","behance","Behance")}{circ("https://www.linkedin.com/in/usamallam/","linkedin","LinkedIn")}{circ(WA,"whatsapp","WhatsApp")}{circ(EMAIL,"gmail","Email",False)}</div><div class="dr-act"><a href="{EMAIL}">Let’s Talk</a><a href="{CV}" target="_blank">{ICON["download"]}Download CV</a></div></nav></header>'''
 
 def ticker():
     return '<div class="ticker" data-loop><div class="t">'+("<span>Available for New Challenges!</span>"+TICK_STAR)*3+'</div></div>'
@@ -243,7 +243,7 @@ def _blocks(css):
             d+= (css[k]=='{') - (css[k]=='}');k+=1
         out.append((sel,css[j+1:k-1]));i=k
     return out
-NAVSEL=re.compile(r'(\.nav\b|\.links\b|\.ind\b|\.logo\b|\.burger\b|\.drawer\b|\.dr-act\b|\.circle\b|\.actions\b|\.nb-|\.nav-in|\.a11y-btn\b|:root)')
+NAVSEL=re.compile(r'(\.nav\b|\.links\b|\.ind\b|\.logo\b|\.burger\b|\.drawer\b|\.dr-act\b|\.dr-soc\b|\.circle\b|\.actions\b|\.nb-|\.nav-in|\.a11y-btn\b|:root)')
 def _keep(sel):
     return any(NAVSEL.search(s) for s in sel.split(','))
 def _filter(css):

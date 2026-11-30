@@ -597,3 +597,7 @@ html,body{overflow-x:clip}
 .a11y-btn:hover{background:var(--lime);border:2px solid #000;box-shadow:4px 4px 0 0 #fff;transform:scale(1.08)}.a11y-btn:hover svg{fill:var(--ink)}
 .a11y-btn[aria-expanded=true]{background:#fff}.a11y-btn[aria-expanded=true] svg{fill:#141314}
 @media(max-width:1199.98px){.a11y-btn:hover{border:2px solid #000}.a11y-btn{width:44px;height:44px;margin-left:auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}.a11y-btn svg{width:20px;height:20px}}
+
+/* Mobile menu: social icons */
+.dr-soc{display:flex;gap:12px;padding-top:24px}
+.dr-soc .circle svg{width:22px;height:22px}
