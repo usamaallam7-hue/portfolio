@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://usamaallam.vercel.app/sitemap.xml
