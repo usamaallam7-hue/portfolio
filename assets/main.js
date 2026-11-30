@@ -1,6 +1,5 @@
 // Mobile menu
 const nav = document.querySelector('.nav');
-document.querySelector('.burger')?.addEventListener('click', () => nav.classList.toggle('open'));
 
 // Liquid nav indicator: slides to hovered link, springs back to the active one
 const links = document.querySelector('.links');

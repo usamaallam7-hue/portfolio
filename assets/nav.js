@@ -1,6 +1,38 @@
 (function () {
   var nav = document.querySelector('.nav'); if (!nav) return;
-  var burger = nav.querySelector('.burger'); if (burger) burger.addEventListener('click', function () { burger.setAttribute('aria-expanded', nav.classList.toggle('open') ? 'true' : 'false'); });
+  var burger = nav.querySelector('.burger'), drawer = nav.querySelector('.drawer');
+  if (burger) {
+    if (drawer) { drawer.id = drawer.id || 'site-menu'; burger.setAttribute('aria-controls', drawer.id); }
+    var setOpen = function (on, refocus) {
+      nav.classList.toggle('open', on); burger.setAttribute('aria-expanded', on ? 'true' : 'false');
+      burger.setAttribute('aria-label', on ? 'Close menu' : 'Menu');
+      if (on && drawer) { var f = drawer.querySelector('a'); if (f) setTimeout(function () { f.focus(); }, 60); }
+      else if (refocus) burger.focus();
+    };
+    burger.addEventListener('click', function () { setOpen(!nav.classList.contains('open'), false); });
+    document.addEventListener('keydown', function (e) {
+      if (!nav.classList.contains('open')) return;
+      if (e.key === 'Escape') { setOpen(false, true); return; }
+      if (e.key !== 'Tab' || !drawer) return;
+      /* keep Tab inside the open menu: burger + drawer links */
+      var items = [burger].concat([].slice.call(drawer.querySelectorAll('a,button')));
+      var i = items.indexOf(document.activeElement);
+      if (e.shiftKey && (i <= 0)) { items[items.length - 1].focus(); e.preventDefault(); }
+      else if (!e.shiftKey && (i === items.length - 1 || i === -1)) { items[0].focus(); e.preventDefault(); }
+    });
+    if (drawer) drawer.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false, false); });
+  }
+  /* links that open a new tab say so to screen readers */
+  if (!document.getElementById('sr-css')) { var sc = document.createElement('style'); sc.id = 'sr-css'; sc.textContent = '.sr-only{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important}'; document.head.appendChild(sc); }
+  var markNew = function () {
+    document.querySelectorAll('a[target="_blank"]:not([data-nt])').forEach(function (a) {
+      a.setAttribute('data-nt', '');
+      var al = a.getAttribute('aria-label');
+      if (al) a.setAttribute('aria-label', al + ' (opens in a new tab)');
+      else { var s = document.createElement('span'); s.className = 'sr-only'; s.textContent = ' (opens in a new tab)'; a.appendChild(s); }
+    });
+  };
+  markNew(); addEventListener('load', markNew);
   var links = nav.querySelector('.links');
   if (links) {
     var ind = links.querySelector('.ind'), active = links.querySelector('a.on');

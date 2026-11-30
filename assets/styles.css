@@ -431,7 +431,7 @@ html,body{overflow-x:clip}
 
 .tc .q p+p{margin-top:1.4em}
 @media(max-width:1199.98px){
- .tc{height:617px;min-height:0;line-height:1.45}
+ .tc{height:auto;min-height:617px;line-height:1.45}
  .tc .q p+p{margin-top:0}
  .ec,.ec.big{padding:14.5px 16px}
 }

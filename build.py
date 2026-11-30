@@ -58,7 +58,7 @@ def page(title, active, body, desc="Usama Allam — Product Designer"):
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/styles.css"></head><body><a class="skip" href="#main">Skip to content</a>
 {nav(active)}<main id="main" tabindex="-1">{body}</main>{footer()}
-<script src="/assets/main.js" defer></script><script src="/assets/fx.js" defer></script><script src="/assets/a11y.js" defer></script></body></html>'''
+<script src="/assets/main.js" defer></script><script src="/assets/nav.js" defer></script><script src="/assets/fx.js" defer></script><script src="/assets/a11y.js" defer></script></body></html>'''
 
 PROJECTS=[
  ("dento-lab","purple","3SE4kMdDdmJQfdIZDyGMjplM.svg",["Saas","Workflow Management","B2B"],"Dento Lab System","Dento Lab is a digital platform<br>that connects dentists with dental laboratories, bringing their collaboration into one streamlined workflow. It helps simplify communication, manage cases, and coordinate dental lab processes in one place.","Company : Eng Techno","View Case Study","p0quVFPXZV9xaoJbmNPWyPOLuHI.png"),
@@ -116,7 +116,7 @@ def pcard(p):
     slug,c,_logo,tags,t,d,m,b,cov=p
     br=BRANDS.get(slug)
     lg=f'<img class="brand {br[1]}" src="{I}{br[0]}?scale-down-to=256" alt="" loading="lazy">' if br else '<span></span>'
-    return f'''<a class="pc {c}" href="/work/{slug}"><div class="c">{lg}<div class="d"><div><div class="tags t{len(tags)}">{"".join(f'<span class="tag" style="--o:{MORD.get(slug,list(range(9)))[i]}">{x}</span>' for i,x in enumerate(tags))}</div>
+    return f'''<a class="pc {c}" href="/work/{slug}" aria-label="{t}: {b}"><div class="c">{lg}<div class="d"><div><div class="tags t{len(tags)}">{"".join(f'<span class="tag" style="--o:{MORD.get(slug,list(range(9)))[i]}">{x}</span>' for i,x in enumerate(tags))}</div>
 <div class="tx"><h3>{t}</h3><p class="desc">{d}</p><p class="meta">{m}</p></div></div><span class="go">{b}</span></div></div>
 <div class="im"><picture>{('<source media="(max-width:1199.98px)" srcset="'+I+MCOV[slug]+'?scale-down-to=1024">') if slug in MCOV else ''}<img src="{I}{cov}?scale-down-to=1024" alt="{t}" loading="lazy" style="--op:{POS.get(slug,"50% 50%")};--opm:{MPOS.get(slug,POS.get(slug,"50% 50%"))}"></picture></div></a>'''
 
@@ -146,7 +146,7 @@ def tcard(t):
 
 home=f'''
 <section class="hero"><i class="noise" style="opacity:1"></i><div class="hero-main">
-<div class="video"><video id="hv" autoplay muted loop playsinline preload="auto"></video><script>(function(){{var v=document.getElementById("hv"),m=matchMedia("(max-width:1199.98px)").matches;v.poster=m?"https://framerusercontent.com/images/WrlSupZX0vv03aTnbaOOlksxrIM.jpg?width=1280&height=640":"{I}1G7F7azIRlFd3wJ7ciaPYkzlh4.jpg?scale-down-to=1024";v.src=m?"https://framerusercontent.com/assets/5lXmZnoZfuUikXDNPAnuk3FLQA.mp4":"https://framerusercontent.com/assets/oipfiVBng6ZYwvJY3ARIknXW5M.mp4";}})()</script></div>
+<div class="video"><video id="hv" aria-hidden="true" tabindex="-1" autoplay muted loop playsinline preload="auto"></video><script>(function(){{var v=document.getElementById("hv"),m=matchMedia("(max-width:1199.98px)").matches;v.poster=m?"https://framerusercontent.com/images/WrlSupZX0vv03aTnbaOOlksxrIM.jpg?width=1280&height=640":"{I}1G7F7azIRlFd3wJ7ciaPYkzlh4.jpg?scale-down-to=1024";v.src=m?"https://framerusercontent.com/assets/5lXmZnoZfuUikXDNPAnuk3FLQA.mp4":"https://framerusercontent.com/assets/oipfiVBng6ZYwvJY3ARIknXW5M.mp4";}})()</script></div>
 <div class="copy">{star2("#000","#D6F24E")}<div class="copy-row"><div>
 <h1 class="words">Passion for Pixels<br>Mind for Products</h1>
 <p>I'm <span class="hl">Usama Allam</span>, a Product Designer with a passion <br>for pixels and a mind for products, turning complex problems <br>into meaningful experiences.</p></div>
