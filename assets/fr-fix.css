@@ -1,0 +1,12 @@
+/* Fixes for pages mirrored from Framer (Framer itself is never edited) */
+/* case-study title, meta and "Keep exploring" heading: visible straight away, no fade-in */
+[data-framer-name="Hero"] [data-framer-name="Heading"],[data-framer-name="Hero"] [data-framer-name="Meta"],[data-framer-name="More Case Studies"] [data-framer-name="Heading"]{opacity:1!important;transform:none!important}
+/* "More case studies in the pipeline": brand lime, readable (15:1), a note not a button */
+[data-framer-name="Pipeline"]{background:#D6F24E!important;border-color:transparent!important;box-shadow:none!important;border-radius:12px!important;cursor:default!important}
+[data-framer-name="Pipeline"] .framer-text{color:#141314!important;--framer-text-color:#141314!important}
+/* visible email address */
+.fr-email{display:inline-block;margin-top:12px;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:.2em;color:inherit}
+.fr-email-wrap{display:flex;justify-content:center;width:100%}
+/* reduced motion (OS setting or "Stop animations"): show animated content in place */
+html.a11y-still :is([data-framer-name="Heading"],[data-framer-name="Meta"],[data-framer-name="Overview Text"],[data-framer-name="Card"],[data-framer-name="Locked Card"],[data-framer-name="Project Card"],[data-framer-name="Steps"],[data-framer-name="Arrow"]){opacity:1!important;transform:none!important}
+html.a11y-still [data-framer-name="Ticker"] *{transform:none!important;animation:none!important}
