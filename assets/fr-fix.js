@@ -34,8 +34,9 @@
       if (a.closest('header.nav')) return;
       var h = a.getAttribute('href');
       if (/^mailto:/i.test(h) && h.indexOf(EMAIL) < 0) a.setAttribute('href', MAIL);
-      var label = (a.textContent || '').trim();
-      if (TALK.test(label)) {
+      var label = (a.textContent || '').trim(), tw = D.createTreeWalker(a, NodeFilter.SHOW_TEXT), tn, talk = false;
+      while ((tn = tw.nextNode())) if (TALK.test(tn.nodeValue)) talk = true;
+      if (talk) {
         a.setAttribute('href', MAIL); a.removeAttribute('target'); a.removeAttribute('rel');
         var w = D.createTreeWalker(a, NodeFilter.SHOW_TEXT), t; while ((t = w.nextNode())) if (TALK.test(t.nodeValue)) t.nodeValue = 'Email me';
       }
