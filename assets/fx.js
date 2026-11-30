@@ -2,7 +2,7 @@
    Uses the individual `translate` / `rotate` / `scale` CSS properties so it
    composes with Framer's own transforms instead of overwriting them. */
 (function () {
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-still');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var isHome = !!document.querySelector('.hero .copy');
   var lerp = function (a, b, t) { return a + (b - a) * t; };
