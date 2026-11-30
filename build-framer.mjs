@@ -19,11 +19,7 @@ for(const p of PAGES){
      .replace(/osamaalaa20000@gmail\.com/g,'usamaalllam@gmail.com')
      .replace(/<head>/,'<head>'+HEAD+'<link rel="stylesheet" href="/assets/nav.css">')
      .replace(/<body([^>]*)>/,(m)=>m+FR[actOf(p)])
-<<<<<<< HEAD
-     .replace(/<\/body>/,'<script src="/assets/nav.js" defer></script><script src="/assets/fx.js" defer></script><script src="https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" defer></script></body>');
-=======
      .replace(/<\/body>/,'<script src="/assets/nav.js" defer></script><script src="/assets/fx.js" defer></script><script src="/assets/a11y.js" defer></script></body>');
->>>>>>> parent of aa4ce6e (Revert "A11y: built-in accessibility settings (stop motion, readable spacing, underline links, high contrast reading view), heading order fix, keyboard-scrollable carousels, labelled navs, burger state")
   const f=path.join(OUT,p+'.html'); fs.mkdirSync(path.dirname(f),{recursive:true}); fs.writeFileSync(f,h);
   console.log('ok',p,h.length);
 }
