@@ -601,3 +601,10 @@ html,body{overflow-x:clip}
 /* Mobile menu: social icons */
 .dr-soc{display:flex;gap:12px;padding-top:24px}
 .dr-soc .circle svg{width:22px;height:22px}
+
+/* Mobile menu: dim + blur the page behind it */
+@media(max-width:1199.98px){
+ body::after{content:"";position:fixed;inset:0;z-index:49;background:rgba(20,19,20,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s ease}
+ html.menu-open body::after{opacity:1;pointer-events:auto}
+ html.menu-open,html.menu-open body{overflow:hidden}
+}

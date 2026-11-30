@@ -5,11 +5,14 @@
     if (drawer) { drawer.id = drawer.id || 'site-menu'; burger.setAttribute('aria-controls', drawer.id); }
     var setOpen = function (on, refocus) {
       nav.classList.toggle('open', on); burger.setAttribute('aria-expanded', on ? 'true' : 'false');
+      document.documentElement.classList.toggle('menu-open', on);
       burger.setAttribute('aria-label', on ? 'Close menu' : 'Menu');
       if (on && drawer) { var f = drawer.querySelector('a'); if (f) setTimeout(function () { f.focus(); }, 60); }
       else if (refocus) burger.focus();
     };
     burger.addEventListener('click', function () { setOpen(!nav.classList.contains('open'), false); });
+    /* tap on the dimmed backdrop closes the menu */
+    document.addEventListener('click', function (e) { if (nav.classList.contains('open') && !nav.contains(e.target) && !e.target.closest('#a11y-panel')) setOpen(false, false); });
     document.addEventListener('keydown', function (e) {
       if (!nav.classList.contains('open')) return;
       if (e.key === 'Escape') { setOpen(false, true); return; }
