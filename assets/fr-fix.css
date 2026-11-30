@@ -10,3 +10,5 @@
 /* reduced motion (OS setting or "Stop animations"): show animated content in place */
 html.a11y-still :is([data-framer-name="Heading"],[data-framer-name="Meta"],[data-framer-name="Overview Text"],[data-framer-name="Card"],[data-framer-name="Locked Card"],[data-framer-name="Project Card"],[data-framer-name="Steps"],[data-framer-name="Arrow"]){opacity:1!important;transform:none!important}
 html.a11y-still [data-framer-name="Ticker"] *{transform:none!important;animation:none!important}
+:has(> [data-framer-name="Pipeline"]){background:transparent!important;background-color:transparent!important;border-color:transparent!important;box-shadow:none!important}
+[data-framer-name="Pipeline"]{width:100%!important;padding:10px 14px!important;justify-content:center!important}
