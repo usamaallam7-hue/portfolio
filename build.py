@@ -52,7 +52,7 @@ def footer():
 <div class="fb"><span>© 2026 Usama Allam</span><span>Designed &amp; built by Usama Allam</span></div></footer>'''
 
 def page(title, active, body, desc="Usama Allam — Product Designer"):
-    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{A11Y_PRE}<meta name="viewport" content="width=device-width,initial-scale=1">
+    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{A11Y_PRE}<meta name="viewport" content="width=device-width,initial-scale=1"><script defer src="/_vercel/insights/script.js"></script>
 <title>{title}</title><meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="https://usamaallam.vercel.app/"><meta property="og:type" content="website"><meta property="og:site_name" content="Usama Allam"><meta property="og:image" content="https://usamaallam.vercel.app/assets/og-photo2.jpg"><meta property="og:image:secure_url" content="https://usamaallam.vercel.app/assets/og-photo2.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="630"><meta property="og:image:height" content="758"><meta property="og:image:alt" content="Usama Allam, Product Designer"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://usamaallam.vercel.app/assets/og-photo2.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
