@@ -71,10 +71,10 @@
     if (b) {
       var k = b.dataset.k;
       if (k === 'hc') { rm(function (api) { api.set(!api.isOn()); }); close(); return; }
-      S[k] = !S[k]; store(); apply(); paint(); if (k === 'still' && window.__FR) location.reload(); return;
+      S[k] = !S[k]; store(); apply(); paint(); return;
     }
     if (e.target.closest('.reset')) {
-      var was = S.still; S = { still: false, space: false, links: false, hc: false }; store(); apply(); paint(); if (was && window.__FR) { location.reload(); return; }
+      var was = S.still; S = { still: false, space: false, links: false, hc: false }; store(); apply(); paint();
       if (window.__rmApi && window.__rmApi.isOn()) window.__rmApi.set(false);
     }
   });
