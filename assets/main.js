@@ -106,7 +106,7 @@ var k=0;function t(){k=(k+1)%6;els.forEach(function(e){e.style.backgroundImage=F
 if(!document.documentElement.classList.contains('a11y-still'))setInterval(t,66)})();
 (function(){var C=null;function ctx(){if(!C){var A=window.AudioContext||window.webkitAudioContext;if(!A)return null;C=new A();}if(C.state==="suspended")C.resume();return C;}function play(){var c=ctx();if(!c)return;var t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(90,t+0.08);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.3,t+0.003);g.gain.exponentialRampToValueAtTime(0.0001,t+0.12);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.13);}
 document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)return;var el=t.closest('a,button,[role="button"],input[type="submit"]');if(!el){var p=t,d=0;while(p&&p!==document.body&&d<8){if(getComputedStyle(p).cursor==="pointer"){el=p;break;}p=p.parentElement;d++;}}if(!el)return;play();
-var a=t.closest('a[href]');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey||e.defaultPrevented)return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash))return;e.preventDefault();setTimeout(function(){location.href=u.href},70);},true);})();
+var a=t.closest('a[href]');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey||e.defaultPrevented)return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash))return;e.preventDefault();setTimeout(function(){location.href=u.href},35);},true);})();
 
 /* Prefetch site pages so clicks feel instant */
 (function () {
