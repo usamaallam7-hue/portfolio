@@ -1,0 +1,1 @@
+{ "buildCommand": "node build-framer.mjs", "outputDirectory": "dist", "cleanUrls": true, "trailingSlash": false }

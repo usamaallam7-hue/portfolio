@@ -18,7 +18,8 @@ for(const p of PAGES){
      .replace(/https:\/\/uallam-studio\.framer\.website/g,'https://usamaallam.vercel.app')
      .replace(/https:\/\/framerusercontent\.com\/assets\/[A-Za-z0-9]+\.pdf/g,'/assets/Usama-Allam-CV.pdf')
      .replace(/osamaalaa20000@gmail\.com/g,'usamaalllam@gmail.com')
-     .replace(/<head>/,'<head>'+HEAD+'<link rel="stylesheet" href="/assets/nav.css">')
+     .replace(/<meta[^>]+(?:property|name)="(?:og:image[^"]*|twitter:image|twitter:card)"[^>]*>/g,'')
+     .replace(/<head>/,'<head>'+'<meta property="og:type" content="website"><meta property="og:site_name" content="Usama Allam"><meta property="og:image" content="https://usamaallam.vercel.app/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Usama Allam, Product Designer"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://usamaallam.vercel.app/assets/og.jpg">'+HEAD+'<link rel="stylesheet" href="/assets/nav.css">')
      .replace(/<body([^>]*)>/,(m)=>m+FR[actOf(p)])
      .replace(/<\/body>/,'<script src="/assets/nav.js" defer></script><script src="/assets/fx.js" defer></script><script src="/assets/a11y.js" defer></script><script src="/assets/cs-a11y.js" defer></script><script src="/assets/fr-fix.js" defer></script></body>');
   const f=path.join(OUT,p+'.html'); fs.mkdirSync(path.dirname(f),{recursive:true}); fs.writeFileSync(f,h);
