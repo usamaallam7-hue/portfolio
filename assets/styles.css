@@ -608,3 +608,5 @@ html,body{overflow-x:clip}
  html.menu-open body::after{opacity:1;pointer-events:auto}
  html.menu-open,html.menu-open body{overflow:hidden}
 }
+.links{align-items:center}.links a{white-space:nowrap}
+@media (min-width:1200px) and (max-width:1399.98px){.links{gap:2px}.links a{padding:12px 14px}.actions{gap:8px}.nb-cv,.nb-talk{padding-left:18px!important;padding-right:18px!important}}
