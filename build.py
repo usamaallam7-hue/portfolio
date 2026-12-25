@@ -297,14 +297,15 @@ body{background:#141314}
 </style>'''
 HZ_JS='''<script>(function(){var V=[].slice.call(document.querySelectorAll(".hz-v"));function still(){return document.documentElement.classList.contains("a11y-still")}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src){v.src=v.dataset.src}if(!still()){var p=v.play();if(p&&p.catch)p.catch(function(){})}}else if(!v.paused){v.pause()}})},{rootMargin:"300px 0px"});V.forEach(function(v){io.observe(v)})})()</script>'''
-_hz_body=HZ_CSS+f'''<article class="hz"><img class="hz-logo" src="/assets/horizon/header-logo.png" alt="Horizon Dahab logo" width="67" height="52">
+exec(open('hz_story.py').read())
+_hz_body=HZ_CSS+HZ_STORY_CSS+f'''<article class="hz"><img class="hz-logo" src="/assets/horizon/header-logo.png" alt="Horizon Dahab logo" width="67" height="52">
 <div class="hz-tags"><span>Web Design</span><span>UX Audit</span><span>Hospitality</span></div>
 <h1>Horizon Dahab <em>Hotel Website.</em></h1>
 <p class="hz-sub">Horizon Dahab is a hotel and dive centre on the Red Sea. I audited its old website and redesigned it into a clear, booking-focused site that puts the rooms and the stay first.</p>
 <div class="hz-meta"><div><b>Role</b><span>UI/UX Designer</span></div><div><b>Company</b><span>ReefStride</span></div><div><b>Duration</b><span>2 weeks</span></div><div><b>Client</b><span>Horizon Dahab</span></div><div><b>Year</b><span>2026</span></div><div><b>Behance</b><a class="hz-be" href="https://www.behance.net/gallery/260410317/Horizon-Dahab-Hotel-Website" target="_blank" rel="noopener">View case study ↗</a></div></div>
-<div class="hz-boards">{"".join(hz_board(i) for i in range(34))}</div>
+{HZ_STORY}
 <div class="hz-end"><div class="hz-cred"><div><b>Client</b><span>Horizon Dahab</span></div><div><b>Location</b><span>Dahab, South Sinai</span></div><div><b>Company</b><span>ReefStride</span></div><div><b>Product designer</b><span>Usama Allam</span></div></div>
 <a class="hz-live" href="https://horizondahab.com/" target="_blank" rel="noopener">Visit the live website<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a></div>
-</article>{cta()}'''+HZ_JS
+</article>{cta()}'''+HZ_JS+HZ_STORY_JS
 import os; os.makedirs('work',exist_ok=True)
 open('work/horizon.html','w').write(page("Horizon Dahab Hotel Website — Usama Allam","Work",_hz_body,"Horizon Dahab: a hotel and dive centre website in Dahab, audited and redesigned by Usama Allam, UI/UX Designer."))
