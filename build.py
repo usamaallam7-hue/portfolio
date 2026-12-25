@@ -61,7 +61,7 @@ def page(title, active, body, desc="Usama Allam — Product Designer"):
 <script src="/assets/main.js" defer></script><script src="/assets/nav.js" defer></script><script src="/assets/fx.js" defer></script><script src="/assets/a11y.js" defer></script></body></html>'''
 
 PROJECTS=[
- ("horizon","lime","/assets/horizon/logo.png",["Web Design","UX Audit","Hospitality"],"Horizon Dahab Hotel Website","A hotel and dive centre in Dahab, redesigned from an 82-page site that hid the hotel behind dive trips into 16 clear pages built around rooms, the reef and booking.","Company : ReefStride","View Case Study","/assets/horizon/card.jpg"),
+ ("horizon","lime","/assets/horizon/logo.png",["Web Design","UX Audit","Hospitality"],"Horizon Dahab Hotel Website","Horizon Dahab is a hotel and dive centre on the Red Sea. I audited its old website and redesigned it into a clear, booking-focused site that puts the rooms and the stay first.","Company : ReefStride","View Case Study","/assets/horizon/card.jpg"),
  ("dento-lab","purple","3SE4kMdDdmJQfdIZDyGMjplM.svg",["SaaS","Workflow Management","B2B"],"Dento Lab System","Dento Lab is a digital platform<br>that connects dentists with dental laboratories, bringing their collaboration into one streamlined workflow. It helps simplify communication, manage cases, and coordinate dental lab processes in one place.","Company : EngTechno","View Case Study","p0quVFPXZV9xaoJbmNPWyPOLuHI.png"),
  ("hemaya","lime","qBjozLZw7IkOi4AmijpKiW8768M.png",["UX Research","Mobile App","UI Design"],"Hemaya Mobile App","A government reporting app that makes reporting crimes and violations safer and more accessible.","Project Type : Personal","View Case Study","8IUZwRqFWCFXKAZhDBFEG6CCJRQ.png"),
  ("first-step","purple",None,["Web Design","Landing Page","LMS"],"First Step Platform","First Step is an all-in-one platform that allows users to host their own online learning platform and get a customized mobile app tailored to their needs.","Company : 7P Software & Marketing","View Case Study","qj45jjrdHnFrwpDPszssH3P6FMQ.png"),
@@ -285,26 +285,26 @@ body{background:#141314}
 .hz-tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 20px}.hz-tags span{border:1px solid rgba(255,255,255,.45);border-radius:100px;padding:9px 16px;font-size:14px;font-weight:600;line-height:1.2}
 .hz h1{font-size:48px;font-weight:800;line-height:1.1;margin:0 0 16px;letter-spacing:-.01em}.hz h1 em{font-style:normal;color:#D6F24E}
 .hz-sub{font-size:18px;line-height:1.5;color:rgba(255,255,255,.7);max-width:760px;margin:0}
-.hz-meta{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;border-top:1px solid rgba(255,255,255,.15);margin-top:56px;padding-top:32px}
-.hz-meta b{display:block;color:#D6F24E;font-size:14px;font-weight:700;text-transform:uppercase;margin-bottom:8px}.hz-meta span{font-size:18px;font-weight:600}
+.hz-meta{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;border-top:1px solid rgba(255,255,255,.15);margin-top:56px;padding-top:32px}
+.hz-meta b{display:block;color:#D6F24E;font-size:14px;font-weight:700;text-transform:uppercase;margin-bottom:8px}.hz-meta span,.hz-be{font-size:18px;font-weight:600}.hz-be{color:#fff;text-decoration:underline;text-underline-offset:4px}.hz-be:hover{color:#D6F24E}.hz-meta a.hz-be[href]{display:inline-block!important}
 .hz-boards{margin-top:48px;border-radius:24px;overflow:hidden;box-shadow:3px 3px 0 #4026E8;background:#000;line-height:0}
 .hz-boards img,.hz-boards video{display:block;width:100%;height:auto}
 .hz-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin:56px 0 96px;padding:32px;border:1px solid rgba(255,255,255,.15);border-radius:24px}
 .hz-cred{display:grid;grid-template-columns:repeat(4,auto);gap:12px 40px}.hz-cred b{display:block;color:#D6F24E;font-size:13px;font-weight:700;text-transform:uppercase;margin-bottom:4px}.hz-cred span{font-size:16px;font-weight:600}
 .hz-live{display:inline-flex;align-items:center;gap:10px;background:#D6F24E;color:#141314;border-radius:100px;padding:16px 28px;font-weight:700;font-size:16px;text-decoration:none;box-shadow:3px 3px 0 #fff;transition:transform .2s,box-shadow .2s}.hz-live:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #fff}
 .hz-live:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media (max-width:1199.98px){.hz{padding:40px 20px 0}.hz h1{font-size:34px}.hz-sub{font-size:16px}.hz-meta{grid-template-columns:repeat(2,1fr);margin-top:36px;padding-top:24px}.hz-meta span{font-size:16px}.hz-boards{margin:32px -20px 0;border-radius:0;box-shadow:none}.hz-end{margin:40px 0 64px;padding:24px}.hz-cred{grid-template-columns:repeat(2,auto)}.hz-live{width:100%;justify-content:center}}
+@media (max-width:1199.98px){.hz{padding:40px 20px 0}.hz h1{font-size:34px}.hz-sub{font-size:16px}.hz-meta{grid-template-columns:repeat(2,1fr);margin-top:36px;padding-top:24px}.hz-meta span,.hz-be{font-size:16px}.hz-boards{margin:32px -20px 0;border-radius:0;box-shadow:none}.hz-end{margin:40px 0 64px;padding:24px}.hz-cred{grid-template-columns:repeat(2,auto)}.hz-live{width:100%;justify-content:center}}
 </style>'''
 HZ_JS='''<script>(function(){var V=[].slice.call(document.querySelectorAll(".hz-v"));function still(){return document.documentElement.classList.contains("a11y-still")}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src){v.src=v.dataset.src}if(!still()){var p=v.play();if(p&&p.catch)p.catch(function(){})}}else if(!v.paused){v.pause()}})},{rootMargin:"300px 0px"});V.forEach(function(v){io.observe(v)})})()</script>'''
 _hz_body=HZ_CSS+f'''<article class="hz"><img class="hz-logo" src="/assets/horizon/header-logo.png" alt="Horizon Dahab logo" width="67" height="52">
 <div class="hz-tags"><span>Web Design</span><span>UX Audit</span><span>Hospitality</span></div>
 <h1>Horizon Dahab <em>Hotel Website.</em></h1>
-<p class="hz-sub">A hotel and dive centre in Dahab whose 82-page website hid the hotel behind dive trips. I audited it and rebuilt it into 16 clear pages built around rooms, the reef and booking.</p>
-<div class="hz-meta"><div><b>Company</b><span>ReefStride</span></div><div><b>Role</b><span>Product Designer</span></div><div><b>Duration</b><span>2 weeks</span></div><div><b>Scope</b><span>82 → 16 pages</span></div><div><b>Year</b><span>2026</span></div></div>
+<p class="hz-sub">Horizon Dahab is a hotel and dive centre on the Red Sea. I audited its old website and redesigned it into a clear, booking-focused site that puts the rooms and the stay first.</p>
+<div class="hz-meta"><div><b>Role</b><span>UI/UX Designer</span></div><div><b>Company</b><span>ReefStride</span></div><div><b>Duration</b><span>2 weeks</span></div><div><b>Client</b><span>Horizon Dahab</span></div><div><b>Year</b><span>2026</span></div><div><b>Behance</b><a class="hz-be" href="https://www.behance.net/gallery/260410317/Horizon-Dahab-Hotel-Website" target="_blank" rel="noopener">View case study ↗</a></div></div>
 <div class="hz-boards">{"".join(hz_board(i) for i in range(34))}</div>
 <div class="hz-end"><div class="hz-cred"><div><b>Client</b><span>Horizon Dahab</span></div><div><b>Location</b><span>Dahab, South Sinai</span></div><div><b>Company</b><span>ReefStride</span></div><div><b>Product designer</b><span>Usama Allam</span></div></div>
 <a class="hz-live" href="https://horizondahab.com/" target="_blank" rel="noopener">Visit the live website<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a></div>
 </article>{cta()}'''+HZ_JS
 import os; os.makedirs('work',exist_ok=True)
-open('work/horizon.html','w').write(page("Horizon Dahab Hotel Website — Usama Allam","Work",_hz_body,"Horizon Dahab: an 82-page hotel and dive site audited and redesigned into 16 clear pages. Case study by Usama Allam, Product Designer."))
+open('work/horizon.html','w').write(page("Horizon Dahab Hotel Website — Usama Allam","Work",_hz_body,"Horizon Dahab: a hotel and dive centre website in Dahab, audited and redesigned by Usama Allam, UI/UX Designer."))

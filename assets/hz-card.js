@@ -1,7 +1,7 @@
 /* Work page: adds the Horizon Dahab card (hand-built case study) in front of the Framer cards. */
 (function () {
   var T = { 'UX Research': 'Web Design', 'Mobile App': 'UX Audit', 'UI Design': 'Hospitality', 'Hemaya Mobile App': 'Horizon Dahab Hotel Website', 'Hemaya App': 'Horizon Dahab Hotel Website', 'Hemaya App Solution': 'Horizon Dahab Hotel Website',
-    'A government reporting app that makes reporting crimes and violations safer and more accessible.': 'A hotel and dive centre in Dahab, redesigned from an 82-page site that hid the hotel behind dive trips into 16 clear pages built around rooms, the reef and booking.',
+    'A government reporting app that makes reporting crimes and violations safer and more accessible.': 'Horizon Dahab is a hotel and dive centre on the Red Sea. I audited its old website and redesigned it into a clear, booking-focused site that puts the rooms and the stay first.',
     'Project Type : Personal': 'Company : ReefStride' };
   function fix(c) { var w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) { var v = n.nodeValue.trim(); if (T[v]) n.nodeValue = T[v]; } }
   function add() {
