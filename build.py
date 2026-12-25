@@ -108,7 +108,7 @@ TESTI=[
 ]
 
 
-BRANDS={"horizon":("/assets/horizon/logo.png","hz"),"dento-lab":("jHTl69ofkrEUvZoSjjQ43QFqT2w.png",""),"hemaya":("qBjozLZw7IkOi4AmijpKiW8768M.png","sm"),"bookoo":("aCeNGuKD7c0v6G3Waj7sYQLkc0.png","")}
+BRANDS={"horizon":("/assets/horizon/card-logo.png",""),"dento-lab":("jHTl69ofkrEUvZoSjjQ43QFqT2w.png",""),"hemaya":("qBjozLZw7IkOi4AmijpKiW8768M.png","sm"),"bookoo":("aCeNGuKD7c0v6G3Waj7sYQLkc0.png","")}
 POS={"horizon":"50% 50%","dento-lab":"0% 100%","hemaya":"50% 0%","first-step":"50% 50%","ain":"0% 100%","bookoo":"0% 100%"}
 MCOV={}
 MPOS={}
@@ -297,7 +297,7 @@ body{background:#141314}
 </style>'''
 HZ_JS='''<script>(function(){var V=[].slice.call(document.querySelectorAll(".hz-v"));function still(){return document.documentElement.classList.contains("a11y-still")}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src){v.src=v.dataset.src}if(!still()){var p=v.play();if(p&&p.catch)p.catch(function(){})}}else if(!v.paused){v.pause()}})},{rootMargin:"300px 0px"});V.forEach(function(v){io.observe(v)})})()</script>'''
-_hz_body=HZ_CSS+f'''<article class="hz"><img class="hz-logo" src="/assets/horizon/logo.png" alt="Horizon Dahab logo" width="67" height="52">
+_hz_body=HZ_CSS+f'''<article class="hz"><img class="hz-logo" src="/assets/horizon/header-logo.png" alt="Horizon Dahab logo" width="67" height="52">
 <div class="hz-tags"><span>Web Design</span><span>UX Audit</span><span>Hospitality</span></div>
 <h1>Horizon Dahab <em>Hotel Website.</em></h1>
 <p class="hz-sub">A hotel and dive centre in Dahab whose 82-page website hid the hotel behind dive trips. I audited it and rebuilt it into 16 clear pages built around rooms, the reef and booking.</p>

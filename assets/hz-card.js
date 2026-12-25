@@ -15,10 +15,10 @@
     c.querySelectorAll('img').forEach(function (im) {
       var logo = (im.closest('[data-framer-name]') || {}).getAttribute && im.closest('[data-framer-name]').getAttribute('data-framer-name') === 'Logo';
       im.removeAttribute('srcset'); im.removeAttribute('sizes');
-      im.src = logo ? '/assets/horizon/logo.png' : '/assets/horizon/card.jpg';
+      im.src = logo ? '/assets/horizon/card-logo.png' : '/assets/horizon/card.jpg';
+      if (logo) { var box = im.closest('[data-framer-name="Logo"]'); if (box) { box.style.width = '257px'; box.style.height = '56px'; box.style.aspectRatio = 'auto'; } }
       im.alt = logo ? '' : 'Horizon Dahab Hotel Website';
-      im.style.objectFit = 'cover'; im.style.objectPosition = logo ? 'center' : '50% 50%';
-      if (logo) im.style.borderRadius = '10px';
+      im.style.objectFit = logo ? 'contain' : 'cover'; im.style.objectPosition = logo ? 'left center' : '50% 50%';
     });
     c.querySelectorAll('[style*="opacity:0"],[style*="opacity: 0"]').forEach(function (e) { e.style.opacity = '1'; e.style.transform = 'none'; });
     var first = src.parentElement.querySelector('a[data-framer-name="Project Card"]');
