@@ -15,9 +15,9 @@
     c.querySelectorAll('img').forEach(function (im) {
       var logo = (im.closest('[data-framer-name]') || {}).getAttribute && im.closest('[data-framer-name]').getAttribute('data-framer-name') === 'Logo';
       im.removeAttribute('srcset'); im.removeAttribute('sizes');
-      im.src = logo ? '/assets/horizon/logo.png' : '/assets/horizon/01-m.jpg';
+      im.src = logo ? '/assets/horizon/logo.png' : '/assets/horizon/cover.jpg';
       im.alt = logo ? '' : 'Horizon Dahab Hotel Website';
-      im.style.objectFit = 'cover'; im.style.objectPosition = logo ? 'center' : '50% 60%';
+      im.style.objectFit = 'cover'; im.style.objectPosition = logo ? 'center' : '50% 50%';
       if (logo) im.style.borderRadius = '10px';
     });
     c.querySelectorAll('[style*="opacity:0"],[style*="opacity: 0"]').forEach(function (e) { e.style.opacity = '1'; e.style.transform = 'none'; });

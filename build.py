@@ -61,7 +61,7 @@ def page(title, active, body, desc="Usama Allam — Product Designer"):
 <script src="/assets/main.js" defer></script><script src="/assets/nav.js" defer></script><script src="/assets/fx.js" defer></script><script src="/assets/a11y.js" defer></script></body></html>'''
 
 PROJECTS=[
- ("horizon","lime","/assets/horizon/logo.png",["Web Design","UX Audit","Hospitality"],"Horizon Dahab Hotel Website","A hotel and dive centre in Dahab, redesigned from an 82-page site that hid the hotel behind dive trips into 16 clear pages built around rooms, the reef and booking.","Company : ReefStride","View Case Study","/assets/horizon/01-m.jpg"),
+ ("horizon","lime","/assets/horizon/logo.png",["Web Design","UX Audit","Hospitality"],"Horizon Dahab Hotel Website","A hotel and dive centre in Dahab, redesigned from an 82-page site that hid the hotel behind dive trips into 16 clear pages built around rooms, the reef and booking.","Company : ReefStride","View Case Study","/assets/horizon/cover.jpg"),
  ("dento-lab","purple","3SE4kMdDdmJQfdIZDyGMjplM.svg",["SaaS","Workflow Management","B2B"],"Dento Lab System","Dento Lab is a digital platform<br>that connects dentists with dental laboratories, bringing their collaboration into one streamlined workflow. It helps simplify communication, manage cases, and coordinate dental lab processes in one place.","Company : EngTechno","View Case Study","p0quVFPXZV9xaoJbmNPWyPOLuHI.png"),
  ("hemaya","lime","qBjozLZw7IkOi4AmijpKiW8768M.png",["UX Research","Mobile App","UI Design"],"Hemaya Mobile App","A government reporting app that makes reporting crimes and violations safer and more accessible.","Project Type : Personal","View Case Study","8IUZwRqFWCFXKAZhDBFEG6CCJRQ.png"),
  ("first-step","purple",None,["Web Design","Landing Page","LMS"],"First Step Platform","First Step is an all-in-one platform that allows users to host their own online learning platform and get a customized mobile app tailored to their needs.","Company : 7P Software & Marketing","View Case Study","qj45jjrdHnFrwpDPszssH3P6FMQ.png"),
@@ -109,7 +109,7 @@ TESTI=[
 
 
 BRANDS={"horizon":("/assets/horizon/logo.png","hz"),"dento-lab":("jHTl69ofkrEUvZoSjjQ43QFqT2w.png",""),"hemaya":("qBjozLZw7IkOi4AmijpKiW8768M.png","sm"),"bookoo":("aCeNGuKD7c0v6G3Waj7sYQLkc0.png","")}
-POS={"horizon":"50% 60%","dento-lab":"0% 100%","hemaya":"50% 0%","first-step":"50% 50%","ain":"0% 100%","bookoo":"0% 100%"}
+POS={"horizon":"50% 50%","dento-lab":"0% 100%","hemaya":"50% 0%","first-step":"50% 50%","ain":"0% 100%","bookoo":"0% 100%"}
 MCOV={}
 MPOS={}
 MORD={"dento-lab":[0,2,1],"ain":[1,0]}
