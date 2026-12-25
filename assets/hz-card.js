@@ -15,7 +15,7 @@
     c.querySelectorAll('img').forEach(function (im) {
       var logo = (im.closest('[data-framer-name]') || {}).getAttribute && im.closest('[data-framer-name]').getAttribute('data-framer-name') === 'Logo';
       im.removeAttribute('srcset'); im.removeAttribute('sizes');
-      im.src = logo ? '/assets/horizon/logo.png' : '/assets/horizon/cover.jpg';
+      im.src = logo ? '/assets/horizon/logo.png' : '/assets/horizon/card.jpg';
       im.alt = logo ? '' : 'Horizon Dahab Hotel Website';
       im.style.objectFit = 'cover'; im.style.objectPosition = logo ? 'center' : '50% 50%';
       if (logo) im.style.borderRadius = '10px';
@@ -25,5 +25,18 @@
     src.parentElement.insertBefore(c, first);
     return true;
   }
-  var tries = 0, t = setInterval(function () { add(); if (++tries > 80) clearInterval(t); }, 250);
+  // case study pages: add Horizon to the "Keep Exploring" row
+  function explore() {
+    if (document.querySelector('a[href="./horizon"]')) return;
+    var a = [].slice.call(document.querySelectorAll('a[href="./first-step"],a[href="./ain"],a[href="./bookoo"],a[href="./dento-lab"]')).filter(function (x) { return x.closest('li'); })[0];
+    if (!a) return;
+    var li = a.closest('li'), c = li.cloneNode(true), l = c.querySelector('a');
+    l.setAttribute('href', './horizon');
+    var w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) { var v = n.nodeValue.trim(); if (v && v !== '→' && v !== '🔒') n.nodeValue = 'Horizon Dahab Hotel Website'; else if (v === '🔒') n.nodeValue = '→'; }
+    c.querySelectorAll('img').forEach(function (im) { im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src = '/assets/horizon/explore.jpg'; im.alt = 'Horizon Dahab Hotel Website'; });
+    li.parentElement.insertBefore(c, li.parentElement.firstChild);
+  }
+  var onWork = /\/work\/?$/.test(location.pathname);
+  var tries = 0, t = setInterval(function () { if (onWork) add(); else explore(); if (++tries > 80) clearInterval(t); }, 250);
 })();
