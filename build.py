@@ -281,7 +281,7 @@ def hz_board(i):
 HZ_CSS='''<style>
 body{background:#141314}
 .hz{max-width:1200px;margin:0 auto;padding:72px 0 0;color:#fff;font-family:"Bricolage Grotesque",system-ui,sans-serif}
-.hz-logo{width:67px;height:52px;border-radius:12px;display:block;box-shadow:3px 3px 0 #D6F24E}@media(max-width:809px){.hz-logo{width:58px;height:45px}}
+.hz-logo{width:104px;height:104px;border-radius:16px;display:block;box-shadow:3px 3px 0 #D6F24E}
 .hz-tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 20px}.hz-tags span{border:1px solid rgba(255,255,255,.45);border-radius:100px;padding:9px 16px;font-size:14px;font-weight:600;line-height:1.2}
 .hz h1{font-size:48px;font-weight:800;line-height:1.1;margin:0 0 16px;letter-spacing:-.01em}.hz h1 em{font-style:normal;color:#D6F24E}
 .hz-sub{font-size:18px;line-height:1.5;color:rgba(255,255,255,.7);max-width:760px;margin:0}
