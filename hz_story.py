@@ -188,6 +188,9 @@ html.a11y-still .hs-ia.wait .hs-t{opacity:1;transform:none}html.a11y-still .hs-i
 .hz .hs-cards h3{font-size:20px}.hz .hs-cards p{font-size:15px;font-weight:400;line-height:24px}
 .hz .hs-tag{font-size:11px;padding:6px 12px}.hz .hs-rules li{font-size:12px;padding:7px 12px}.hz .hs-fl-d{font-size:14px}.hz .hs-stats span{font-size:14px}.hz .hs-ba>div{font-size:14px}
 .hz .hs-ia-n{font-size:44px}.hz .hs-ia-cap{font-size:15px}}
+.hz .hs-media,.hz .hs-fig,.hz .hs-browser,.hz .hs-ba-sl{border-radius:24px!important;box-shadow:3px 3px 0 #4026E8!important;overflow:hidden}
+.hz .hs-fig,.hz .hs-browser{border:0!important}
+@media (max-width:1199.98px){.hz .hs-media,.hz .hs-fig,.hz .hs-browser,.hz .hs-ba-sl{border-radius:16px!important;margin-left:0!important;margin-right:0!important}}
 </style>'''
 
 HZ_STORY_JS = r'''<script>(function(){
