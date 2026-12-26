@@ -19,7 +19,7 @@ def _row(name, cols):
 
 JN_BTN_STATES = ["Default", "Hover", "Active", "Focus", "Disabled"]
 def _btns():
-    cols = "".join(f'<div class="jn-bcol"><span class="jn-bk">{k}</span><button type="button" class="jn-b jn-b-{k.lower()} is-default">Book a call</button><span class="jn-bst"><b>Default</b></span></div>' for k in ["Primary", "Secondary", "Tertiary"])
+    cols = "".join(f'<div class="jn-bcol"><span class="jn-bk">{k}</span><span class="jn-b jn-b-{k.lower()} is-default">Book a call</span><span class="jn-bst"><b>Default</b></span></div>' for k in ["Primary", "Secondary", "Tertiary"])
     leg = "".join(f'<span data-s="{s.lower()}">{s}</span>' for s in JN_BTN_STATES)
     return f'<div class="jn-bx">{cols}</div><div class="jn-leg" aria-hidden="true"><i></i>{leg}</div>'
 
@@ -51,7 +51,7 @@ JN_STORY = f'''
  "<p>The brand identity came to us ready. My job was the website’s UI direction: how that identity works on screen, so every page feels like JOIN in both languages and on every size. Everything below is recreated from the style guide.</p>")}
 <div class="jn-sub"><h3>Colour</h3><p>The brand’s three ramps, from 50 to 900, plus its gradients, used for screens.</p></div>
 <div class="hs-media jn-stage jn-pal" id="jn-pal">{_row("Primary", JN_PRIMARY)}{_row("Secondary", JN_SECOND)}{_row("Black", JN_BLACK)}<div class="jn-pr jn-gr"><span class="jn-pn">Gradients</span><div class="jn-gw"><div class="jn-c jn-gc2" data-hex="linear-gradient(90deg,#014E44,#85C700)" style="--g:linear-gradient(90deg,#014E44,#85C700);--i:0"><i></i><b>Linear</b><small>Linear</small></div><div class="jn-c jn-gc2" data-hex="linear-gradient(90deg,#014D43,#008876)" style="--g:linear-gradient(90deg,#014D43,#008876);--i:1"><i></i><b>Deep green</b><small>Linear</small></div><div class="jn-c jn-gc2" data-hex="linear-gradient(90deg,#FFFFFF,#85C700)" style="--g:linear-gradient(90deg,#FFFFFF,#85C700);--i:2"><i></i><b>Text light</b><small>Linear</small></div><div class="jn-c jn-gc2" data-hex="linear-gradient(90deg,#171717,#00502E)" style="--g:linear-gradient(90deg,#171717,#00502E);--i:3"><i></i><b>Text dark</b><small>Linear</small></div><div class="jn-c jn-gc2" data-hex="radial-gradient(circle at 50% 50%,#06E270,rgba(6,226,112,0) 70%),#012A25" style="--g:radial-gradient(circle at 50% 50%,#06E270,rgba(6,226,112,0) 70%),#012A25;--i:4"><i></i><b>Glow</b><small>Radial</small></div></div></div></div>
-<div class="jn-sub"><h3>Buttons</h3><p>Three types and five states, all pills of the same size. Hover or press a button to see its state.</p></div>
+<div class="jn-sub"><h3>Buttons</h3><p>Three types and five states, all pills of the same size.</p></div>
 <div class="hs-media jn-stage jn-bstage" id="jn-btns">{_btns()}</div>
 <div class="jn-sub"><h3>Grid</h3><p>One system, three widths.</p></div>
 <div class="hs-media jn-stage jn-grid" id="jn-grid">
@@ -169,18 +169,18 @@ html.a11y-still .jn-tw-h .cr{animation:none}@media (prefers-reduced-motion:reduc
 .jn-type[dir=rtl] .jn-spec p{font-family:JKufi,sans-serif;letter-spacing:0}.jn-type[dir=rtl] .jn-t1 p{font-weight:800;line-height:1.3}.jn-type[dir=rtl] .jn-t2 p{font-weight:700;line-height:1.4}
 .jn-type[dir=rtl] .jn-spec small{font-family:JManrope,sans-serif}
 /* buttons */
-.jn-bstage{background:#fff;padding:44px 32px 32px}
+.jn-bstage{background:#141314;border:1px solid rgba(255,255,255,.08);padding:44px 32px 32px}
 .jn-bx{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .jn-bcol{display:flex;flex-direction:column;align-items:center;gap:14px}
-.jn-bk{font:700 13px JManrope,sans-serif;color:#949494;text-transform:uppercase;letter-spacing:.08em}
-.jn-bcol .jn-b{cursor:pointer;outline:none;font-size:16px;min-width:170px}
-.jn-bst{height:22px;overflow:hidden;font:600 13px JManrope,sans-serif;color:#014D43}
+.jn-bk{font:700 13px JManrope,sans-serif;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.08em}
+.jn-bcol .jn-b{pointer-events:none;font-size:16px;min-width:170px}
+.jn-bst{height:22px;overflow:hidden;font:600 13px JManrope,sans-serif;color:#D6F24E}
 .jn-bst b{display:block;font-weight:600;animation:jnUp .35s cubic-bezier(.2,.7,.2,1)}
 @keyframes jnUp{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
-.jn-leg{position:relative;display:flex;justify-content:center;gap:4px;margin:36px auto 0;padding:4px;width:max-content;max-width:100%;border-radius:100px;background:#E6EDEC}
-.jn-leg span{position:relative;z-index:1;font:600 12px JManrope,sans-serif;color:#558881;padding:7px 14px;transition:color .3s}
-.jn-leg span.on{color:#fff}
-.jn-leg i{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:100px;background:#014D43;transition:transform .45s cubic-bezier(.65,0,.25,1),width .45s cubic-bezier(.65,0,.25,1)}
+.jn-leg{position:relative;display:flex;justify-content:center;gap:4px;margin:36px auto 0;padding:4px;width:max-content;max-width:100%;border-radius:100px;background:#1f1e1f;border:1px solid rgba(255,255,255,.1)}
+.jn-leg span{position:relative;z-index:1;font:600 13px "Bricolage Grotesque",system-ui,sans-serif;color:#fff;padding:7px 14px;transition:color .3s}
+.jn-leg span.on{color:#141314}
+.jn-leg i{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:100px;background:#fff;transition:transform .45s cubic-bezier(.65,0,.25,1),width .45s cubic-bezier(.65,0,.25,1)}
 .jn-b{display:inline-flex;align-items:center;justify-content:center;height:51px;box-sizing:border-box;padding:16px 24px;border-radius:100px;font:700 15px JManrope,sans-serif;white-space:nowrap;border:1.5px solid transparent;transition:background .3s,border-color .3s,color .3s,box-shadow .3s}
 @media (max-width:1199.98px){.jn-bstage{padding:28px 16px 20px}.jn-bx{grid-template-columns:1fr;gap:18px}.jn-bcol{flex-direction:row;justify-content:space-between}.jn-bk{width:84px;font-size:11px}.jn-bcol .jn-b{min-width:0;font-size:14px;height:44px;padding:0 18px}.jn-bst{width:64px;text-align:right;font-size:12px}.jn-leg{margin-top:24px}.jn-leg span{padding:6px 8px;font-size:10px}}
 .jn-b-primary{background:#014D43;color:#fff}.jn-b-primary.is-hover{background:#01463D;border-color:#558881}.jn-b-primary.is-active{background:#013730}.jn-b-primary.is-focus{border-color:#B0C8C5;box-shadow:0 0 0 3px #B0C8C5}.jn-b-primary.is-disabled{background:#E8E8E8;color:#949494}
@@ -312,12 +312,6 @@ function bset(el,st){ST2.forEach(function(x){el.classList.remove("is-"+x)});el.c
 function leg(st){lg.forEach(function(x){x.classList.toggle("on",x.dataset.s===st)});var o=lg.filter(function(x){return x.dataset.s===st})[0];if(o){pill.style.width=o.offsetWidth+"px";pill.style.transform="translateX("+o.offsetLeft+"px)"}}
 function all(i){bi2=i;bb.forEach(function(e){bset(e,ST2[i])});leg(ST2[i])}
 function tick(){clearTimeout(btm);if(still()||held||!seen)return;btm=setTimeout(function(){all((bi2+1)%5);tick()},1500)}
-bb.forEach(function(e){e.addEventListener("pointerenter",function(ev){if(ev.pointerType!=="mouse")return;held=true;clearTimeout(btm);bb.forEach(function(x){bset(x,"default")});bset(e,"hover");leg("hover")});
-e.addEventListener("pointerleave",function(ev){if(ev.pointerType!=="mouse")return;held=false;all(0);tick()});
-e.addEventListener("pointerdown",function(){held=true;clearTimeout(btm);bset(e,"active");leg("active")});
-e.addEventListener("pointerup",function(ev){if(ev.pointerType==="mouse"){bset(e,"hover");leg("hover")}else{held=false;all(0);tick()}});
-e.addEventListener("keyup",function(ev){if(ev.key==="Tab"){held=true;clearTimeout(btm);bset(e,"focus");leg("focus")}});
-e.addEventListener("blur",function(){if(held){held=false;all(0);tick()}})});
 all(0);addEventListener("resize",function(){leg(ST2[bi2])});onView(bx,function(){seen=true;tick()},.4)}
 /* grid */
 var gr=document.getElementById("jn-grid");if(gr){var B=[[1440,12,120,24,104],[744,8,40,24,48],[440,8,24,16,48]],gtb=gr.querySelectorAll(".jn-gt button"),gf=gr.querySelector(".jn-gf"),gi=gr.querySelectorAll(".jn-gc i");
