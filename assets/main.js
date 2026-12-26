@@ -29,8 +29,27 @@ document.querySelectorAll('[data-loop]').forEach(row => {
     const gap = parseFloat(getComputedStyle(track).columnGap) || 32;
     track.scrollBy({ left: dir * (track.children[0].offsetWidth + gap), behavior: 'smooth' });
   };
-  document.querySelector('.arrows .prev')?.addEventListener('click', () => step(-1));
-  document.querySelector('.arrows .next')?.addEventListener('click', () => step(1));
+  const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+  const atStart = () => track.scrollLeft <= 8;
+  const go = dir => {
+    if (dir > 0 && atEnd()) track.scrollTo({ left: 0, behavior: 'smooth' });
+    else if (dir < 0 && atStart()) track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+    else step(dir);
+  };
+  /* plays by itself, card by card; arrows still work; pauses while you hover, touch or focus it */
+  const still = () => document.documentElement.classList.contains('a11y-still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer = 0, paused = false, seen = false;
+  const plan = () => { clearTimeout(timer); if (!seen || paused || still() || document.hidden) return; timer = setTimeout(() => { go(1); plan(); }, 4000); };
+  document.querySelector('.arrows .prev')?.addEventListener('click', () => { go(-1); plan(); });
+  document.querySelector('.arrows .next')?.addEventListener('click', () => { go(1); plan(); });
+  track.addEventListener('mouseenter', () => { paused = true; plan(); });
+  track.addEventListener('mouseleave', () => { paused = false; plan(); });
+  track.addEventListener('focusin', () => { paused = true; plan(); });
+  track.addEventListener('focusout', () => { paused = false; plan(); });
+  track.addEventListener('touchstart', () => { paused = true; plan(); }, { passive: true });
+  track.addEventListener('touchend', () => { setTimeout(() => { paused = false; plan(); }, 2500); }, { passive: true });
+  document.addEventListener('visibilitychange', plan);
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; plan(); }, { threshold: .3 }).observe(track);
 })();
 
 // Dots for mobile swipe carousels
