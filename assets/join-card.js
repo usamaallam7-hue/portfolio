@@ -39,6 +39,29 @@
     var ref = hz ? hz.closest('li').nextSibling : li.parentElement.firstChild;
     li.parentElement.insertBefore(c, ref);
   }
+  /* Work page: same order as Home, colours alternate, cover images move on hover like Home */
+  var ORDER = ['join', 'horizon', 'dento-lab', 'hemaya', 'bookoo', 'ain', 'first-step'];
+  function order() {
+    var cards = ORDER.map(function (s) { return document.querySelector('a[href="./work/' + s + '"][data-framer-name="Project Card"]') || document.querySelector('a[href="./work/' + s + '"]'); });
+    if (cards.some(function (c) { return !c; })) return;
+    var par = cards[0].parentElement; if (cards.some(function (c) { return c.parentElement !== par; })) return;
+    var ok = true, kids = [].filter.call(par.children, function (k) { return cards.indexOf(k) > -1; });
+    cards.forEach(function (c, i) { if (kids[i] !== c) ok = false; });
+    if (ok) return;
+    var anchor = kids[0]; cards.forEach(function (c) { par.insertBefore(c, anchor); });
+  }
+  function hover() {
+    if (document.getElementById('wk-hover')) return;
+    var st = document.createElement('style'); st.id = 'wk-hover';
+    st.textContent = 'a[data-framer-name="Project Card"] img.wk-cov{transition:transform .5s cubic-bezier(.2,.7,.2,1)!important}a[data-framer-name="Project Card"]:hover img.wk-cov{transform:scale(1.04)!important}@media (prefers-reduced-motion:reduce){a[data-framer-name="Project Card"]:hover img.wk-cov{transform:none!important}}html.a11y-still a[data-framer-name="Project Card"]:hover img.wk-cov{transform:none!important}';
+    document.head.appendChild(st);
+  }
+  function tagCovers() {
+    document.querySelectorAll('a[data-framer-name="Project Card"] img').forEach(function (im) {
+      var nm = (im.closest('[data-framer-name]') || { getAttribute: function () { return ''; } }).getAttribute('data-framer-name');
+      if (nm !== 'Brand' && nm !== 'Logo') { im.classList.add('wk-cov'); var p = im.parentElement; if (p) p.style.overflow = 'hidden'; }
+    });
+  }
   var onWork = /\/work\/?$/.test(location.pathname);
-  var tries = 0, t = setInterval(function () { if (onWork) add(); else explore(); if (++tries > 80) clearInterval(t); }, 300);
+  var tries = 0, t = setInterval(function () { if (onWork) { add(); order(); hover(); tagCovers(); } else explore(); if (++tries > 80) clearInterval(t); }, 300);
 })();

@@ -61,13 +61,13 @@ def page(title, active, body, desc="Usama Allam — Product Designer"):
 <script src="/assets/main.js" defer></script><script src="/assets/nav.js" defer></script><script src="/assets/fx.js" defer></script><script src="/assets/a11y.js" defer></script></body></html>'''
 
 PROJECTS=[
- ("horizon","lime","/assets/horizon/logo.png",["Web Design","UX Audit","Hospitality"],"Horizon Dahab Hotel","Horizon Dahab is a hotel and dive centre on the Red Sea. I audited its old website and redesigned it into a clear, booking-focused site that puts the rooms and the stay first.","Company : ReefStride","View Case Study","/assets/horizon/card.jpg"),
  ("join","purple","/assets/join/card-logo.png",["Web Design","UI Direction","Bilingual"],"JOIN Solutions Website","JOIN connects talent, marketing and technology across Saudi Arabia, the Gulf and MENA. I set the UI direction for its new bilingual website, live on join.sa.","Company : Tremoloo","View Case Study","/assets/join/card.jpg"),
- ("dento-lab","lime","3SE4kMdDdmJQfdIZDyGMjplM.svg",["SaaS","Workflow Management","B2B"],"Dento Lab System","Dento Lab is a digital platform<br>that connects dentists with dental laboratories, bringing their collaboration into one streamlined workflow. It helps simplify communication, manage cases, and coordinate dental lab processes in one place.","Company : EngTechno","View Case Study","p0quVFPXZV9xaoJbmNPWyPOLuHI.png"),
- ("hemaya","purple","qBjozLZw7IkOi4AmijpKiW8768M.png",["UX Research","Mobile App","UI Design"],"Hemaya Mobile App","A government reporting app that makes reporting crimes and violations safer and more accessible.","Project Type : Personal","View Case Study","8IUZwRqFWCFXKAZhDBFEG6CCJRQ.png"),
- ("first-step","lime",None,["Web Design","Landing Page","LMS"],"First Step Platform","First Step is an all-in-one platform that allows users to host their own online learning platform and get a customized mobile app tailored to their needs.","Company : 7P Software & Marketing","View Case Study","qj45jjrdHnFrwpDPszssH3P6FMQ.png"),
- ("ain","purple",None,["Location Monitoring","Mobile App"],"Ain Tracking System","Ain is an IoT-powered tracking solution that enhances safety for businesses and parents through real-time location tracking, zone monitoring, and emergency notifications.","Project Type : Personal","View Case Study","ME1Towo2wwIAgZeU1o3y2GKBNLM.png"),
- ("bookoo","lime","aCeNGuKD7c0v6G3Waj7sYQLkc0.png",["E-commerce","Dashboard","Website builder"],"BOOKOO Store Builder","Designed an e-commerce website builder that helps Egyptian SMEs create online stores and manage their products, offers, promotions, and business activities","Project Type : Freelance","View Case Study","kMUsdWFkVsmtnszqKKRUWKabv8.png"),
+ ("horizon","lime","/assets/horizon/logo.png",["Web Design","UX Audit","Hospitality"],"Horizon Dahab Hotel","Horizon Dahab is a hotel and dive centre on the Red Sea. I audited its old website and redesigned it into a clear, booking-focused site that puts the rooms and the stay first.","Company : ReefStride","View Case Study","/assets/horizon/card.jpg"),
+ ("dento-lab","purple","3SE4kMdDdmJQfdIZDyGMjplM.svg",["SaaS","Workflow Management","B2B"],"Dento Lab System","Dento Lab is a digital platform<br>that connects dentists with dental laboratories, bringing their collaboration into one streamlined workflow. It helps simplify communication, manage cases, and coordinate dental lab processes in one place.","Company : EngTechno","View Case Study","p0quVFPXZV9xaoJbmNPWyPOLuHI.png"),
+ ("hemaya","lime","qBjozLZw7IkOi4AmijpKiW8768M.png",["UX Research","Mobile App","UI Design"],"Hemaya Mobile App","A government reporting app that makes reporting crimes and violations safer and more accessible.","Project Type : Personal","View Case Study","8IUZwRqFWCFXKAZhDBFEG6CCJRQ.png"),
+ ("bookoo","purple","aCeNGuKD7c0v6G3Waj7sYQLkc0.png",["E-commerce","Dashboard","Website builder"],"BOOKOO Store Builder","Designed an e-commerce website builder that helps Egyptian SMEs create online stores and manage their products, offers, promotions, and business activities","Project Type : Freelance","View Case Study","kMUsdWFkVsmtnszqKKRUWKabv8.png"),
+ ("ain","lime",None,["Location Monitoring","Mobile App"],"Ain Tracking System","Ain is an IoT-powered tracking solution that enhances safety for businesses and parents through real-time location tracking, zone monitoring, and emergency notifications.","Project Type : Personal","View Case Study","ME1Towo2wwIAgZeU1o3y2GKBNLM.png"),
+ ("first-step","purple",None,["Web Design","Landing Page","LMS"],"First Step Platform","First Step is an all-in-one platform that allows users to host their own online learning platform and get a customized mobile app tailored to their needs.","Company : 7P Software & Marketing","View Case Study","qj45jjrdHnFrwpDPszssH3P6FMQ.png"),
 ]
 
 EXP=[("Tremoloo","UI/UX Designer","Jul 2026 – Present","GAe82GJ6FoWfbngoxhsJQiYJ4.jpeg","big now"),
@@ -109,7 +109,7 @@ TESTI=[
 ]
 
 
-BRANDS={"horizon":("/assets/horizon/card-logo.png",""),"join":("/assets/join/card-logo.png",""),"dento-lab":("jHTl69ofkrEUvZoSjjQ43QFqT2w.png","dark"),"hemaya":("qBjozLZw7IkOi4AmijpKiW8768M.png","sm"),"bookoo":("aCeNGuKD7c0v6G3Waj7sYQLkc0.png","")}
+BRANDS={"horizon":("/assets/horizon/card-logo.png",""),"join":("/assets/join/card-logo.png",""),"dento-lab":("jHTl69ofkrEUvZoSjjQ43QFqT2w.png",""),"hemaya":("qBjozLZw7IkOi4AmijpKiW8768M.png","sm sq"),"bookoo":("aCeNGuKD7c0v6G3Waj7sYQLkc0.png","sq"),"ain":("3SE4kMdDdmJQfdIZDyGMjplM.svg","sq"),"first-step":("mBTd1fJltWUMzTrgnKCzavBxI.png","sq")}
 POS={"horizon":"50% 50%","join":"50% 0%","dento-lab":"0% 100%","hemaya":"50% 0%","first-step":"50% 50%","ain":"0% 100%","bookoo":"0% 100%"}
 MCOV={}
 MPOS={}
@@ -299,6 +299,9 @@ body{background:#141314}
 HZ_JS='''<script>(function(){var V=[].slice.call(document.querySelectorAll(".hz-v"));function still(){return document.documentElement.classList.contains("a11y-still")}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src){v.src=v.dataset.src}if(!still()){var p=v.play();if(p&&p.catch)p.catch(function(){})}}else if(!v.paused){v.pause()}})},{rootMargin:"300px 0px"});V.forEach(function(v){io.observe(v)})})()</script>'''
 exec(open('hz_story.py').read())
+exec(open('join_story.py').read())
+def more(skip): return '<section class="jn-more" aria-label="More case studies"><h2>Keep <em>Exploring . . .</em></h2><div class="jn-mrow">'+"".join(f'<a class="jn-mc {p[1]}" href="/work/{p[0]}"><span class="im"><img src="{p[8] if p[8].startswith("/") else I+p[8]+"?scale-down-to=1024"}" alt="" loading="lazy" decoding="async"></span><b>{p[4]}</b><small>{" · ".join(p[3][:2])}</small></a>' for p in PROJECTS if p[0]!=skip)+'</div></section>'
+_jn_more=more("join")
 _hz_body=HZ_CSS+HZ_STORY_CSS+f'''<article class="hz"><img class="hz-logo" src="/assets/horizon/header-logo.png" alt="Horizon Dahab logo" width="67" height="52">
 <div class="hz-tags"><span>Web Design</span><span>UX Audit</span><span>Hospitality</span></div>
 <h1>Horizon Dahab <em>Hotel Website.</em></h1>
@@ -307,12 +310,10 @@ _hz_body=HZ_CSS+HZ_STORY_CSS+f'''<article class="hz"><img class="hz-logo" src="/
 {HZ_STORY}
 <div class="hz-end"><div class="hz-cred"><div><b>Client</b><span>Horizon Dahab</span></div><div><b>Location</b><span>Dahab, South Sinai</span></div><div><b>Company</b><span>ReefStride</span></div><div><b>Product designer</b><span>Usama Allam</span></div></div>
 <a class="hz-live" href="https://horizondahab.com/" target="_blank" rel="noopener">Visit the live website<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a></div>
-</article>{cta()}'''+HZ_JS+HZ_STORY_JS
+</article>{more("horizon")}{cta()}'''+JN_MORE_CSS+HZ_JS+HZ_STORY_JS
 import os; os.makedirs('work',exist_ok=True)
 open('work/horizon.html','w').write(page("Horizon Dahab Hotel Website — Usama Allam","Work",_hz_body,"Horizon Dahab: a hotel and dive centre website in Dahab, audited and redesigned by Usama Allam, UI/UX Designer."))
 
-exec(open('join_story.py').read())
-_jn_more='<section class="jn-more" aria-label="More case studies"><h2>Keep <em>Exploring . . .</em></h2><div class="jn-mrow">'+"".join(f'<a class="jn-mc {p[1]}" href="/work/{p[0]}"><span class="im"><img src="{p[8] if p[8].startswith("/") else I+p[8]+"?scale-down-to=1024"}" alt="" loading="lazy" decoding="async"></span><b>{p[4]}</b><small>{" · ".join(p[3][:2])}</small></a>' for p in PROJECTS if p[0]!="join")+'</div></section>'
 _jn_body=HZ_CSS+HZ_STORY_CSS+JN_CSS+f'''<article class="hz"><img class="hz-logo" src="/assets/join/tile.svg" alt="JOIN Solutions logo" width="104" height="104">
 <div class="hz-tags"><span>Web Design</span><span>UI Direction</span><span>Bilingual</span></div>
 <h1>JOIN Solutions <em>Website.</em></h1>

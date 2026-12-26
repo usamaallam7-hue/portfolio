@@ -59,3 +59,18 @@
   document.addEventListener('pointerover', function (e) { var a = e.target.closest && e.target.closest('a[href^="/"]'); if (a) pf(a.getAttribute('href')); }, { passive: true });
   document.addEventListener('touchstart', function (e) { var a = e.target.closest && e.target.closest('a[href^="/"]'); if (a) pf(a.getAttribute('href')); }, { passive: true });
 })();
+
+/* One click is enough: same-site links load the page straight away,
+   before any page script (Framer's router included) can swallow the click. */
+(function () {
+  addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+    if (u.origin !== location.origin || !/^https?:$/.test(u.protocol)) return;
+    if (u.pathname === location.pathname && u.hash) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    location.href = u.href;
+  }, true);
+})();
