@@ -201,15 +201,27 @@ html.a11y-still .hs-ia.wait .hs-t{opacity:1;transform:none}html.a11y-still .hs-i
 </div></div></section><style>/* keep exploring */
 .jn-more{max-width:1200px;margin:var(--sec,144px) auto;padding:0 20px;box-sizing:border-box}
 .jn-more h2{margin:0 0 var(--head,56px);font:800 40px/1.1 "Bricolage Grotesque",system-ui,sans-serif;color:#fff}.jn-more h2 em{font-style:normal;color:#D6F24E}
-.jn-mrow{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 12px;scrollbar-width:thin}
-.jn-mc{flex:0 0 min(380px,80%);scroll-snap-align:start;text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:6px}
+.jn-mrow{display:flex;gap:24px;overflow-x:auto;margin:0 calc(50% - 50vw);padding:8px max(20px,calc(50vw - 600px)) 16px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}.jn-mrow::-webkit-scrollbar{display:none}.jn-mrow.drag{cursor:grabbing}.jn-mrow.drag a{pointer-events:none}
+.jn-mc{flex:0 0 min(380px,78vw);text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:6px}
 .jn-mc .im{display:block;aspect-ratio:1;border-radius:24px;padding:10px;box-sizing:border-box;background:#4026E8;transition:transform .3s}
 .jn-mc.lime .im{background:#D6F24E}
 .jn-mc img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
 .jn-mc:hover .im{transform:translateY(-4px)}.jn-mc:focus-visible{outline:2px solid #D6F24E;outline-offset:4px;border-radius:24px}
 .jn-mc b{margin-top:10px;font:700 18px "Bricolage Grotesque",system-ui,sans-serif}.jn-mc small{font-size:14px;color:rgba(255,255,255,.6)}
 @media (max-width:1199.98px){.jn-more h2{font-size:24px}.jn-mc{flex-basis:78%}.jn-mc .im{border-radius:16px;padding:8px}.jn-mc img{border-radius:10px}.jn-mc b{font-size:16px}}
-</style><script>(function(){var V=[].slice.call(document.querySelectorAll(".hz-v"));function still(){return document.documentElement.classList.contains("a11y-still")}
+</style><script>(function(){document.querySelectorAll(".jn-mrow").forEach(function(r){var kids=[].slice.call(r.children);kids.forEach(function(k){var c=k.cloneNode(true);c.setAttribute("aria-hidden","true");c.tabIndex=-1;r.appendChild(c)});
+var still=function(){return document.documentElement.classList.contains("a11y-still")||matchMedia("(prefers-reduced-motion: reduce)").matches},hold=false,pos=0,last=0,dn=false,sx=0,sl=0,moved=0;
+function half(){return r.scrollWidth/2}
+function step(t){var dt=last?Math.min(48,t-last):16;last=t;if(!hold&&!dn&&!still()){pos+=dt*.04;if(pos>=half())pos-=half();r.scrollLeft=pos}else{pos=r.scrollLeft;if(pos>=half())pos-=half(),r.scrollLeft=pos}requestAnimationFrame(step)}
+r.addEventListener("mouseenter",function(){hold=true});r.addEventListener("mouseleave",function(){hold=false;dn=false;r.classList.remove("drag")});
+r.addEventListener("focusin",function(){hold=true});r.addEventListener("focusout",function(){hold=false});
+r.addEventListener("touchstart",function(){hold=true},{passive:true});r.addEventListener("touchend",function(){setTimeout(function(){hold=false},1500)});
+r.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;dn=true;moved=0;sx=e.clientX;sl=r.scrollLeft});
+addEventListener("pointermove",function(e){if(!dn)return;var d=e.clientX-sx;if(Math.abs(d)>4){moved=1;r.classList.add("drag")}var v=sl-d;if(v<0)v+=half();if(v>=half())v-=half();r.scrollLeft=v});
+addEventListener("pointerup",function(){if(!dn)return;dn=false;setTimeout(function(){r.classList.remove("drag")},0)});
+r.addEventListener("click",function(e){if(moved){e.preventDefault();e.stopPropagation();moved=0}},true);
+r.addEventListener("dragstart",function(e){e.preventDefault()});
+requestAnimationFrame(step)})})();</script><script>(function(){var V=[].slice.call(document.querySelectorAll(".hz-v"));function still(){return document.documentElement.classList.contains("a11y-still")}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src){v.src=v.dataset.src}if(!still()){var p=v.play();if(p&&p.catch)p.catch(function(){})}}else if(!v.paused){v.pause()}})},{rootMargin:"300px 0px"});V.forEach(function(v){io.observe(v)})})()</script><script>(function(){
 var still=function(){return document.documentElement.classList.contains("a11y-still")||matchMedia("(prefers-reduced-motion: reduce)").matches};
 /* counters + bars */
