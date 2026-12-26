@@ -62,11 +62,12 @@ def page(title, active, body, desc="Usama Allam — Product Designer"):
 
 PROJECTS=[
  ("horizon","lime","/assets/horizon/logo.png",["Web Design","UX Audit","Hospitality"],"Horizon Dahab Hotel","Horizon Dahab is a hotel and dive centre on the Red Sea. I audited its old website and redesigned it into a clear, booking-focused site that puts the rooms and the stay first.","Company : ReefStride","View Case Study","/assets/horizon/card.jpg"),
- ("dento-lab","purple","3SE4kMdDdmJQfdIZDyGMjplM.svg",["SaaS","Workflow Management","B2B"],"Dento Lab System","Dento Lab is a digital platform<br>that connects dentists with dental laboratories, bringing their collaboration into one streamlined workflow. It helps simplify communication, manage cases, and coordinate dental lab processes in one place.","Company : EngTechno","View Case Study","p0quVFPXZV9xaoJbmNPWyPOLuHI.png"),
- ("hemaya","lime","qBjozLZw7IkOi4AmijpKiW8768M.png",["UX Research","Mobile App","UI Design"],"Hemaya Mobile App","A government reporting app that makes reporting crimes and violations safer and more accessible.","Project Type : Personal","View Case Study","8IUZwRqFWCFXKAZhDBFEG6CCJRQ.png"),
- ("first-step","purple",None,["Web Design","Landing Page","LMS"],"First Step Platform","First Step is an all-in-one platform that allows users to host their own online learning platform and get a customized mobile app tailored to their needs.","Company : 7P Software & Marketing","View Case Study","qj45jjrdHnFrwpDPszssH3P6FMQ.png"),
- ("ain","lime",None,["Location Monitoring","Mobile App"],"Ain Tracking System","Ain is an IoT-powered tracking solution that enhances safety for businesses and parents through real-time location tracking, zone monitoring, and emergency notifications.","Project Type : Personal","View Case Study","ME1Towo2wwIAgZeU1o3y2GKBNLM.png"),
- ("bookoo","purple","aCeNGuKD7c0v6G3Waj7sYQLkc0.png",["E-commerce","Dashboard","Website builder"],"BOOKOO Store Builder","Designed an e-commerce website builder that helps Egyptian SMEs create online stores and manage their products, offers, promotions, and business activities","Project Type : Freelance","View Case Study","kMUsdWFkVsmtnszqKKRUWKabv8.png"),
+ ("join","purple","/assets/join/card-logo.png",["Web Design","UI Direction","Bilingual"],"JOIN Solutions Website","JOIN connects talent, marketing and technology across Saudi Arabia, the Gulf and MENA. I set the UI direction for its new bilingual website, live on join.sa.","Company : Tremoloo","View Case Study","/assets/join/card.jpg"),
+ ("dento-lab","lime","3SE4kMdDdmJQfdIZDyGMjplM.svg",["SaaS","Workflow Management","B2B"],"Dento Lab System","Dento Lab is a digital platform<br>that connects dentists with dental laboratories, bringing their collaboration into one streamlined workflow. It helps simplify communication, manage cases, and coordinate dental lab processes in one place.","Company : EngTechno","View Case Study","p0quVFPXZV9xaoJbmNPWyPOLuHI.png"),
+ ("hemaya","purple","qBjozLZw7IkOi4AmijpKiW8768M.png",["UX Research","Mobile App","UI Design"],"Hemaya Mobile App","A government reporting app that makes reporting crimes and violations safer and more accessible.","Project Type : Personal","View Case Study","8IUZwRqFWCFXKAZhDBFEG6CCJRQ.png"),
+ ("first-step","lime",None,["Web Design","Landing Page","LMS"],"First Step Platform","First Step is an all-in-one platform that allows users to host their own online learning platform and get a customized mobile app tailored to their needs.","Company : 7P Software & Marketing","View Case Study","qj45jjrdHnFrwpDPszssH3P6FMQ.png"),
+ ("ain","purple",None,["Location Monitoring","Mobile App"],"Ain Tracking System","Ain is an IoT-powered tracking solution that enhances safety for businesses and parents through real-time location tracking, zone monitoring, and emergency notifications.","Project Type : Personal","View Case Study","ME1Towo2wwIAgZeU1o3y2GKBNLM.png"),
+ ("bookoo","lime","aCeNGuKD7c0v6G3Waj7sYQLkc0.png",["E-commerce","Dashboard","Website builder"],"BOOKOO Store Builder","Designed an e-commerce website builder that helps Egyptian SMEs create online stores and manage their products, offers, promotions, and business activities","Project Type : Freelance","View Case Study","kMUsdWFkVsmtnszqKKRUWKabv8.png"),
 ]
 
 EXP=[("Tremoloo","UI/UX Designer","Jul 2026 – Present","GAe82GJ6FoWfbngoxhsJQiYJ4.jpeg","big now"),
@@ -108,8 +109,8 @@ TESTI=[
 ]
 
 
-BRANDS={"horizon":("/assets/horizon/card-logo.png",""),"dento-lab":("jHTl69ofkrEUvZoSjjQ43QFqT2w.png",""),"hemaya":("qBjozLZw7IkOi4AmijpKiW8768M.png","sm"),"bookoo":("aCeNGuKD7c0v6G3Waj7sYQLkc0.png","")}
-POS={"horizon":"50% 50%","dento-lab":"0% 100%","hemaya":"50% 0%","first-step":"50% 50%","ain":"0% 100%","bookoo":"0% 100%"}
+BRANDS={"horizon":("/assets/horizon/card-logo.png",""),"join":("/assets/join/card-logo.png",""),"dento-lab":("jHTl69ofkrEUvZoSjjQ43QFqT2w.png",""),"hemaya":("qBjozLZw7IkOi4AmijpKiW8768M.png","sm"),"bookoo":("aCeNGuKD7c0v6G3Waj7sYQLkc0.png","")}
+POS={"horizon":"50% 50%","join":"50% 0%","dento-lab":"0% 100%","hemaya":"50% 0%","first-step":"50% 50%","ain":"0% 100%","bookoo":"0% 100%"}
 MCOV={}
 MPOS={}
 MORD={"dento-lab":[0,2,1],"ain":[1,0]}
@@ -309,3 +310,16 @@ _hz_body=HZ_CSS+HZ_STORY_CSS+f'''<article class="hz"><img class="hz-logo" src="/
 </article>{cta()}'''+HZ_JS+HZ_STORY_JS
 import os; os.makedirs('work',exist_ok=True)
 open('work/horizon.html','w').write(page("Horizon Dahab Hotel Website — Usama Allam","Work",_hz_body,"Horizon Dahab: a hotel and dive centre website in Dahab, audited and redesigned by Usama Allam, UI/UX Designer."))
+
+exec(open('join_story.py').read())
+_jn_body=HZ_CSS+HZ_STORY_CSS+JN_CSS+f'''<article class="hz"><img class="hz-logo" src="/assets/join/tile.svg" alt="JOIN Solutions logo" width="104" height="104">
+<div class="hz-tags"><span>Web Design</span><span>UI Direction</span><span>Bilingual</span></div>
+<h1>JOIN Solutions <em>Website.</em></h1>
+<p class="hz-sub">JOIN connects talent, marketing and technology across Saudi Arabia, the Gulf and MENA. After a new brand and a bigger business, I set the UI direction for its new bilingual website.</p>
+<div class="hz-meta"><div><b>Role</b><span>UI Direction &amp; Research</span></div><div><b>Company</b><span>Tremoloo</span></div><div><b>Client</b><span>JOIN Solutions</span></div><div><b>Platforms</b><span>Web · Tablet · Mobile</span></div><div><b>Languages</b><span>Arabic · English</span></div><div><b>Year</b><span>2026</span></div></div>
+{JN_STORY}
+<div class="hz-end"><div class="hz-cred"><div><b>Client</b><span>JOIN Solutions</span></div><div><b>Company</b><span>Tremoloo</span></div><div><b>UI direction</b><span>Usama Allam</span></div></div>
+<a class="hz-live" href="https://join.sa/" target="_blank" rel="noopener">Visit the live website<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a></div>
+<p class="jn-conf">The final screens are confidential; everything here is recreated from the style guide.</p>
+</article>{cta()}'''+JN_JS
+open('work/join.html','w').write(page("JOIN Solutions Website — Usama Allam","Work",_jn_body,"JOIN Solutions: UI direction and research for a bilingual corporate website in Saudi Arabia, by Usama Allam."))

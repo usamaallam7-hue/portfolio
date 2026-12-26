@@ -1,0 +1,44 @@
+/* Work page: adds the JOIN Solutions card (hand-built case study) after Horizon; case pages: adds JOIN to "Keep Exploring". */
+(function () {
+  var TITLE = 'JOIN Solutions Website';
+  var T = { 'SaaS': 'Web Design', 'Workflow Management': 'UI Direction', 'B2B': 'Bilingual', 'Dento Lab System': TITLE,
+    'Dento Lab is a digital platform that connects dentists with dental laboratories, bringing their collaboration into one streamlined workflow. It helps simplify communication, manage cases, and coordinate dental lab processes in one place.': 'JOIN connects talent, marketing and technology across Saudi Arabia, the Gulf and MENA. I set the UI direction for its new bilingual website, live on join.sa.',
+    'Company : EngTechno': 'Company : Tremoloo' };
+  function fix(c) { var w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) { var v = n.nodeValue.trim(); if (T[v]) n.nodeValue = T[v]; } }
+  function add() {
+    var have = document.querySelector('a[href="./work/join"]'); if (have) { fix(have); return true; }
+    var src = document.querySelector('a[href="./work/dento-lab"][data-framer-name="Project Card"]');
+    var after = document.querySelector('a[href="./work/horizon"]');
+    if (!src || !after) return false;
+    var c = src.cloneNode(true);
+    c.setAttribute('href', './work/join'); c.removeAttribute('aria-label');
+    c.style.opacity = '1'; c.style.transform = 'none';
+    fix(c);
+    c.querySelectorAll('img').forEach(function (im) {
+      var nm = (im.closest('[data-framer-name]') || { getAttribute: function () { return ''; } }).getAttribute('data-framer-name');
+      var logo = nm === 'Brand' || nm === 'Logo';
+      im.removeAttribute('srcset'); im.removeAttribute('sizes');
+      im.src = logo ? '/assets/join/card-logo.png' : '/assets/join/card.jpg';
+      im.alt = logo ? '' : TITLE;
+      im.style.objectFit = logo ? 'contain' : 'cover'; im.style.objectPosition = logo ? 'left center' : '50% 0%';
+    });
+    c.querySelectorAll('[style*="opacity:0"],[style*="opacity: 0"]').forEach(function (e) { e.style.opacity = '1'; e.style.transform = 'none'; });
+    after.parentElement.insertBefore(c, after.nextSibling);
+    return true;
+  }
+  function explore() {
+    if (/\/work\/join\/?$/.test(location.pathname) || document.querySelector('a[href="./join"]')) return;
+    var a = [].slice.call(document.querySelectorAll('a[href="./first-step"],a[href="./ain"],a[href="./bookoo"],a[href="./dento-lab"]')).filter(function (x) { return x.closest('li'); })[0];
+    if (!a) return;
+    var li = a.closest('li'), c = li.cloneNode(true), l = c.querySelector('a');
+    l.setAttribute('href', './join');
+    var w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) { var v = n.nodeValue.trim(); if (v && v !== '→' && v !== '🔒') n.nodeValue = TITLE; else if (v === '🔒') n.nodeValue = '→'; }
+    c.querySelectorAll('img').forEach(function (im) { im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src = '/assets/join/explore.jpg'; im.alt = TITLE; });
+    var hz = li.parentElement.querySelector('a[href="./horizon"]');
+    var ref = hz ? hz.closest('li').nextSibling : li.parentElement.firstChild;
+    li.parentElement.insertBefore(c, ref);
+  }
+  var onWork = /\/work\/?$/.test(location.pathname);
+  var tries = 0, t = setInterval(function () { if (onWork) add(); else explore(); if (++tries > 80) clearInterval(t); }, 300);
+})();
