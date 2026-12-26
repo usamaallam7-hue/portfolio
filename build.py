@@ -302,7 +302,7 @@ exec(open('hz_story.py').read())
 exec(open('join_story.py').read())
 EXPL={"horizon":"/assets/horizon/explore.jpg","join":"/assets/join/explore.jpg","hemaya":"8IUZwRqFWCFXKAZhDBFEG6CCJRQ.png","first-step":"qj45jjrdHnFrwpDPszssH3P6FMQ.png","ain":"ME1Towo2wwIAgZeU1o3y2GKBNLM.png","bookoo":"kMUsdWFkVsmtnszqKKRUWKabv8.png","dento-lab":"p0quVFPXZV9xaoJbmNPWyPOLuHI.png"}
 def _ex(s): v=EXPL[s]; return v if v.startswith("/") else I+v+"?scale-down-to=1024"
-def more(skip): return '<section class="jn-more" aria-label="More case studies"><h2>Keep <em>Exploring . . .</em></h2><div class="jn-mrow">'+"".join(f'<a class="jn-mc {p[1]}" href="/work/{p[0]}"><span class="im"><img src="{_ex(p[0])}" alt="" loading="lazy" decoding="async"></span><span class="rw"><b>{p[4]}</b></span></a>' for p in PROJECTS if p[0]!=skip)+'</div></section>'
+def more(skip): return '<section class="jn-more" aria-label="More case studies"><h2>Keep <em>Exploring . . .</em></h2><div class="jn-mrow">'+"".join(f'<a class="jn-mc {p[1]}" href="/work/{p[0]}"><span class="im"><img src="{_ex(p[0])}" alt="" loading="lazy" decoding="async"></span><span class="rw"><b>{p[4]}</b></span><small>{" · ".join(p[3][:3])}</small></a>' for p in PROJECTS if p[0]!=skip)+'</div></section>'
 _jn_more=more("join")
 _hz_body=HZ_CSS+HZ_STORY_CSS+f'''<article class="hz"><img class="hz-logo" src="/assets/horizon/header-logo.png" alt="Horizon Dahab logo" width="67" height="52">
 <div class="hz-tags"><span>Web Design</span><span>UX Audit</span><span>Hospitality</span></div>
