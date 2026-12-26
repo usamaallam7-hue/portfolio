@@ -1,13 +1,12 @@
 /* Work page: adds the JOIN Solutions card (hand-built case study) after Horizon; case pages: adds JOIN to "Keep Exploring". */
 (function () {
   var TITLE = 'JOIN Solutions Website';
-  var T = { 'SaaS': 'Web Design', 'Workflow Management': 'UI Direction', 'B2B': 'Bilingual', 'Dento Lab System': TITLE,
-    'Dento Lab is a digital platform that connects dentists with dental laboratories, bringing their collaboration into one streamlined workflow. It helps simplify communication, manage cases, and coordinate dental lab processes in one place.': 'JOIN connects talent, marketing and technology across Saudi Arabia, the Gulf and MENA. I set the UI direction for its new bilingual website, live on join.sa.',
-    'Company : EngTechno': 'Company : Tremoloo' };
+  var TITLE = 'JOIN Solutions Website';
+  var T = {"UX Research": "Web Design", "Mobile App": "UI Direction", "UI Design": "Bilingual", "Hemaya Mobile App": "JOIN Solutions Website", "Hemaya App": "JOIN Solutions Website", "Hemaya App Solution": "JOIN Solutions Website", "A government reporting app that makes reporting crimes and violations safer and more accessible.": "JOIN connects talent, marketing and technology across Saudi Arabia, the Gulf and MENA. I set the UI direction for its new bilingual website, live on join.sa.", "Project Type : Personal": "Company : Tremoloo"};
   function fix(c) { var w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) { var v = n.nodeValue.trim(); if (T[v]) n.nodeValue = T[v]; } }
   function add() {
     var have = document.querySelector('a[href="./work/join"]'); if (have) { fix(have); return true; }
-    var src = document.querySelector('a[href="./work/dento-lab"][data-framer-name="Project Card"]');
+    var src = document.querySelector('a[href="./work/hemaya"][data-framer-name="Project Card"]');
     var after = document.querySelector('a[href="./work/horizon"]');
     if (!src || !after) return false;
     var c = src.cloneNode(true);
@@ -20,6 +19,7 @@
       im.removeAttribute('srcset'); im.removeAttribute('sizes');
       im.src = logo ? '/assets/join/card-logo.png' : '/assets/join/card.jpg';
       im.alt = logo ? '' : TITLE;
+      if (logo) { im.style.filter = 'brightness(0)'; var bx = im.closest('[data-framer-name="Logo"],[data-framer-name="Brand"]'); if (bx) { bx.style.width = '257px'; bx.style.height = '56px'; bx.style.aspectRatio = 'auto'; } }
       im.style.objectFit = logo ? 'contain' : 'cover'; im.style.objectPosition = logo ? 'left center' : '50% 0%';
     });
     c.querySelectorAll('[style*="opacity:0"],[style*="opacity: 0"]').forEach(function (e) { e.style.opacity = '1'; e.style.transform = 'none'; });
@@ -40,7 +40,7 @@
     li.parentElement.insertBefore(c, ref);
   }
   /* Work page: same order as Home, colours alternate, cover images move on hover like Home */
-  var ORDER = ['join', 'horizon', 'dento-lab', 'hemaya', 'bookoo', 'ain', 'first-step'];
+  var ORDER = ['horizon', 'join', 'dento-lab', 'hemaya', 'bookoo', 'ain', 'first-step'];
   function order() {
     var cards = ORDER.map(function (s) { return document.querySelector('a[href="./work/' + s + '"][data-framer-name="Project Card"]') || document.querySelector('a[href="./work/' + s + '"]'); });
     if (cards.some(function (c) { return !c; })) return;

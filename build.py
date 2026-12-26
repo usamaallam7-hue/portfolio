@@ -61,8 +61,8 @@ def page(title, active, body, desc="Usama Allam — Product Designer"):
 <script src="/assets/main.js" defer></script><script src="/assets/nav.js" defer></script><script src="/assets/fx.js" defer></script><script src="/assets/a11y.js" defer></script></body></html>'''
 
 PROJECTS=[
- ("join","purple","/assets/join/card-logo.png",["Web Design","UI Direction","Bilingual"],"JOIN Solutions Website","JOIN connects talent, marketing and technology across Saudi Arabia, the Gulf and MENA. I set the UI direction for its new bilingual website, live on join.sa.","Company : Tremoloo","View Case Study","/assets/join/card.jpg"),
- ("horizon","lime","/assets/horizon/logo.png",["Web Design","UX Audit","Hospitality"],"Horizon Dahab Hotel","Horizon Dahab is a hotel and dive centre on the Red Sea. I audited its old website and redesigned it into a clear, booking-focused site that puts the rooms and the stay first.","Company : ReefStride","View Case Study","/assets/horizon/card.jpg"),
+ ("horizon","purple","/assets/horizon/logo.png",["Web Design","UX Audit","Hospitality"],"Horizon Dahab Hotel","Horizon Dahab is a hotel and dive centre on the Red Sea. I audited its old website and redesigned it into a clear, booking-focused site that puts the rooms and the stay first.","Company : ReefStride","View Case Study","/assets/horizon/card.jpg"),
+ ("join","lime","/assets/join/card-logo.png",["Web Design","UI Direction","Bilingual"],"JOIN Solutions Website","JOIN connects talent, marketing and technology across Saudi Arabia, the Gulf and MENA. I set the UI direction for its new bilingual website, live on join.sa.","Company : Tremoloo","View Case Study","/assets/join/card.jpg"),
  ("dento-lab","purple","3SE4kMdDdmJQfdIZDyGMjplM.svg",["SaaS","Workflow Management","B2B"],"Dento Lab System","Dento Lab is a digital platform<br>that connects dentists with dental laboratories, bringing their collaboration into one streamlined workflow. It helps simplify communication, manage cases, and coordinate dental lab processes in one place.","Company : EngTechno","View Case Study","p0quVFPXZV9xaoJbmNPWyPOLuHI.png"),
  ("hemaya","lime","qBjozLZw7IkOi4AmijpKiW8768M.png",["UX Research","Mobile App","UI Design"],"Hemaya Mobile App","A government reporting app that makes reporting crimes and violations safer and more accessible.","Project Type : Personal","View Case Study","8IUZwRqFWCFXKAZhDBFEG6CCJRQ.png"),
  ("bookoo","purple","aCeNGuKD7c0v6G3Waj7sYQLkc0.png",["E-commerce","Dashboard","Website builder"],"BOOKOO Store Builder","Designed an e-commerce website builder that helps Egyptian SMEs create online stores and manage their products, offers, promotions, and business activities","Project Type : Freelance","View Case Study","kMUsdWFkVsmtnszqKKRUWKabv8.png"),
@@ -109,7 +109,7 @@ TESTI=[
 ]
 
 
-BRANDS={"horizon":("/assets/horizon/card-logo.png",""),"join":("/assets/join/card-logo.png",""),"dento-lab":("jHTl69ofkrEUvZoSjjQ43QFqT2w.png",""),"hemaya":("qBjozLZw7IkOi4AmijpKiW8768M.png","sm sq"),"bookoo":("aCeNGuKD7c0v6G3Waj7sYQLkc0.png","sq"),"ain":("3SE4kMdDdmJQfdIZDyGMjplM.svg","sq"),"first-step":("mBTd1fJltWUMzTrgnKCzavBxI.png","sq")}
+BRANDS={"horizon":("/assets/horizon/card-logo.png","light"),"join":("/assets/join/card-logo.png","dark"),"dento-lab":("jHTl69ofkrEUvZoSjjQ43QFqT2w.png",""),"hemaya":("qBjozLZw7IkOi4AmijpKiW8768M.png","sm sq"),"bookoo":("aCeNGuKD7c0v6G3Waj7sYQLkc0.png","sq"),"ain":("3SE4kMdDdmJQfdIZDyGMjplM.svg","sq"),"first-step":("mBTd1fJltWUMzTrgnKCzavBxI.png","sq")}
 POS={"horizon":"50% 50%","join":"50% 0%","dento-lab":"0% 100%","hemaya":"50% 0%","first-step":"50% 50%","ain":"0% 100%","bookoo":"0% 100%"}
 MCOV={}
 MPOS={}
@@ -117,7 +117,7 @@ MORD={"dento-lab":[0,2,1],"ain":[1,0]}
 def pcard(p):
     slug,c,_logo,tags,t,d,m,b,cov=p
     br=BRANDS.get(slug)
-    lg=(f'<img class="brand {br[1]}"{' style="filter:brightness(0)"' if br[1]=="dark" else ""} src="{br[0] if br[0].startswith("/") else I+br[0]+"?scale-down-to=1024"}" alt="" loading="lazy">') if br else '<span></span>'
+    lg=(f'<img class="brand {br[1]}"{' style="filter:brightness(0)"' if br[1]=="dark" else (' style="filter:brightness(0) invert(1)"' if br[1]=="light" else "")} src="{br[0] if br[0].startswith("/") else I+br[0]+"?scale-down-to=1024"}" alt="" loading="lazy">') if br else '<span></span>'
     return f'''<a class="pc {c}" href="/work/{slug}" aria-label="{t}: {b}"><div class="c">{lg}<div class="d"><div><div class="tags t{len(tags)}">{"".join(f'<span class="tag" style="--o:{MORD.get(slug,list(range(9)))[i]}">{x}</span>' for i,x in enumerate(tags))}</div>
 <div class="tx"><h3>{t}</h3><p class="desc">{d}</p><p class="meta">{m}</p></div></div><span class="go">{b}</span></div></div>
 <div class="im"><picture>{('<source media="(max-width:1199.98px)" srcset="'+I+MCOV[slug]+'?scale-down-to=1024">') if slug in MCOV else ''}<img src="{cov if cov.startswith('/') else I+cov+'?scale-down-to=1024'}" alt="{t}" loading="lazy" style="--op:{POS.get(slug,"50% 50%")};--opm:{MPOS.get(slug,POS.get(slug,"50% 50%"))}"></picture></div></a>'''
