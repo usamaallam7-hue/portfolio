@@ -35,7 +35,7 @@
   }
   function noArrows() {
     var w = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT), n, l = [];
-    while ((n = w.nextNode())) if (n.nodeValue.trim() === '→' || n.nodeValue.trim() === '←') l.push(n);
+    while ((n = w.nextNode())) if (/^(→|←|🔒)$/.test(n.nodeValue.trim())) l.push(n);
     l.forEach(function (t) { var p = t.parentElement; if (p && p.textContent.trim().length === 1) p.style.display = 'none'; else t.nodeValue = ''; });
   }
   function title() { var t = D.title.replace(/Hemaya App(?: Solution)?\b/, 'Hemaya Mobile App'); if (t !== D.title) D.title = t; }
