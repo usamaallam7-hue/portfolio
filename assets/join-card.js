@@ -62,6 +62,25 @@
       if (nm !== 'Brand' && nm !== 'Logo') { im.classList.add('wk-cov'); var p = im.parentElement; if (p) p.style.overflow = 'hidden'; }
     });
   }
+
+  /* Keep Exploring (Framer pages): tags under the title, roomy even margins */
+  var TAGS = { horizon: ['Web Design', 'UX Audit', 'Hospitality'], join: ['Web Design', 'UI Direction', 'Bilingual'], 'dento-lab': ['SaaS', 'Workflow Management', 'B2B'], hemaya: ['UX Research', 'Mobile App', 'UI Design'], bookoo: ['E-commerce', 'Dashboard', 'Website builder'], ain: ['Location Monitoring', 'Mobile App'], 'first-step': ['Web Design', 'Landing Page', 'LMS'] };
+  function miniTags() {
+    if (!document.getElementById('mc-tags')) {
+      var st = document.createElement('style'); st.id = 'mc-tags';
+      st.textContent = 'a[data-framer-name="Mini Card"]{height:auto!important;padding:16px 16px 24px!important}a[data-framer-name="Mini Card"] .mc-tg{display:flex;flex-wrap:wrap;gap:8px;padding:0 8px;margin-top:14px}a[data-framer-name="Mini Card"] .mc-tg span{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1.5px solid currentColor;border-radius:100px;font:600 13px "Bricolage Grotesque",system-ui,sans-serif;white-space:nowrap}@media (max-width:809.98px){a[data-framer-name="Mini Card"] .mc-tg span{height:26px;font-size:11px;padding:0 10px}}';
+      document.head.appendChild(st);
+    }
+    document.querySelectorAll('a[data-framer-name="Mini Card"]').forEach(function (a) {
+      if (a.querySelector('.mc-tg')) return;
+      var slug = (a.getAttribute('href') || '').split('/').pop(), t = TAGS[slug]; if (!t) return;
+      var row = a.querySelector('[data-framer-name="Row"]'); if (!row) return;
+      var title = row.querySelector('span'); var col = title ? getComputedStyle(title).color : '';
+      var d = document.createElement('div'); d.className = 'mc-tg'; d.style.color = col;
+      d.innerHTML = t.map(function (x) { return '<span>' + x + '</span>'; }).join('');
+      row.parentNode.insertBefore(d, row.nextSibling);
+    });
+  }
   var onWork = /\/work\/?$/.test(location.pathname);
-  var tries = 0, t = setInterval(function () { if (onWork) { add(); order(); hover(); tagCovers(); } else explore(); if (++tries > 80) clearInterval(t); }, 300);
+  var tries = 0, t = setInterval(function () { if (onWork) { add(); order(); hover(); tagCovers(); } else { explore(); miniTags(); } if (++tries > 80) clearInterval(t); }, 300);
 })();
