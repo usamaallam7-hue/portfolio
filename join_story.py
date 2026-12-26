@@ -38,7 +38,7 @@ JN_STORY = f'''
 <div><b data-n="2">2</b><span>languages, Arabic and English</span></div>
 <div><b data-n="3">3</b><span>screen sizes, web to mobile</span></div>
 <div><b data-n="3">3</b><span>lines of business</span></div>
-<div><b class="jn-live">Live</b><span>on join.sa</span></div>
+<a class="jn-livec" href="https://join.sa/" target="_blank" rel="noopener"><b class="jn-live"><i class="jn-dot" aria-hidden="true"></i>Live</b><span>Visit join.sa <em aria-hidden="true">↗</em></span><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a>
 </div></section>
 
 <section class="hs">{jn_sec("02", "The Team", "Seven Streams on One Board",
@@ -117,7 +117,14 @@ JN_CSS = r'''<style>
 .jn-rot span.on{animation:jnRot 2.4s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes jnRot{0%{opacity:0;transform:translateY(100%)}15%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-100%)}}
 /* stats */
-.jn-live{color:#D6F24E}
+.jn-live{color:#D6F24E;display:flex!important;align-items:center;gap:14px}
+.hz .jn-stats .jn-livec{display:block;text-decoration:none;color:inherit;border:1px solid rgba(214,242,78,.35);border-radius:24px;padding:28px;background:#1a191a;transition:border-color .25s,background .25s,transform .25s}
+.jn-livec:hover{border-color:#D6F24E;background:#1f1e14;transform:translateY(-3px)}.jn-livec:focus-visible{outline:2px solid #D6F24E;outline-offset:4px}
+.jn-livec span{font-size:16px;color:rgba(255,255,255,.75)}.jn-livec em{font-style:normal;display:inline-block;transition:transform .25s}.jn-livec:hover em{transform:translate(3px,-3px)}
+.jn-dot{width:16px;height:16px;border-radius:50%;background:#D6F24E;flex:none;animation:jnLive 1.6s ease-in-out infinite}
+@keyframes jnLive{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(214,242,78,.0),0 0 14px 2px rgba(214,242,78,.75)}50%{opacity:.35;box-shadow:0 0 0 6px rgba(214,242,78,.12),0 0 2px 0 rgba(214,242,78,.2)}}
+html.a11y-still .jn-dot{animation:none}@media (prefers-reduced-motion:reduce){.jn-dot{animation:none}}
+@media (max-width:1199.98px){.hz .jn-stats .jn-livec{padding:20px;border-radius:20px}.jn-livec span{font-size:14px}.jn-dot{width:12px;height:12px}.jn-live{gap:10px}}
 /* board */
 .jn-board{background:#0F1E1B;aspect-ratio:1200/500;padding:28px}
 .jn-cols{position:absolute;inset:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
