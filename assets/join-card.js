@@ -48,7 +48,7 @@
     var ok = true, kids = [].filter.call(par.children, function (k) { return cards.indexOf(k) > -1; });
     cards.forEach(function (c, i) { if (kids[i] !== c) ok = false; });
     if (ok) return;
-    var anchor = kids[0]; cards.forEach(function (c) { par.insertBefore(c, anchor); });
+    var mark = document.createComment('order'); par.insertBefore(mark, kids[0]); cards.forEach(function (c) { par.insertBefore(c, mark); }); mark.remove();
   }
   function hover() {
     if (document.getElementById('wk-hover')) return;
