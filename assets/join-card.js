@@ -33,7 +33,7 @@
     var li = a.closest('li'), c = li.cloneNode(true), l = c.querySelector('a');
     l.setAttribute('href', './join');
     var w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), n;
-    while ((n = w.nextNode())) { var v = n.nodeValue.trim(); if (v && v !== '→' && v !== '🔒') n.nodeValue = TITLE; else if (v === '🔒') n.nodeValue = '→'; }
+    while ((n = w.nextNode())) { var v = n.nodeValue.trim(); if (v && v !== '→' && v !== '🔒') n.nodeValue = TITLE; else if (v === '🔒') n.nodeValue = ''; }
     c.querySelectorAll('img').forEach(function (im) { im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src = '/assets/join/explore.jpg'; im.alt = TITLE; });
     var hz = li.parentElement.querySelector('a[href="./horizon"]');
     var ref = hz ? hz.closest('li').nextSibling : li.parentElement.firstChild;

@@ -26,7 +26,7 @@ def circ(href,key,label,blank=True): return f'<a class="circle" href="{href}"{" 
 A11Y_PRE='<script>try{var c=document.documentElement.classList,s=JSON.parse(localStorage.getItem("a11y")||"{}");if(s.still||(s.still===undefined&&matchMedia("(prefers-reduced-motion: reduce)").matches))c.add("a11y-still");if(s.space)c.add("a11y-space");if(s.links)c.add("a11y-links")}catch(e){}</script>'
 def nav(active):
     l="".join(f'<a href="{h}" class="{"on" if n==active else ""}">{n}</a>' for n,h in LINKS)
-    d="".join(f'<a href="{h}">{n}<span>→</span></a>' for n,h in LINKS)
+    d="".join(f'<a href="{h}">{n}</a>' for n,h in LINKS)
     return f'''<header class="nav"><div class="nav-in">
 <a href="/" class="logo">Allam<span class="hl">.Studio</span></a>
 <nav class="links" aria-label="Main"><span class="ind"></span>{l}</nav>
@@ -302,7 +302,7 @@ exec(open('hz_story.py').read())
 exec(open('join_story.py').read())
 EXPL={"horizon":"/assets/horizon/explore.jpg","join":"/assets/join/explore.jpg","hemaya":"8IUZwRqFWCFXKAZhDBFEG6CCJRQ.png","first-step":"qj45jjrdHnFrwpDPszssH3P6FMQ.png","ain":"ME1Towo2wwIAgZeU1o3y2GKBNLM.png","bookoo":"kMUsdWFkVsmtnszqKKRUWKabv8.png","dento-lab":"p0quVFPXZV9xaoJbmNPWyPOLuHI.png"}
 def _ex(s): v=EXPL[s]; return v if v.startswith("/") else I+v+"?scale-down-to=1024"
-def more(skip): return '<section class="jn-more" aria-label="More case studies"><h2>Keep <em>Exploring . . .</em></h2><div class="jn-mrow">'+"".join(f'<a class="jn-mc {p[1]}" href="/work/{p[0]}"><span class="im"><img src="{_ex(p[0])}" alt="" loading="lazy" decoding="async"></span><span class="rw"><b>{p[4]}</b><i aria-hidden="true">→</i></span></a>' for p in PROJECTS if p[0]!=skip)+'</div></section>'
+def more(skip): return '<section class="jn-more" aria-label="More case studies"><h2>Keep <em>Exploring . . .</em></h2><div class="jn-mrow">'+"".join(f'<a class="jn-mc {p[1]}" href="/work/{p[0]}"><span class="im"><img src="{_ex(p[0])}" alt="" loading="lazy" decoding="async"></span><span class="rw"><b>{p[4]}</b></span></a>' for p in PROJECTS if p[0]!=skip)+'</div></section>'
 _jn_more=more("join")
 _hz_body=HZ_CSS+HZ_STORY_CSS+f'''<article class="hz"><img class="hz-logo" src="/assets/horizon/header-logo.png" alt="Horizon Dahab logo" width="67" height="52">
 <div class="hz-tags"><span>Web Design</span><span>UX Audit</span><span>Hospitality</span></div>

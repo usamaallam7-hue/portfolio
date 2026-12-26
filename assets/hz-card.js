@@ -33,7 +33,7 @@
     var li = a.closest('li'), c = li.cloneNode(true), l = c.querySelector('a');
     l.setAttribute('href', './horizon');
     var w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), n;
-    while ((n = w.nextNode())) { var v = n.nodeValue.trim(); if (v && v !== '→' && v !== '🔒') n.nodeValue = 'Horizon Dahab Hotel Website'; else if (v === '🔒') n.nodeValue = '→'; }
+    while ((n = w.nextNode())) { var v = n.nodeValue.trim(); if (v && v !== '→' && v !== '🔒') n.nodeValue = 'Horizon Dahab Hotel Website'; else if (v === '🔒') n.nodeValue = ''; }
     c.querySelectorAll('img').forEach(function (im) { im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src = '/assets/horizon/explore.jpg'; im.alt = 'Horizon Dahab Hotel Website'; });
     li.parentElement.insertBefore(c, li.parentElement.firstChild);
   }

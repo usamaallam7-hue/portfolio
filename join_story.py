@@ -64,7 +64,7 @@ JN_STORY = f'''
  "<p>Every component was built for Arabic and English from the start. The brand pairs Noto Kufi Arabic with Manrope on one scale, so each page mirrors itself instead of breaking.</p>")}
 <figure class="hs-media jn-stage jn-tw" id="jn-tw" aria-label="A JOIN headline typed in Arabic, right to left in Noto Kufi Arabic, then erased and typed in English, left to right in Manrope">
 <div class="jn-tw-top"><div class="jn-tg" role="group" aria-label="Language"><button type="button" aria-pressed="false" data-l="ar">AR</button><button type="button" aria-pressed="true" data-l="en">EN</button></div>
-<p class="jn-tw-meta"><span class="f">Manrope</span><span>Bold 40</span><span class="d">LTR →</span></p></div>
+<p class="jn-tw-meta"><span class="f">Manrope</span><span>Bold 40</span><span class="d">LTR</span></p></div>
 <div class="jn-tw-c" dir="ltr" lang="en"><p class="jn-tw-h"><span class="t">Develop Your Team, Reach Your Market</span><i class="cr" aria-hidden="true"></i></p>
 <p class="jn-tw-b">Hiring and learning programmes that help your people grow with your business.</p>
 <span class="jn-b jn-b-secondary jn-tw-btn">Explore JOIN Talent</span></div>
@@ -317,7 +317,7 @@ function apply(l){target.setAttribute("dir",l==="ar"?"rtl":"ltr");target.setAttr
 return function(l){bs.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.l===l?"true":"false")});swap(l)}}
 var tw=document.getElementById("jn-tw");if(tw){var PH=[["طوّر فريقك، وصِل لسوقك","Develop Your Team, Reach Your Market"],["المواهب والتسويق والتقنية","Talent, Marketing and Tech"],["جوين","JOIN"]],
 BODY={ar:"برامج توظيف وتعلّم تساعد فريقك على النمو مع أعمالك.",en:"Hiring and learning programmes that help your people grow with your business."},BTN={ar:"اكتشف جوين للمواهب",en:"Explore JOIN Talent"},
-META={ar:["Noto Kufi Arabic","Bold 40","← RTL"],en:["Manrope","Bold 40","LTR →"]},
+META={ar:["Noto Kufi Arabic","Bold 40","RTL"],en:["Manrope","Bold 40","LTR"]},
 twc=tw.querySelector(".jn-tw-c"),twt=tw.querySelector(".jn-tw-h .t"),tbs=tw.querySelectorAll(".jn-tg button"),tms=tw.querySelectorAll(".jn-tw-meta span"),twl="en",twi=0,twTm,twGo=false;
 function twSet(l){twl=l;twc.setAttribute("dir",l==="ar"?"rtl":"ltr");twc.setAttribute("lang",l);tbs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l?"true":"false")});META[l].forEach(function(v,k){tms[k].textContent=v});tw.querySelector(".jn-tw-b").textContent=BODY[l];tw.querySelector(".jn-tw-btn").textContent=BTN[l]}
 function twType(txt,cb){var ch=Array.from(txt),n=0;(function st(){twt.textContent=ch.slice(0,n).join("");if(n++<ch.length)twTm=setTimeout(st,55+Math.random()*45);else cb()})()}
