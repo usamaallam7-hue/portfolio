@@ -366,7 +366,7 @@ function onView(el,fn,th){if(!el)return;var io=new IntersectionObserver(function
 document.querySelectorAll(".jn-stats b[data-n]").forEach(function(b){var t=+b.dataset.n;if(still())return;b.textContent="0";onView(b,function(){var s=0;function f(ts){if(!s)s=ts;var p=Math.min(1,(ts-s)/900);b.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)},.5)});
 /* hero */
 var hero=document.getElementById("jn-hero");if(hero){hero.querySelectorAll(".jn-logo .m").forEach(function(p,k){p.style.setProperty("--l",Math.ceil(p.getTotalLength()+2));p.style.setProperty("--k",k)});
-if(!still())onView(hero,function(){hero.classList.add("go")},.3)}
+if(!still())onView(hero,function(){hero.classList.add("go");setInterval(function(){if(still()||document.hidden)return;hero.classList.remove("go");void hero.offsetWidth;hero.classList.add("go")},5400)},.3)}
 /* board */
 var bd=document.getElementById("jn-board");if(bd){var CARDS=[["Audit"],["Competitive analysis"],["Market research & benchmark"],["Information architecture"],["UX writing"],["SEO"],["UI direction",1]];
 var box=bd.querySelector(".jn-cards"),cur=bd.querySelector(".jn-cur"),hint=bd.querySelector(".jn-hint"),cs=bd.querySelectorAll(".jn-col"),nb=bd.querySelectorAll(".jn-col h4 b");
